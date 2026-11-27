@@ -154,6 +154,7 @@ export function Converter({
     document.body.removeChild(a);
 
     trackEvent("file_downloaded", {
+      inputFormat: item.inputFormat,
       outputFormat: item.settings.outputFormat,
       fileSizeBucket: getFileSizeBucket(item.outputSize || 0),
     });
@@ -211,6 +212,7 @@ export function Converter({
         prev.map((it) => (it.id === item.id ? { ...it, status: "loading_engine", stage: "Loading conversion engine" } : it))
       );
 
+      const startedAt = Date.now();
       try {
         const result = await conversionEngine.convertFile(
           item,
@@ -221,6 +223,7 @@ export function Converter({
           }
         );
 
+        const durationMs = Date.now() - startedAt;
         const outputUrl = URL.createObjectURL(result.blob);
 
         setItems((prev) =>
@@ -242,29 +245,49 @@ export function Converter({
         );
 
         trackEvent("conversion_completed", {
-          outputFormat: item.settings.outputFormat,
-          fileSizeBucket: getFileSizeBucket(result.blob.size),
-        });
-      } catch (err: any) {
-        console.error("Conversion failed for file:", item.name, err);
-        setItems((prev) =>
-          prev.map((it) =>
-            it.id === item.id
-              ? {
-                  ...it,
-                  status: "error",
-                  stage: "Failed",
-                  errorMessage: err?.message || "Failed to process audio stream with this codec.",
-                }
-              : it
-          )
-        );
-
-        trackEvent("conversion_failed", {
           inputFormat: item.inputFormat,
           outputFormat: item.settings.outputFormat,
-          errorReason: err?.message,
+          fileSizeBucket: getFileSizeBucket(result.blob.size),
+          durationMs,
         });
+      } catch (err: any) {
+        const errorMessage = err?.message || "Failed to process audio stream with this codec.";
+        const wasCancelled =
+          typeof errorMessage === "string" && errorMessage.toLowerCase().includes("cancelled");
+
+        if (wasCancelled) {
+          setItems((prev) =>
+            prev.map((it) =>
+              it.id === item.id
+                ? { ...it, status: "cancelled", stage: "Cancelled", progress: 0 }
+                : it
+            )
+          );
+          trackEvent("conversion_cancelled", {
+            inputFormat: item.inputFormat,
+            outputFormat: item.settings.outputFormat,
+          });
+        } else {
+          console.error("Conversion failed for file:", item.name, err);
+          setItems((prev) =>
+            prev.map((it) =>
+              it.id === item.id
+                ? {
+                    ...it,
+                    status: "error",
+                    stage: "Failed",
+                    errorMessage,
+                  }
+                : it
+            )
+          );
+
+          trackEvent("conversion_failed", {
+            inputFormat: item.inputFormat,
+            outputFormat: item.settings.outputFormat,
+            errorReason: errorMessage,
+          });
+        }
       }
     }
 
