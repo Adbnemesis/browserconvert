@@ -4,6 +4,7 @@ import React, { useState, useRef, DragEvent, ChangeEvent } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { validateInputFile } from "@/lib/utils/fileValidation";
 import { AudioVisualizer } from "@/components/ui/AudioVisualizer";
+import { conversionEngine } from "@/lib/conversion/engine";
 
 interface DropzoneProps {
   onFilesSelected: (files: File[]) => void;
@@ -58,6 +59,7 @@ export function Dropzone({
     }
 
     if (validFiles.length > 0) {
+      conversionEngine.preload();
       onFilesSelected(validFiles);
     }
   };
@@ -77,6 +79,7 @@ export function Dropzone({
   };
 
   const triggerPicker = () => {
+    conversionEngine.preload();
     fileInputRef.current?.click();
   };
 
@@ -87,6 +90,9 @@ export function Dropzone({
         <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-brand-500/20 via-brand-400/5 to-brand-500/20 opacity-50 blur-xs transition-opacity duration-300 group-hover:opacity-100" />
 
         <div
+          onMouseEnter={() => conversionEngine.preload()}
+          onFocus={() => conversionEngine.preload()}
+          onDragEnter={() => conversionEngine.preload()}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}

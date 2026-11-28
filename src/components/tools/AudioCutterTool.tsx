@@ -134,7 +134,11 @@ export function AudioCutterTool() {
           </div>
           <h3 className="text-sm sm:text-base font-medium text-slate-900 dark:text-zinc-100">Select an audio file to trim</h3>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 font-mono">Supports MP3 · WAV · M4A · FLAC · OGG · AAC</p>
-          <label className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:bg-brand-700 transition-colors">
+          <label
+            onMouseEnter={() => conversionEngine.preload()}
+            onClick={() => conversionEngine.preload()}
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:bg-brand-700 transition-colors"
+          >
             <span>Browse audio</span>
             <input
               type="file"
@@ -142,6 +146,7 @@ export function AudioCutterTool() {
               className="hidden"
               onChange={(e) => {
                 if (e.target.files && e.target.files[0]) {
+                  conversionEngine.preload();
                   setFile(e.target.files[0]);
                 }
               }}

@@ -96,7 +96,11 @@ export function AudioMergerTool() {
             <p className="text-xs text-slate-500 dark:text-zinc-400">Tracks will be joined in this exact order.</p>
           </div>
 
-          <label className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white cursor-pointer hover:bg-brand-700 transition-colors">
+          <label
+            onMouseEnter={() => conversionEngine.preload()}
+            onClick={() => conversionEngine.preload()}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white cursor-pointer hover:bg-brand-700 transition-colors"
+          >
             <Plus className="h-3.5 w-3.5" />
             <span>Add audio tracks</span>
             <input
@@ -104,7 +108,12 @@ export function AudioMergerTool() {
               multiple
               accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg"
               className="hidden"
-              onChange={handleAddFiles}
+              onChange={(e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                  conversionEngine.preload();
+                }
+                handleAddFiles(e);
+              }}
             />
           </label>
         </div>

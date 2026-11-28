@@ -12,8 +12,19 @@ class ConversionEngine {
   private isLoaded: boolean = false;
   private isLoading: boolean = false;
   private loadPromise: Promise<void> | null = null;
+  private cachedCoreURL: string | null = null;
+  private cachedWasmURL: string | null = null;
   private currentItemId: string | null = null;
   private isCancelled: boolean = false;
+
+  public preload(): void {
+    if (typeof window === "undefined" || this.isLoaded || this.isLoading) {
+      return;
+    }
+    void this.getFFmpeg().catch(() => {
+      // Preload failures will surface through normal error handling if conversion starts.
+    });
+  }
 
   public async getFFmpeg(): Promise<FFmpeg> {
     if (this.isLoaded && this.ffmpeg) {
@@ -30,14 +41,24 @@ class ConversionEngine {
       try {
         const instance = new FFmpeg();
 
-        // Attach logger
-        instance.on("log", ({ message }) => {
-          console.log("[FFmpeg Log]", message);
-        });
+        if (process.env.NODE_ENV === "development") {
+          instance.on("log", ({ message }) => {
+            console.log("[FFmpeg Log]", message);
+          });
+        }
 
-        // Use self-hosted local core assets from /ffmpeg/
-        const coreURL = await toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript");
-        const wasmURL = await toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm");
+        // Fetch local core JS and WebAssembly binaries concurrently and reuse blob URLs in-session
+        const [coreURL, wasmURL] = await Promise.all([
+          this.cachedCoreURL
+            ? Promise.resolve(this.cachedCoreURL)
+            : toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript"),
+          this.cachedWasmURL
+            ? Promise.resolve(this.cachedWasmURL)
+            : toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm"),
+        ]);
+
+        this.cachedCoreURL = coreURL;
+        this.cachedWasmURL = wasmURL;
 
         await instance.load({
           coreURL,
