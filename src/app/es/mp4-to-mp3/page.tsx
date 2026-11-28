@@ -12,7 +12,7 @@ import { Film, FileAudio, ArrowRight, ShieldCheck, CheckCircle2, HelpCircle } fr
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertir MP4 a MP3 Online Gratis - Extraer Audio de Video",
+  title: "Convertir MP4 a MP3 Online Gratis",
   description:
     "Convierte MP4 a MP3 online gratis. Extrae el audio de tus videos MP4 directamente en tu navegador a 320kbps. 100% privado, sin subir archivos a servidores.",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
-    title: "Convertir MP4 a MP3 Online Gratis - Extraer Audio de Video",
+    title: "Convertir MP4 a MP3 Online Gratis",
     description: "Convierte videos MP4 a MP3 de alta calidad directamente en tu navegador con total privacidad.",
     url: `${siteConfig.url}/es/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertidor MP4 a MP3 ",
+    title: "Convertidor MP4 a MP3",
     description: "Extrae audio MP3 de videos MP4 directamente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

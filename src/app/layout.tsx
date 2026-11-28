@@ -4,7 +4,6 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/config/site";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { KofiOverlay } from "@/components/common/KofiOverlay";
 import { Analytics } from "@vercel/analytics/react";
@@ -138,7 +137,6 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 selection:bg-brand-500 selection:text-white antialiased transition-colors duration-150">
         <ThemeProvider>
-          <JsonLd />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

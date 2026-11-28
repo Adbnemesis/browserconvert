@@ -13,7 +13,7 @@ import { FileAudio, ArrowRight, ShieldCheck, CheckCircle2, HelpCircle } from "lu
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Online Audio Converter - Convert MP3, WAV, M4A, FLAC, OGG, OPUS",
+  title: "Online Audio Converter",
   description:
     "Free online audio converter. Convert between MP3, WAV, M4A, FLAC, AAC, OGG, and OPUS with custom bitrates and sample rates. 100% private in-browser processing.",
   alternates: {
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
-    title: "Online Audio Converter - Convert MP3, WAV, M4A, FLAC, OGG, OPUS",
+    title: "Online Audio Converter",
     description: "Free online audio converter with 100% private in-browser processing.",
     url: `${siteConfig.url}/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Audio Converter - Convert MP3, WAV, M4A, FLAC, OGG, OPUS",
+    title: "Online Audio Converter",
     description: "Free in-browser audio converter supporting all major audio formats with zero server uploads.",
     images: [`${siteConfig.url}/og-image.png`],
   },

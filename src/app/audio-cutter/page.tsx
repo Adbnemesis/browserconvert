@@ -12,7 +12,7 @@ import { Scissors, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Cutter Online - Trim Audio & Music Files Free",
+  title: "Audio Cutter Online",
   description:
     "Free online audio cutter and trimmer. Cut and trim MP3, WAV, M4A, and FLAC audio files with precision. 100% private in-browser audio editing.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
-    title: "Audio Cutter Online - Trim Audio & Music Files Free",
+    title: "Audio Cutter Online",
     description: "Free online audio cutter and trimmer. Cut and trim MP3, WAV, M4A, and FLAC audio files with precision in your browser.",
     url: `${siteConfig.url}/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Cutter Online - Trim Audio & Music Files Free",
+    title: "Audio Cutter Online",
     description: "Trim audio tracks with millisecond precision and live playback preview. 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

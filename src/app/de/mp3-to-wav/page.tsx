@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "MP3 in WAV umwandeln - Kostenlos MP3 in unkomprimiertes WAV konvertieren",
+  title: "MP3 in WAV umwandeln",
   description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
   alternates: {
     canonical: `${siteConfig.url}/de/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
-    title: "MP3 in WAV umwandeln - Kostenlos MP3 in unkomprimiertes WAV konvertieren",
+    title: "MP3 in WAV umwandeln",
     description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
     url: `${siteConfig.url}/de/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP3 in WAV umwandeln - Kostenlos MP3 in unkomprimiertes WAV konvertieren",
+    title: "MP3 in WAV umwandeln",
     description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

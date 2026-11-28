@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertir MP3 a WAV Online Gratis - Descomprimir Audio MP3 para DAWs",
+  title: "Convertir MP3 a WAV Online Gratis",
   description: "Convierte MP3 a WAV online gratis. Descomprime archivos MP3 a WAV PCM de 16 bits sin compresión para edición musical. 100% local en tu navegador.",
   alternates: {
     canonical: `${siteConfig.url}/es/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
-    title: "Convertir MP3 a WAV Online Gratis - Descomprimir Audio MP3 para DAWs",
+    title: "Convertir MP3 a WAV Online Gratis",
     description: "Convierte MP3 a WAV online gratis. Descomprime archivos MP3 a WAV PCM de 16 bits sin compresión para edición musical. 100% local en tu navegador.",
     url: `${siteConfig.url}/es/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertir MP3 a WAV Online Gratis - Descomprimir Audio MP3 para DAWs",
+    title: "Convertir MP3 a WAV Online Gratis",
     description: "Convierte MP3 a WAV online gratis. Descomprime archivos MP3 a WAV PCM de 16 bits sin compresión para edición musical. 100% local en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

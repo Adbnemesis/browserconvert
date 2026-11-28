@@ -10,7 +10,7 @@ import { Scissors, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Tagliare Audio Online - Taglia Canzoni e Musica Gratis",
+  title: "Tagliare Audio Online",
   description:
     "Taglia audio online gratis. Ritaglia tracce MP3, WAV, M4A e FLAC con precisione al millisecondo. 100% privato nel tuo browser, nessun upload su server.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
-    title: "Tagliare Audio Online - Taglia Canzoni e Musica Gratis",
+    title: "Tagliare Audio Online",
     description: "Ritaglia file audio direttamente nel tuo browser con anteprima in tempo reale senza server remoti.",
     url: `${siteConfig.url}/it/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tagliare Audio Online ",
+    title: "Tagliare Audio Online",
     description: "Ritaglia tracce audio direttamente nel tuo browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

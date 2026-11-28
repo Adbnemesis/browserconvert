@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "FLAC to MP3 Converter - Convert Hi-Res FLAC to 320kbps MP3",
+  title: "FLAC to MP3 Converter",
   description:
     "Convert FLAC to MP3 online for free. Transform lossless FLAC albums into high-fidelity 320kbps or 192kbps MP3 files for smartphones and car stereos. 100% private.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/flac-to-mp3"),
   },
   openGraph: {
-    title: "FLAC to MP3 Converter - Convert Hi-Res FLAC to 320kbps MP3 Online",
+    title: "FLAC to MP3 Converter",
     description: "Transform lossless FLAC albums into high-fidelity 320kbps MP3 files directly in your browser.",
     url: `${siteConfig.url}/flac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAC to MP3 Converter - Convert Hi-Res FLAC to 320kbps MP3 Online",
+    title: "FLAC to MP3 Converter",
     description: "Transform lossless FLAC albums into 320kbps MP3 files with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

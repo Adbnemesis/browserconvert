@@ -12,7 +12,7 @@ import { Minimize2, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Compressor Online - Reduce Audio File Size Free",
+  title: "Audio Compressor Online",
   description:
     "Compress audio files online for free. Reduce the file size of MP3, WAV, FLAC, and M4A without sacrificing clarity. 100% private in-browser compression.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-compressor"),
   },
   openGraph: {
-    title: "Audio Compressor Online - Reduce Audio File Size Free",
+    title: "Audio Compressor Online",
     description: "Compress MP3, WAV, and FLAC audio files by up to 85% directly in your browser with 100% privacy.",
     url: `${siteConfig.url}/audio-compressor`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Compressor Online - Reduce Audio File Size Free",
+    title: "Audio Compressor Online",
     description: "Compress audio files with customizable presets and 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

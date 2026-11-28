@@ -11,7 +11,7 @@ import { Layers, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Unir Audio Online Gratis - Combinar Pistas de Música",
+  title: "Unir Audio Online Gratis",
   description:
     "Une varios archivos de audio online gratis. Combina pistas de MP3, WAV y M4A en un solo archivo continuo. 100% privado en tu navegador, sin subir archivos.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Unir Audio Online Gratis - Combinar Pistas de Música",
+    title: "Unir Audio Online Gratis",
     description: "Combina varios archivos de audio en una sola pista sin interrupciones. 100% privado en el navegador.",
     url: `${siteConfig.url}/es/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unir Audio Online ",
+    title: "Unir Audio Online",
     description: "Combina múltiples pistas de audio directamente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertir M4A a MP3 Online Gratis - Notas de Voz de iPhone a MP3",
+  title: "Convertir M4A a MP3 Online Gratis",
   description:
     "Convierte M4A a MP3 online gratis. Transforma notas de voz de iPhone y audios de iTunes en MP3 universal. 100% privado en tu navegador, sin subir archivos.",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
-    title: "Convertir M4A a MP3 Online Gratis - Notas de Voz de iPhone a MP3",
+    title: "Convertir M4A a MP3 Online Gratis",
     description: "Convierte notas de voz de Apple y archivos M4A a formato MP3 universal directamente en tu navegador.",
     url: `${siteConfig.url}/es/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertidor M4A a MP3 ",
+    title: "Convertidor M4A a MP3",
     description: "Convierte notas de voz de iPhone a MP3 con 100% de privacidad.",
     images: [`${siteConfig.url}/og-image.png`],
   },

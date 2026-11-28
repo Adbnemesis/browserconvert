@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertire OPUS in MP3 Online Gratis - Note Vocali WhatsApp in MP3",
+  title: "Convertire OPUS in MP3 Online Gratis",
   description: "Converti OPUS in MP3 online gratis. Trasforma note vocali di WhatsApp e audio di Discord in formato MP3 universale. 100% privato nel browser.",
   alternates: {
     canonical: `${siteConfig.url}/it/opus-to-mp3`,
     languages: getHreflangAlternates("/opus-to-mp3"),
   },
   openGraph: {
-    title: "Convertire OPUS in MP3 Online Gratis - Note Vocali WhatsApp in MP3",
+    title: "Convertire OPUS in MP3 Online Gratis",
     description: "Converti OPUS in MP3 online gratis. Trasforma note vocali di WhatsApp e audio di Discord in formato MP3 universale. 100% privato nel browser.",
     url: `${siteConfig.url}/it/opus-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertire OPUS in MP3 Online Gratis - Note Vocali WhatsApp in MP3",
+    title: "Convertire OPUS in MP3 Online Gratis",
     description: "Converti OPUS in MP3 online gratis. Trasforma note vocali di WhatsApp e audio di Discord in formato MP3 universale. 100% privato nel browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

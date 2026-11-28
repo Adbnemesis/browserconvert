@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Converter FLAC para MP3 Online Grátis - Áudio de Alta Fidelidade a 320kbps",
+  title: "Converter FLAC para MP3 Online Grátis",
   description: "Converta FLAC para MP3 online grátis. Transforme álbuns FLAC sem perdas em arquivos MP3 a 320 kbps de alta qualidade. 100% privado no navegador.",
   alternates: {
     canonical: `${siteConfig.url}/pt/flac-to-mp3`,
     languages: getHreflangAlternates("/flac-to-mp3"),
   },
   openGraph: {
-    title: "Converter FLAC para MP3 Online Grátis - Áudio de Alta Fidelidade a 320kbps",
+    title: "Converter FLAC para MP3 Online Grátis",
     description: "Converta FLAC para MP3 online grátis. Transforme álbuns FLAC sem perdas em arquivos MP3 a 320 kbps de alta qualidade. 100% privado no navegador.",
     url: `${siteConfig.url}/pt/flac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Converter FLAC para MP3 Online Grátis - Áudio de Alta Fidelidade a 320kbps",
+    title: "Converter FLAC para MP3 Online Grátis",
     description: "Converta FLAC para MP3 online grátis. Transforme álbuns FLAC sem perdas em arquivos MP3 a 320 kbps de alta qualidade. 100% privado no navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

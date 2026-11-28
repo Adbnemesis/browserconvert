@@ -11,7 +11,7 @@ import { Scissors, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Cortador de Audio Online - Recortar Canciones y Música Gratis",
+  title: "Cortador de Audio Online",
   description:
     "Cortador y recortador de audio online gratis. Corta MP3, WAV, M4A y FLAC con precisión milimétrica. 100% privado en tu navegador, sin subir archivos.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
-    title: "Cortador de Audio Online - Recortar Canciones y Música Gratis",
+    title: "Cortador de Audio Online",
     description: "Corta y recorta archivos MP3, WAV, M4A y FLAC con vista previa en tiempo real. 100% privado en el navegador.",
     url: `${siteConfig.url}/es/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortador de Audio Online ",
+    title: "Cortador de Audio Online",
     description: "Recorta pistas de audio con precisión de milisegundos directamente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

@@ -10,7 +10,7 @@ import { Volume2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Ajuster le Volume Audio - Augmenter le Volume MP3 en Ligne",
+  title: "Ajuster le Volume Audio",
   description:
     "Augmenter ou baisser le volume de fichiers audio en ligne gratuitement. Amplifiez les enregistrements trop faibles ou normalisez vos morceaux. 100% privé dans le navigateur.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
-    title: "Ajuster le Volume Audio - Augmenter le Volume MP3 en Ligne",
+    title: "Ajuster le Volume Audio",
     description: "Amplifiez le son de vos fichiers audio directement dans votre navigateur sans téléversement.",
     url: `${siteConfig.url}/fr/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ajuster le Volume Audio ",
+    title: "Ajuster le Volume Audio",
     description: "Augmentez le volume MP3 directement dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },

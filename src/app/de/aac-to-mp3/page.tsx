@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "AAC in MP3 umwandeln - Kostenlos AAC in universelles MP3 konvertieren",
+  title: "AAC in MP3 umwandeln",
   description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
   alternates: {
     canonical: `${siteConfig.url}/de/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
-    title: "AAC in MP3 umwandeln - Kostenlos AAC in universelles MP3 konvertieren",
+    title: "AAC in MP3 umwandeln",
     description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
     url: `${siteConfig.url}/de/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AAC in MP3 umwandeln - Kostenlos AAC in universelles MP3 konvertieren",
+    title: "AAC in MP3 umwandeln",
     description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

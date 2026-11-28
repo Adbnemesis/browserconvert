@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertir AAC a MP3 Online Gratis - Audio AAC a MP3 Universal",
+  title: "Convertir AAC a MP3 Online Gratis",
   description: "Convierte AAC a MP3 online gratis. Transforma archivos de audio AAC en MP3 universal para estéreos de auto y reproductores. 100% local.",
   alternates: {
     canonical: `${siteConfig.url}/es/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
-    title: "Convertir AAC a MP3 Online Gratis - Audio AAC a MP3 Universal",
+    title: "Convertir AAC a MP3 Online Gratis",
     description: "Convierte AAC a MP3 online gratis. Transforma archivos de audio AAC en MP3 universal para estéreos de auto y reproductores. 100% local.",
     url: `${siteConfig.url}/es/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertir AAC a MP3 Online Gratis - Audio AAC a MP3 Universal",
+    title: "Convertir AAC a MP3 Online Gratis",
     description: "Convierte AAC a MP3 online gratis. Transforma archivos de audio AAC en MP3 universal para estéreos de auto y reproductores. 100% local.",
     images: [`${siteConfig.url}/og-image.png`],
   },

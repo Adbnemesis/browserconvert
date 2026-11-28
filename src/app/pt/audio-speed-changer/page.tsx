@@ -11,7 +11,7 @@ import { FastForward, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Acelerar Áudio Online - Mudar Velocidade de Músicas Grátis",
+  title: "Acelerar Áudio Online",
   description:
     "Acelere ou desacelere áudios online grátis. Ajuste o tempo de 0.5x até 2.0x sem desafinar a voz. 100% privado no navegador, sem upload para servidores.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
-    title: "Acelerar Áudio Online - Mudar Velocidade de Músicas Grátis",
+    title: "Acelerar Áudio Online",
     description: "Altere a velocidade de reprodução do áudio sem distorcer o tom diretamente no seu navegador.",
     url: `${siteConfig.url}/pt/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Acelerar Áudio Online ",
+    title: "Acelerar Áudio Online",
     description: "Acelere podcasts e músicas sem enviar arquivos para a internet.",
     images: [`${siteConfig.url}/og-image.png`],
   },

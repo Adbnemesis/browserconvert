@@ -10,7 +10,7 @@ import { Volume2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Lautstärke anpassen - MP3 lauter machen online",
+  title: "Audio Lautstärke anpassen",
   description:
     "Audiodateien kostenlos online lauter oder leiser machen. Verstärken Sie leise Sprachaufnahmen oder normalisieren Sie Musikspuren. 100% Datenschutz im Browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
-    title: "Audio Lautstärke anpassen - MP3 lauter machen online",
+    title: "Audio Lautstärke anpassen",
     description: "Verstärken Sie Audioaufnahmen direkt im Browser ohne Server-Upload.",
     url: `${siteConfig.url}/de/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Lautstärke anpassen ",
+    title: "Audio Lautstärke anpassen",
     description: "MP3 und Audio lauter machen direkt im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

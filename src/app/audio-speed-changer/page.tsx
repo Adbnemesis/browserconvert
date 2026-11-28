@@ -12,7 +12,7 @@ import { FastForward, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Speed Changer Online - Change Audio Playback Speed Free",
+  title: "Audio Speed Changer Online",
   description:
     "Speed up or slow down audio files online. Adjust tempo from 0.5x to 2.0x without pitch distortion. 100% private in-browser tool for MP3, WAV, and M4A.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
-    title: "Audio Speed Changer Online - Change Audio Playback Speed Free",
+    title: "Audio Speed Changer Online",
     description: "Speed up or slow down audio files from 0.5x to 2.0x without pitch distortion in your browser.",
     url: `${siteConfig.url}/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Speed Changer Online - Change Audio Playback Speed Free",
+    title: "Audio Speed Changer Online",
     description: "Change audio playback speed while preserving natural pitch with 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

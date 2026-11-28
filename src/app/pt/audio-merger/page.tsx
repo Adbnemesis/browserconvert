@@ -11,7 +11,7 @@ import { Layers, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Juntar Áudio Online Grátis - Unir Músicas e Faixas",
+  title: "Juntar Áudio Online Grátis",
   description:
     "Junte vários arquivos de áudio online grátis. Combine faixas de MP3, WAV e M4A em uma única música contínua. 100% privado no navegador, sem uploads.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Juntar Áudio Online Grátis - Unir Músicas e Faixas",
+    title: "Juntar Áudio Online Grátis",
     description: "Combine vários arquivos de áudio em uma única faixa contínua diretamente no navegador.",
     url: `${siteConfig.url}/pt/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Juntar Áudio Online ",
+    title: "Juntar Áudio Online",
     description: "Combine faixas de áudio sem enviar arquivos para a internet.",
     images: [`${siteConfig.url}/og-image.png`],
   },

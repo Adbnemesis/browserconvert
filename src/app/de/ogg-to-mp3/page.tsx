@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "OGG in MP3 umwandeln - Kostenlos Vorbis OGG in MP3 konvertieren",
+  title: "OGG in MP3 umwandeln",
   description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
   alternates: {
     canonical: `${siteConfig.url}/de/ogg-to-mp3`,
     languages: getHreflangAlternates("/ogg-to-mp3"),
   },
   openGraph: {
-    title: "OGG in MP3 umwandeln - Kostenlos Vorbis OGG in MP3 konvertieren",
+    title: "OGG in MP3 umwandeln",
     description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
     url: `${siteConfig.url}/de/ogg-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "OGG in MP3 umwandeln - Kostenlos Vorbis OGG in MP3 konvertieren",
+    title: "OGG in MP3 umwandeln",
     description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

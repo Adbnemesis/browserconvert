@@ -10,7 +10,7 @@ import { Scissors, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio schneiden online - Kostenloser MP3 & Musik Trimmer",
+  title: "Audio schneiden online",
   description:
     "Kostenloser Online-Audio-Cutter. Schneiden und kürzen Sie MP3-, WAV-, M4A- und FLAC-Audiodateien auf die Millisekunde genau. 100% Datenschutz in Ihrem Browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
-    title: "Audio schneiden online - Kostenloser MP3 & Musik Trimmer",
+    title: "Audio schneiden online",
     description: "Schneiden Sie Audiodateien mit Wellenform-Vorschau direkt im Browser ohne Server-Upload.",
     url: `${siteConfig.url}/de/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio schneiden online ",
+    title: "Audio schneiden online",
     description: "Audiodateien auf die Millisekunde genau zuschneiden direkt im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

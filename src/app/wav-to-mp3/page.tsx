@@ -13,7 +13,7 @@ import { FileAudio, HelpCircle, CheckCircle2, Sliders, ArrowRight } from "lucide
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "WAV to MP3 Converter - Convert Lossless WAV to MP3 Online",
+  title: "WAV to MP3 Converter",
   description:
     "Convert WAV to MP3 online for free. Compress large uncompressed WAV recordings into high-quality 320kbps or 192kbps MP3s. 100% private in-browser conversion.",
   alternates: {
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/wav-to-mp3"),
   },
   openGraph: {
-    title: "WAV to MP3 Converter - Convert Lossless WAV to MP3 Online Free",
+    title: "WAV to MP3 Converter",
     description: "Compress large uncompressed WAV recordings into high-quality 320kbps MP3s directly in your browser.",
     url: `${siteConfig.url}/wav-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WAV to MP3 Converter - Convert Lossless WAV to MP3 Online Free",
+    title: "WAV to MP3 Converter",
     description: "Compress large uncompressed WAV recordings into high-quality 320kbps MP3s. 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

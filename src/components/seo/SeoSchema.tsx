@@ -64,7 +64,7 @@ export function SeoSchema({
   breadcrumbs,
   applicationCategory = "MultimediaApplication",
   datePublished = "2026-01-01T00:00:00Z",
-  dateModified = "2026-11-16T00:00:00Z",
+  dateModified = "2026-11-28T00:00:00Z",
 }: SeoSchemaProps) {
   const currentUrl = url ? `${siteConfig.url}${url}` : siteConfig.url;
   const pageTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name} - ${siteConfig.tagline}`;
@@ -115,19 +115,13 @@ export function SeoSchema({
       applicationCategory: applicationCategory,
       operatingSystem: "All modern web browsers (Chrome, Safari, Firefox, Edge, iOS, Android)",
       browserRequirements: "Requires WebAssembly (Wasm) support",
+      isAccessibleForFree: true,
       inLanguage: languageTag,
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        ratingCount: "2840",
-        bestRating: "5",
-        worstRating: "1",
       },
       featureList: [
         "100% private in-browser audio processing via WebAssembly",

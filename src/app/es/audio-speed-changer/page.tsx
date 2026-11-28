@@ -11,7 +11,7 @@ import { FastForward, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Cambiar Velocidad de Audio Online - Acelerar o Ralentizar Audio Gratis",
+  title: "Cambiar Velocidad de Audio Online",
   description:
     "Acelera o ralentiza canciones y grabaciones de audio online. Modifica el tempo desde 0.5x hasta 2.0x sin distorsión de tono. 100% privado en tu navegador.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
-    title: "Cambiar Velocidad de Audio Online - Acelerar o Ralentizar Audio Gratis",
+    title: "Cambiar Velocidad de Audio Online",
     description: "Modifica la velocidad de reproducción de audio sin alterar el tono directamente en tu navegador.",
     url: `${siteConfig.url}/es/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cambiador de Velocidad de Audio ",
+    title: "Cambiador de Velocidad de Audio",
     description: "Acelera o ralentiza audios sin distorsión de tono con 100% de privacidad.",
     images: [`${siteConfig.url}/og-image.png`],
   },

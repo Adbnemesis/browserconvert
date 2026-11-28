@@ -13,7 +13,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "M4A to MP3 Converter - Convert Apple Voice Memos & Audio Online",
+  title: "M4A to MP3 Converter",
   description:
     "Convert M4A to MP3 online for free. Transform Apple Voice Memos and iTunes M4A audio files into universal MP3 format. Fast, free, and 100% private in your browser.",
   alternates: {
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
-    title: "M4A to MP3 Converter - Convert Apple Voice Memos & Audio Online Free",
+    title: "M4A to MP3 Converter",
     description: "Convert Apple Voice Memos and iTunes M4A files to universal MP3 format directly in your browser.",
     url: `${siteConfig.url}/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "M4A to MP3 Converter - Convert Apple Voice Memos & Audio Online Free",
+    title: "M4A to MP3 Converter",
     description: "Convert Apple Voice Memos and iTunes M4A files to MP3 with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

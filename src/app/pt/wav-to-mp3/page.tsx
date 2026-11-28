@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Converter WAV para MP3 Online Grátis - Comprimir Áudio WAV",
+  title: "Converter WAV para MP3 Online Grátis",
   description:
     "Converta WAV para MP3 online grátis. Comprima gravações WAV sem perdas para MP3 de até 320kbps. 100% privado no seu navegador, sem upload para servidores.",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/wav-to-mp3"),
   },
   openGraph: {
-    title: "Converter WAV para MP3 Online Grátis - Comprimir Áudio WAV",
+    title: "Converter WAV para MP3 Online Grátis",
     description: "Comprima gravações WAV para MP3 a 320kbps diretamente no seu navegador.",
     url: `${siteConfig.url}/pt/wav-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Conversor WAV para MP3 ",
+    title: "Conversor WAV para MP3",
     description: "Converta gravações de áudio WAV para MP3 com total privacidade.",
     images: [`${siteConfig.url}/og-image.png`],
   },

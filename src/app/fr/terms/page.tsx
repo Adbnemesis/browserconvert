@@ -1,3 +1,4 @@
+import { getHreflangAlternates } from "@/i18n";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config/site";
 import { TermsView } from "@/components/views/TermsView";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   description: "Conditions générales d'utilisation de la plateforme BrowserConvert.",
   alternates: {
     canonical: `${siteConfig.url}/fr/terms`,
+    languages: getHreflangAlternates("/terms"),
   },
   openGraph: {
     title: "Conditions d'Utilisation - BrowserConvert",

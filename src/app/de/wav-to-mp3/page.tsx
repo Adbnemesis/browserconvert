@@ -11,7 +11,7 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "WAV in MP3 umwandeln - Kostenlos Audio komprimieren",
+  title: "WAV in MP3 umwandeln",
   description:
     "WAV in MP3 kostenlos online umwandeln. Komprimieren Sie unkomprimierte WAV-Audiodateien in hochwertige 320 kbps MP3s. 100% Datenschutz im Browser, kein Server-Upload.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/wav-to-mp3"),
   },
   openGraph: {
-    title: "WAV in MP3 umwandeln - Kostenlos Audio komprimieren",
+    title: "WAV in MP3 umwandeln",
     description: "Komprimieren Sie WAV-Audiodateien direkt im Browser in 320 kbps MP3s.",
     url: `${siteConfig.url}/de/wav-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WAV in MP3 Konverter ",
+    title: "WAV in MP3 Konverter",
     description: "WAV-Dateien zu MP3 komprimieren mit 100% lokaler Privatsphäre.",
     images: [`${siteConfig.url}/og-image.png`],
   },

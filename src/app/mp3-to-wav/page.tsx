@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2, AlertTriangle } from "lucide-react
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "MP3 to WAV Converter - Convert MP3 to Uncompressed 16-Bit WAV",
+  title: "MP3 to WAV Converter",
   description:
     "Convert MP3 to WAV online for free. Decompress MP3 audio into standard 16-bit PCM WAV for DAWs, music editing, and DJ hardware. 100% private in-browser conversion.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
-    title: "MP3 to WAV Converter - Convert MP3 to Uncompressed 16-Bit WAV Free",
+    title: "MP3 to WAV Converter",
     description: "Decompress MP3 audio into uncompressed 16-bit PCM WAV for DAWs and audio editing directly in your browser.",
     url: `${siteConfig.url}/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP3 to WAV Converter - Convert MP3 to Uncompressed 16-Bit WAV Free",
+    title: "MP3 to WAV Converter",
     description: "Decompress MP3 audio into uncompressed 16-bit PCM WAV for DAWs with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

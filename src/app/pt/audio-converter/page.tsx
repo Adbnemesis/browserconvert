@@ -12,7 +12,7 @@ import { FileAudio, ArrowRight, ShieldCheck, CheckCircle2, HelpCircle } from "lu
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Conversor de Áudio Online Grátis - MP3, WAV, M4A, FLAC",
+  title: "Conversor de Áudio Online Grátis",
   description:
     "Conversor de áudio online grátis. Converta entre MP3, WAV, M4A, FLAC, AAC, OGG e OPUS com bitrates personalizados. 100% privado no navegador, sem uploads.",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
-    title: "Conversor de Áudio Online Grátis - MP3, WAV, M4A, FLAC",
+    title: "Conversor de Áudio Online Grátis",
     description: "Converta entre os principais formatos de áudio diretamente no seu navegador com total privacidade.",
     url: `${siteConfig.url}/pt/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Conversor de Áudio Online ",
+    title: "Conversor de Áudio Online",
     description: "Converta arquivos de áudio diretamente no navegador sem enviar arquivos para a internet.",
     images: [`${siteConfig.url}/og-image.png`],
   },

@@ -10,7 +10,7 @@ import { Sliders, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Modifier le Débit Audio - Régler les kbps MP3 Gratuit",
+  title: "Modifier le Débit Audio",
   description:
     "Changer le débit binaire d'un fichier audio en ligne gratuitement. Réencodez vos pistes audio en 128k, 192k, 256k ou 320 kbps. 100% privé dans le navigateur.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
-    title: "Modifier le Débit Audio - Régler les kbps MP3 Gratuit",
+    title: "Modifier le Débit Audio",
     description: "Réencodez vos fichiers audio aux débits standards directement dans votre navigateur.",
     url: `${siteConfig.url}/fr/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Modifier le Débit Audio ",
+    title: "Modifier le Débit Audio",
     description: "Réglez le débit binaire (kbps) de vos fichiers audio dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },

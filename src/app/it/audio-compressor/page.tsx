@@ -10,7 +10,7 @@ import { Minimize2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Comprimere Audio Online - Riduci Dimensioni File Audio Gratis",
+  title: "Comprimere Audio Online",
   description:
     "Comprimi file audio online gratis. Riduci le dimensioni di MP3, WAV, FLAC e M4A fino all'85% preservando una grande chiarezza sonora. 100% privato nel tuo browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-compressor"),
   },
   openGraph: {
-    title: "Comprimere Audio Online - Riduci Dimensioni File Audio Gratis",
+    title: "Comprimere Audio Online",
     description: "Riduci le dimensioni dei tuoi file MP3, WAV e FLAC direttamente nel tuo browser.",
     url: `${siteConfig.url}/it/audio-compressor`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compressore Audio Online ",
+    title: "Compressore Audio Online",
     description: "Riduci le dimensioni di file audio direttamente nel tuo browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

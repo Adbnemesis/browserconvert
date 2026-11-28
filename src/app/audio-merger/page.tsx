@@ -12,7 +12,7 @@ import { Layers, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Merger Online - Join Multiple Audio Files Together",
+  title: "Audio Merger Online",
   description:
     "Free online audio merger and joiner. Combine multiple MP3, WAV, and M4A audio files into one continuous track. 100% private in-browser audio concatenation.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Audio Merger Online - Join Multiple Audio Files Together Free",
+    title: "Audio Merger Online",
     description: "Combine multiple MP3, WAV, and M4A audio files into one seamless track with 100% in-browser privacy.",
     url: `${siteConfig.url}/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Merger Online - Join Multiple Audio Files Together Free",
+    title: "Audio Merger Online",
     description: "Combine multiple audio tracks into one seamless file with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

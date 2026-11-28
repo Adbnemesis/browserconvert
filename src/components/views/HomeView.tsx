@@ -131,6 +131,35 @@ export function HomeView({ locale = "en" }: HomeViewProps) {
             </Link>
           ))}
         </div>
+
+        {/* Complete Internal Links Matrix for All Converters & Audio Editing Tools */}
+        <div className="mt-6 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#121215] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-medium text-slate-700 dark:text-zinc-300 mr-1">
+              {content.allFormatsLabel}:
+            </span>
+            {[
+              { label: "OGG to MP3", path: "/ogg-to-mp3" },
+              { label: "OPUS to MP3", path: "/opus-to-mp3" },
+              { label: "AAC to MP3", path: "/aac-to-mp3" },
+              { label: "Audio Cutter", path: "/audio-cutter" },
+              { label: "Audio Compressor", path: "/audio-compressor" },
+              { label: "Audio Merger", path: "/audio-merger" },
+              { label: "Speed Changer", path: "/audio-speed-changer" },
+              { label: "Volume Adjuster", path: "/audio-volume-adjuster" },
+              { label: "Bitrate Changer", path: "/audio-bitrate-changer" },
+              { label: content.audioOutputsHeading, path: "/format-guide" },
+            ].map((item) => (
+              <Link
+                key={item.path}
+                href={getLocalizedPath(locale, item.path)}
+                className="rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-zinc-300 hover:border-brand-500/40 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* SECTION 3: SUPPORTED CODECS */}

@@ -11,7 +11,7 @@ import { Volume2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Aumentar Volumen de Audio Online - Subir y Bajar Volumen Gratis",
+  title: "Aumentar Volumen de Audio Online",
   description:
     "Ajusta el volumen de tus audios online gratis. Amplifica grabaciones de voz bajas o reduce audios fuertes hasta el 200%. 100% privado en tu navegador.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
-    title: "Aumentar Volumen de Audio Online - Subir y Bajar Volumen Gratis",
+    title: "Aumentar Volumen de Audio Online",
     description: "Sube el volumen de tus pistas de audio hasta un 200% directamente en tu navegador.",
     url: `${siteConfig.url}/es/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ajustador de Volumen de Audio ",
+    title: "Ajustador de Volumen de Audio",
     description: "Amplifica grabaciones de voz bajas directamente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },

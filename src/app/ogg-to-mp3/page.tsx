@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "OGG to MP3 Converter - Convert Vorbis OGG Audio to MP3 Online",
+  title: "OGG to MP3 Converter",
   description:
     "Convert OGG to MP3 online for free. Transform OGG Vorbis game sound effects, music tracks, and voice notes into universal MP3. 100% private in-browser conversion.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/ogg-to-mp3"),
   },
   openGraph: {
-    title: "OGG to MP3 Converter - Convert Vorbis OGG Audio to MP3 Online Free",
+    title: "OGG to MP3 Converter",
     description: "Transform OGG Vorbis game audio and voice recordings into universal MP3 files in your browser.",
     url: `${siteConfig.url}/ogg-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "OGG to MP3 Converter - Convert Vorbis OGG Audio to MP3 Online Free",
+    title: "OGG to MP3 Converter",
     description: "Convert OGG Vorbis audio to MP3 with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

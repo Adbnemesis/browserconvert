@@ -13,7 +13,7 @@ import { Film, FileAudio, ArrowRight, ShieldCheck, CheckCircle2, HelpCircle } fr
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "MP4 to MP3 Converter - Extract Audio from MP4 Online Free",
+  title: "MP4 to MP3 Converter",
   description:
     "Convert MP4 to MP3 online for free. Extract audio from MP4 video files directly in your browser with 320kbps high quality. 100% private, no server uploads.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
-    title: "MP4 to MP3 Converter - Extract Audio from MP4 Online Free",
+    title: "MP4 to MP3 Converter",
     description:
       "Convert MP4 to MP3 online for free. Extract high quality audio from MP4 video files directly in your browser.",
     url: `${siteConfig.url}/mp4-to-mp3`,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP4 to MP3 Converter - Extract Audio from MP4 Online Free",
+    title: "MP4 to MP3 Converter",
     description: "Extract high quality audio from MP4 video files directly in your browser with 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

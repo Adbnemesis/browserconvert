@@ -10,7 +10,7 @@ import { Scissors, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Couper Audio en Ligne - Rogner Musique et Chansons Gratuit",
+  title: "Couper Audio en Ligne",
   description:
     "Couper et rogner des fichiers audio en ligne gratuitement. Découpez MP3, WAV, M4A et FLAC avec précision à la milliseconde. 100% privé dans votre navigateur, sans téléversement.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
-    title: "Couper Audio en Ligne - Rogner Musique et Chansons Gratuit",
+    title: "Couper Audio en Ligne",
     description: "Découpez vos pistes audio directement dans votre navigateur avec aperçu en temps réel sans serveur distant.",
     url: `${siteConfig.url}/fr/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Couper Audio en Ligne ",
+    title: "Couper Audio en Ligne",
     description: "Découpez vos fichiers audio directement dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },

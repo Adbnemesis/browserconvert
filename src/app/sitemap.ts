@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Long-tail routes
   const englishOnlyRoutes: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; priority: number }[] = [];
 
-  const releaseDate = new Date("2026-11-16T00:00:00.000Z");
+  const releaseDate = new Date("2026-11-28T00:00:00.000Z");
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 

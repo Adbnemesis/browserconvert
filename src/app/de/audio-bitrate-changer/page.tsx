@@ -10,7 +10,7 @@ import { Sliders, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Bitrate ändern - MP3 kbps kostenlos anpassen",
+  title: "Audio Bitrate ändern",
   description:
     "Audio-Bitrate kostenlos online ändern. Konvertieren Sie Audiodateien in 128k, 192k, 256k oder 320 kbps. 100% Datenschutz im Browser, kein Server-Upload.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
-    title: "Audio Bitrate ändern - MP3 kbps kostenlos anpassen",
+    title: "Audio Bitrate ändern",
     description: "Re-encodieren Sie Audiodateien in Standard-Bitraten direkt im Browser.",
     url: `${siteConfig.url}/de/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Bitrate ändern ",
+    title: "Audio Bitrate ändern",
     description: "MP3 Bitrate in kbps anpassen direkt im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

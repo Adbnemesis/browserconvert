@@ -11,7 +11,7 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertir M4A en MP3 Gratuit en Ligne - Mémos Vocaux iPhone en MP3",
+  title: "Convertir M4A en MP3 Gratuit en Ligne",
   description:
     "Convertir M4A en MP3 en ligne gratuitement. Transformez les mémos vocaux Apple et fichiers iTunes M4A en MP3 universel. 100% privé dans votre navigateur, sans téléversement.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
-    title: "Convertir M4A en MP3 Gratuit en Ligne - Mémos Vocaux iPhone en MP3",
+    title: "Convertir M4A en MP3 Gratuit en Ligne",
     description: "Convertissez les mémos vocaux iPhone et fichiers M4A en MP3 universel directement dans votre navigateur.",
     url: `${siteConfig.url}/fr/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertisseur M4A en MP3 ",
+    title: "Convertisseur M4A en MP3",
     description: "Convertissez les mémos vocaux Apple en MP3 avec une confidentialité absolue.",
     images: [`${siteConfig.url}/og-image.png`],
   },

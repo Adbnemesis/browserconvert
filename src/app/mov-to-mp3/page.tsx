@@ -12,7 +12,7 @@ import { Film, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "MOV to MP3 Converter - Extract Audio from QuickTime MOV Videos",
+  title: "MOV to MP3 Converter",
   description:
     "Convert QuickTime MOV to MP3 online for free. Extract audio from iPhone videos and Mac screen recordings in high quality. 100% private in-browser conversion.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
-    title: "MOV to MP3 Converter - Extract Audio from QuickTime MOV Videos",
+    title: "MOV to MP3 Converter",
     description: "Extract high quality audio from iPhone MOV videos and Mac screen recordings in your browser.",
     url: `${siteConfig.url}/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MOV to MP3 Converter - Extract Audio from QuickTime MOV Videos",
+    title: "MOV to MP3 Converter",
     description: "Extract audio from iPhone MOV videos and Mac screen recordings with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

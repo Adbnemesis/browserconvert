@@ -11,7 +11,7 @@ import { Film, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "MP4 in MP3 umwandeln - Video zu Audio Konverter kostenlos",
+  title: "MP4 in MP3 umwandeln",
   description:
     "MP4 in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus MP4-Videos direkt in Ihrem Browser mit bis zu 320 kbps. 100% Datenschutz, kein Server-Upload.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
-    title: "MP4 in MP3 umwandeln - Video zu Audio Konverter kostenlos",
+    title: "MP4 in MP3 umwandeln",
     description: "Extrahieren Sie hochwertige MP3-Tonspuren aus MP4-Videos direkt im Browser.",
     url: `${siteConfig.url}/de/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP4 in MP3 umwandeln ",
+    title: "MP4 in MP3 umwandeln",
     description: "Extrahieren Sie Audio aus MP4-Videos direkt im Browser mit 100% lokaler Privatsphäre.",
     images: [`${siteConfig.url}/og-image.png`],
   },

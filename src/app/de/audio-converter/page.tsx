@@ -10,7 +10,7 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Kostenloser Online Audio Konverter - MP3, WAV, M4A, FLAC",
+  title: "Kostenloser Online Audio Konverter",
   description:
     "Kostenloser Online-Audio-Konverter. Konvertieren Sie zwischen MP3, WAV, M4A, FLAC, AAC, OGG und OPUS mit anpassbaren Bitraten. 100% Datenschutz in Ihrem Browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
-    title: "Kostenloser Online Audio Konverter - MP3, WAV, M4A, FLAC",
+    title: "Kostenloser Online Audio Konverter",
     description: "Konvertieren Sie alle gängigen Audioformate direkt in Ihrem Browser mit maximalem Datenschutz.",
     url: `${siteConfig.url}/de/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Konverter Online ",
+    title: "Audio Konverter Online",
     description: "Audiodateien direkt im Browser umwandeln ohne Server-Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },

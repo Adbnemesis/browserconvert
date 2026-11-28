@@ -11,7 +11,7 @@ import { Film, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Convertire MP4 in MP3 Gratis Online - Estrai Audio da Video",
+  title: "Convertire MP4 in MP3 Gratis Online",
   description:
     "Converti MP4 in MP3 online gratis. Estrai la traccia audio dai tuoi video MP4 direttamente nel tuo browser a 320 kbps. 100% privato, nessun upload su server.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
-    title: "Convertire MP4 in MP3 Gratis Online - Estrai Audio da Video",
+    title: "Convertire MP4 in MP3 Gratis Online",
     description: "Converti video MP4 in MP3 di alta qualità direttamente nel tuo browser con privacy totale.",
     url: `${siteConfig.url}/it/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convertitore MP4 in MP3 ",
+    title: "Convertitore MP4 in MP3",
     description: "Estrai audio MP3 da video MP4 direttamente nel tuo browser senza server remoti.",
     images: [`${siteConfig.url}/og-image.png`],
   },

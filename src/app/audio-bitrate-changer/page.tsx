@@ -12,7 +12,7 @@ import { Gauge, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Bitrate Changer Online - Change MP3 kbps Free",
+  title: "Audio Bitrate Changer Online",
   description:
     "Change audio bitrate online for free. Adjust bitrates to 64k, 128k, 192k, 256k, or 320k kbps for MP3, M4A, and AAC files. 100% private in-browser tool.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
-    title: "Audio Bitrate Changer Online - Change MP3 kbps Free",
+    title: "Audio Bitrate Changer Online",
     description: "Re-encode MP3, M4A, and AAC audio to 64k, 128k, 192k, 256k, or 320k kbps with 100% in-browser privacy.",
     url: `${siteConfig.url}/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Bitrate Changer Online - Change MP3 kbps Free",
+    title: "Audio Bitrate Changer Online",
     description: "Re-encode audio files to your exact target bitrate with 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

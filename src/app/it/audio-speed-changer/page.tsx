@@ -10,7 +10,7 @@ import { FastForward, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Cambiare Velocità Audio - Accelera o Rallenta Musica Online",
+  title: "Cambiare Velocità Audio",
   description:
     "Modifica la velocità di riproduzione audio online gratis. Accelera o rallenta brani MP3 senza distorcere la tonalità. 100% privato nel tuo browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
-    title: "Cambiare Velocità Audio - Accelera o Rallenta Musica Online",
+    title: "Cambiare Velocità Audio",
     description: "Modifica la velocità di riproduzione dei file audio direttamente nel tuo browser.",
     url: `${siteConfig.url}/it/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cambiare Velocità Audio ",
+    title: "Cambiare Velocità Audio",
     description: "Accelera o rallenta i tuoi file audio senza server remoti.",
     images: [`${siteConfig.url}/og-image.png`],
   },

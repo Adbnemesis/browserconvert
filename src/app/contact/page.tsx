@@ -1,3 +1,4 @@
+import { getHreflangAlternates } from "@/i18n";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config/site";
 import { ContactView } from "@/components/views/ContactView";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     "Get in touch with the BrowserConvert team. Contact us for format support, technical inquiries, bug reports, or feature suggestions.",
   alternates: {
     canonical: `${siteConfig.url}/contact`,
+    languages: getHreflangAlternates("/contact"),
   },
   openGraph: {
     title: "Contact BrowserConvert - Support & Inquiries",

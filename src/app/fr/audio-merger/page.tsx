@@ -10,7 +10,7 @@ import { Combine, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Fusionner Audio en Ligne - Assembler Chansons et Musiques Gratuit",
+  title: "Fusionner Audio en Ligne",
   description:
     "Fusionner des fichiers audio en ligne gratuitement. Combinez plusieurs pistes MP3, WAV et M4A en un seul morceau fluide. 100% privé dans votre navigateur.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Fusionner Audio en Ligne - Assembler Chansons et Musiques Gratuit",
+    title: "Fusionner Audio en Ligne",
     description: "Combinez plusieurs morceaux audio en un seul fichier directement dans votre navigateur.",
     url: `${siteConfig.url}/fr/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fusionner Audio en Ligne ",
+    title: "Fusionner Audio en Ligne",
     description: "Assemblez vos fichiers audio gratuitement dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },

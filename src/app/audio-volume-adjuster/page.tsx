@@ -12,7 +12,7 @@ import { Volume2, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Volume Adjuster Online - Boost or Soften Volume Free",
+  title: "Audio Volume Adjuster Online",
   description:
     "Adjust audio volume online for free. Boost quiet audio recordings or reduce overly loud audio tracks up to 200%. 100% private in-browser volume booster.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
-    title: "Audio Volume Adjuster Online - Boost or Soften Volume Free",
+    title: "Audio Volume Adjuster Online",
     description: "Boost quiet audio recordings or reduce loud tracks up to 200% directly in your browser with 100% privacy.",
     url: `${siteConfig.url}/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Volume Adjuster Online - Boost or Soften Volume Free",
+    title: "Audio Volume Adjuster Online",
     description: "Boost quiet audio or normalize track volume with 100% client-side privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

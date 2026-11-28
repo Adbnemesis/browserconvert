@@ -10,7 +10,7 @@ import { Combine, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio zusammenfügen online - Lieder kostenlos verbinden",
+  title: "Audio zusammenfügen online",
   description:
     "Audiodateien kostenlos online zusammenfügen. Verbinden Sie mehrere MP3-, WAV- und M4A-Titel zu einem einzigen nahtlosen Audiofile. 100% Datenschutz im Browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Audio zusammenfügen online - Lieder kostenlos verbinden",
+    title: "Audio zusammenfügen online",
     description: "Mehrere Audiospuren zu einer nahtlosen Datei kombinieren direkt im Browser ohne Server-Upload.",
     url: `${siteConfig.url}/de/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Merger Online ",
+    title: "Audio Merger Online",
     description: "Audiodateien kostenlos zusammenfügen direkt im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

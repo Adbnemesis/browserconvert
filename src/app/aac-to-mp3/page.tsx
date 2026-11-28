@@ -12,7 +12,7 @@ import { FileAudio, HelpCircle, CheckCircle2 } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "AAC to MP3 Converter - Convert Advanced Audio Coding to MP3",
+  title: "AAC to MP3 Converter",
   description:
     "Convert AAC to MP3 online for free. Transform raw AAC audio streams and streaming tracks into universal MP3 format with customizable bitrates. 100% private in-browser conversion.",
   alternates: {
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
-    title: "AAC to MP3 Converter - Convert Advanced Audio Coding to MP3 Free",
+    title: "AAC to MP3 Converter",
     description: "Transform raw AAC audio streams and streaming tracks into universal MP3 format in your browser.",
     url: `${siteConfig.url}/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AAC to MP3 Converter - Convert Advanced Audio Coding to MP3 Free",
+    title: "AAC to MP3 Converter",
     description: "Transform raw AAC audio into universal MP3 format with 100% in-browser privacy.",
     images: [`${siteConfig.url}/og-image.png`],
   },

@@ -11,7 +11,7 @@ import { Gauge, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Cambiar Bitrate de Audio Online - Modificar MP3 a 320kbps Gratis",
+  title: "Cambiar Bitrate de Audio Online",
   description:
     "Cambia el bitrate de tus archivos de audio online gratis. Ajusta a 64k, 128k, 192k, 256k o 320k kbps para MP3, M4A y AAC. 100% privado en tu navegador.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
-    title: "Cambiar Bitrate de Audio Online - Modificar MP3 a 320kbps Gratis",
+    title: "Cambiar Bitrate de Audio Online",
     description: "Recodifica audios MP3, M4A y AAC a bitrates de hasta 320 kbps directamente en tu navegador.",
     url: `${siteConfig.url}/es/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cambiador de Bitrate de Audio ",
+    title: "Cambiador de Bitrate de Audio",
     description: "Recodifica tus pistas de audio al bitrate deseado sin subir archivos a la nube.",
     images: [`${siteConfig.url}/og-image.png`],
   },

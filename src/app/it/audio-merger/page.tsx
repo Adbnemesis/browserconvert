@@ -10,7 +10,7 @@ import { Combine, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Unire File Audio Online - Combina Brani e Canzoni Gratis",
+  title: "Unire File Audio Online",
   description:
     "Unisci file audio online gratis. Combina più tracce MP3, WAV e M4A in un unico file continuo. 100% privato nel tuo browser, nessun upload.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
-    title: "Unire File Audio Online - Combina Brani e Canzoni Gratis",
+    title: "Unire File Audio Online",
     description: "Combina più tracce audio in un unico brano direttamente nel tuo browser.",
     url: `${siteConfig.url}/it/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unire File Audio Online ",
+    title: "Unire File Audio Online",
     description: "Unisci file audio gratis direttamente nel tuo browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

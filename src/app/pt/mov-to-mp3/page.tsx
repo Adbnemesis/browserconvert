@@ -11,14 +11,14 @@ import { Film, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Converter MOV para MP3 Online Grátis - Extrair Áudio de Vídeos MOV",
+  title: "Converter MOV para MP3 Online Grátis",
   description: "Converta QuickTime MOV para MP3 online grátis. Extraia áudio de vídeos do iPhone e gravações do Mac diretamente no navegador. 100% privado.",
   alternates: {
     canonical: `${siteConfig.url}/pt/mov-to-mp3`,
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
-    title: "Converter MOV para MP3 Online Grátis - Extrair Áudio de Vídeos MOV",
+    title: "Converter MOV para MP3 Online Grátis",
     description: "Converta QuickTime MOV para MP3 online grátis. Extraia áudio de vídeos do iPhone e gravações do Mac diretamente no navegador. 100% privado.",
     url: `${siteConfig.url}/pt/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Converter MOV para MP3 Online Grátis - Extrair Áudio de Vídeos MOV",
+    title: "Converter MOV para MP3 Online Grátis",
     description: "Converta QuickTime MOV para MP3 online grátis. Extraia áudio de vídeos do iPhone e gravações do Mac diretamente no navegador. 100% privado.",
     images: [`${siteConfig.url}/og-image.png`],
   },

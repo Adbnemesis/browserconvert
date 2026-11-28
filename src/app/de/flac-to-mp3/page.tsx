@@ -11,14 +11,14 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "FLAC in MP3 umwandeln - Kostenlos Hi-Res Audio in 320kbps MP3",
+  title: "FLAC in MP3 umwandeln",
   description: "FLAC in MP3 kostenlos online umwandeln. Wandeln Sie verlustfreie FLAC-Audiodateien in hochwertige 320 kbps MP3s um. 100% lokal im Browser.",
   alternates: {
     canonical: `${siteConfig.url}/de/flac-to-mp3`,
     languages: getHreflangAlternates("/flac-to-mp3"),
   },
   openGraph: {
-    title: "FLAC in MP3 umwandeln - Kostenlos Hi-Res Audio in 320kbps MP3",
+    title: "FLAC in MP3 umwandeln",
     description: "FLAC in MP3 kostenlos online umwandeln. Wandeln Sie verlustfreie FLAC-Audiodateien in hochwertige 320 kbps MP3s um. 100% lokal im Browser.",
     url: `${siteConfig.url}/de/flac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAC in MP3 umwandeln - Kostenlos Hi-Res Audio in 320kbps MP3",
+    title: "FLAC in MP3 umwandeln",
     description: "FLAC in MP3 kostenlos online umwandeln. Wandeln Sie verlustfreie FLAC-Audiodateien in hochwertige 320 kbps MP3s um. 100% lokal im Browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },

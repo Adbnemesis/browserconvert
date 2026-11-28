@@ -10,7 +10,7 @@ import { FastForward, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Audio Geschwindigkeit ändern - Musik beschleunigen & verlangsamen",
+  title: "Audio Geschwindigkeit ändern",
   description:
     "Audiodateien kostenlos online schneller oder langsamer abspielen. Ändern Sie das Tempo von MP3s ohne Tonhöhenverzerrung. 100% Datenschutz im Browser.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
-    title: "Audio Geschwindigkeit ändern - Musik beschleunigen & verlangsamen",
+    title: "Audio Geschwindigkeit ändern",
     description: "Ändern Sie die Abspielgeschwindigkeit von Audiodateien direkt im Browser.",
     url: `${siteConfig.url}/de/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audio Geschwindigkeit ändern ",
+    title: "Audio Geschwindigkeit ändern",
     description: "Audiodateien beschleunigen oder verlangsamen ohne Server-Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
