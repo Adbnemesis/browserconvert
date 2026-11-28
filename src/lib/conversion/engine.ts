@@ -102,13 +102,19 @@ class ConversionEngine {
     onProgress(15, "Reading input file");
     const ext = item.inputFormat.toLowerCase();
     const safeInputName = `in_${item.id}.${ext}`;
+    const mountDir = `/mnt_${item.id}`;
     const outFormat = item.settings.outputFormat;
     const safeOutputName = `out_${item.id}.${outFormat}`;
+    let inputPath = safeInputName;
+    let mounted = false;
 
     try {
-      // 1. Write file to FFmpeg virtual file system
-      const fileData = await fetchFile(item.file);
-      await ffmpeg.writeFile(safeInputName, fileData);
+      // 1. Mount input file zero-copy via WORKERFS (falls back to MEMFS writeFile)
+      const mountedResult = await this.mountInputFiles(ffmpeg, mountDir, [
+        { name: safeInputName, file: item.file },
+      ]);
+      inputPath = mountedResult.inputPaths[0];
+      mounted = mountedResult.mounted;
 
       if (this.isCancelled) {
         throw new Error("Conversion cancelled by user.");
@@ -133,7 +139,7 @@ class ConversionEngine {
 
       // 3. Build optimized arguments
       const args = buildFFmpegArgs({
-        inputFileName: safeInputName,
+        inputFileName: inputPath,
         outputFileName: safeOutputName,
         settings: item.settings,
         isVideoInput: item.category === "video",
@@ -166,9 +172,7 @@ class ConversionEngine {
       }
 
       // 7. Cleanup virtual FS
-      try {
-        await ffmpeg.deleteFile(safeInputName);
-      } catch (e) {}
+      await this.cleanupInputFiles(ffmpeg, mountDir, [inputPath], mounted);
       try {
         await ffmpeg.deleteFile(safeOutputName);
       } catch (e) {}
@@ -183,9 +187,7 @@ class ConversionEngine {
       return { blob, filename: finalFilename };
     } catch (err: any) {
       // Clean up on failure
-      try {
-        await ffmpeg.deleteFile(safeInputName);
-      } catch (e) {}
+      await this.cleanupInputFiles(ffmpeg, mountDir, [inputPath], mounted);
       try {
         await ffmpeg.deleteFile(safeOutputName);
       } catch (e) {}
@@ -205,17 +207,18 @@ class ConversionEngine {
     const ffmpeg = await this.getFFmpeg();
 
     onProgress(15, "Reading input file");
-    const safeInputs: string[] = [];
-    let concatListContent = "";
+    const mountDir = `/mnt_merge_${Date.now()}`;
+    const entries = files.map((file, i) => {
+      const ext = file.name.substring(file.name.lastIndexOf(".") + 1).toLowerCase();
+      return { name: `merge_in_${i}.${ext}`, file };
+    });
+    let inputPaths: string[] = entries.map((e) => e.name);
+    let mounted = false;
 
     try {
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const ext = file.name.substring(file.name.lastIndexOf(".") + 1).toLowerCase();
-        const safeName = `merge_in_${i}.${ext}`;
-        safeInputs.push(safeName);
-        await ffmpeg.writeFile(safeName, await fetchFile(file));
-      }
+      const mountedResult = await this.mountInputFiles(ffmpeg, mountDir, entries);
+      inputPaths = mountedResult.inputPaths;
+      mounted = mountedResult.mounted;
 
       onProgress(40, "Processing audio stream");
       const safeOutputName = `merged_output.${outputFormat}`;
@@ -223,7 +226,7 @@ class ConversionEngine {
       // Build filter complex for concatenating N audio streams
       // e.g. -i file0 -i file1 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1[out]" -map "[out]"
       const ffmpegArgs: string[] = [];
-      for (const input of safeInputs) {
+      for (const input of inputPaths) {
         ffmpegArgs.push("-i", input);
       }
 
@@ -236,7 +239,7 @@ class ConversionEngine {
       ffmpegArgs.push("-filter_complex", filterString, "-map", "[out]");
 
       if (outputFormat === "mp3") {
-        ffmpegArgs.push("-c:a", "libmp3lame", "-b:a", "192k");
+        ffmpegArgs.push("-c:a", "libmp3lame", "-b:a", "192k", "-compression_level", "5");
       } else if (outputFormat === "wav") {
         ffmpegArgs.push("-c:a", "pcm_s16le");
       } else if (outputFormat === "m4a") {
@@ -259,11 +262,7 @@ class ConversionEngine {
       const blob = new Blob([uint8Array as unknown as BlobPart], { type: mimeType });
 
       // Clean up
-      for (const input of safeInputs) {
-        try {
-          await ffmpeg.deleteFile(input);
-        } catch (e) {}
-      }
+      await this.cleanupInputFiles(ffmpeg, mountDir, inputPaths, mounted);
       try {
         await ffmpeg.deleteFile(safeOutputName);
       } catch (e) {}
@@ -271,12 +270,63 @@ class ConversionEngine {
       onProgress(100, "Ready to download");
       return { blob, filename: `merged_audio_${Date.now()}.${outputFormat}` };
     } catch (err: any) {
-      for (const input of safeInputs) {
-        try {
-          await ffmpeg.deleteFile(input);
-        } catch (e) {}
-      }
+      await this.cleanupInputFiles(ffmpeg, mountDir, inputPaths, mounted);
       throw err;
+    }
+  }
+
+  private async mountInputFiles(
+    ffmpeg: FFmpeg,
+    mountDir: string,
+    entries: Array<{ name: string; file: File }>
+  ): Promise<{ inputPaths: string[]; mounted: boolean }> {
+    try {
+      await ffmpeg.createDir(mountDir);
+      await ffmpeg.mount(
+        "WORKERFS" as any,
+        {
+          blobs: entries.map((entry) => ({
+            name: entry.name,
+            data: entry.file,
+          })),
+        },
+        mountDir
+      );
+      return {
+        inputPaths: entries.map((entry) => `${mountDir}/${entry.name}`),
+        mounted: true,
+      };
+    } catch {
+      for (const entry of entries) {
+        await ffmpeg.writeFile(entry.name, await fetchFile(entry.file));
+      }
+      return {
+        inputPaths: entries.map((entry) => entry.name),
+        mounted: false,
+      };
+    }
+  }
+
+  private async cleanupInputFiles(
+    ffmpeg: FFmpeg,
+    mountDir: string,
+    inputPaths: string[],
+    mounted: boolean
+  ): Promise<void> {
+    if (mounted) {
+      try {
+        await ffmpeg.unmount(mountDir);
+      } catch (e) {}
+      try {
+        await ffmpeg.deleteDir(mountDir);
+      } catch (e) {}
+      return;
+    }
+
+    for (const inputPath of inputPaths) {
+      try {
+        await ffmpeg.deleteFile(inputPath);
+      } catch (e) {}
     }
   }
 

@@ -70,6 +70,7 @@ export function buildFFmpegArgs(config: PipelineConfig): string[] {
       } else {
         args.push("-b:a", SUPPORTED_OUTPUT_FORMATS.mp3.defaultBitrate || "192k");
       }
+      args.push("-compression_level", "5");
       break;
 
     case "wav":
