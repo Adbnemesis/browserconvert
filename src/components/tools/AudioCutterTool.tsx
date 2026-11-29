@@ -10,6 +10,7 @@ import { triggerSmartlink } from "@/lib/ads/smartlink";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioCutterTool() {
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
   const [file, setFile] = useState<File | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState<number>(0);

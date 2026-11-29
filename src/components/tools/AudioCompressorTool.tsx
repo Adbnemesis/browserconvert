@@ -9,6 +9,7 @@ import { triggerSmartlink } from "@/lib/ads/smartlink";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioCompressorTool() {
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
   const [file, setFile] = useState<File | null>(null);
   const [targetBitrate, setTargetBitrate] = useState<string>("96k");
   const [targetFormat, setTargetFormat] = useState<"mp3" | "opus" | "m4a">("mp3");

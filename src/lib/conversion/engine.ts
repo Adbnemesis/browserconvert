@@ -26,6 +26,34 @@ class ConversionEngine {
     });
   }
 
+  public attachInteractionPreload(): () => void {
+    if (typeof window === "undefined" || this.isLoaded || this.isLoading) {
+      return () => {};
+    }
+
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) {
+      return () => {};
+    }
+
+    const events: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "touchstart"];
+    const cleanup = () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, onFirstInteraction);
+      }
+    };
+    const onFirstInteraction = () => {
+      cleanup();
+      this.preload();
+    };
+
+    for (const evt of events) {
+      window.addEventListener(evt, onFirstInteraction, { once: true, passive: true });
+    }
+
+    return cleanup;
+  }
+
   public async getFFmpeg(): Promise<FFmpeg> {
     if (this.isLoaded && this.ffmpeg) {
       return this.ffmpeg;
@@ -122,15 +150,18 @@ class ConversionEngine {
 
       onProgress(30, "Processing audio stream");
 
-      // 2. Set up progress listener
-      const progressHandler = ({ progress, time }: { progress: number; time: number }) => {
+      // 2. Set up progress listener (deduplicate identical frame ticks to avoid extra React renders)
+      let lastPercent = -1;
+      let lastStage: ConversionStage | null = null;
+      const progressHandler = ({ progress }: { progress: number; time: number }) => {
         if (this.currentItemId === item.id) {
-          // progress is a float from 0 to 1
-          let percent = 30 + Math.min(60, Math.max(0, Math.round(progress * 60)));
-          if (progress > 0.8) {
-            onProgress(percent, "Encoding output format");
-          } else {
-            onProgress(percent, "Processing audio stream");
+          const percent = 30 + Math.min(60, Math.max(0, Math.round(progress * 60)));
+          const stage: ConversionStage =
+            progress > 0.8 ? "Encoding output format" : "Processing audio stream";
+          if (percent !== lastPercent || stage !== lastStage) {
+            lastPercent = percent;
+            lastStage = stage;
+            onProgress(percent, stage);
           }
         }
       };
@@ -239,7 +270,7 @@ class ConversionEngine {
       ffmpegArgs.push("-filter_complex", filterString, "-map", "[out]");
 
       if (outputFormat === "mp3") {
-        ffmpegArgs.push("-c:a", "libmp3lame", "-b:a", "192k", "-compression_level", "5");
+        ffmpegArgs.push("-c:a", "libmp3lame", "-b:a", "192k", "-compression_level", "7");
       } else if (outputFormat === "wav") {
         ffmpegArgs.push("-c:a", "pcm_s16le");
       } else if (outputFormat === "m4a") {
@@ -275,35 +306,66 @@ class ConversionEngine {
     }
   }
 
+  private async mountWorkerFS(
+    ffmpeg: FFmpeg,
+    mountDir: string,
+    entries: Array<{ name: string; file: File }>
+  ): Promise<{ inputPaths: string[]; mounted: boolean }> {
+    await ffmpeg.createDir(mountDir);
+    await ffmpeg.mount(
+      "WORKERFS" as any,
+      {
+        blobs: entries.map((entry) => ({
+          name: entry.name,
+          data: entry.file,
+        })),
+      },
+      mountDir
+    );
+    return {
+      inputPaths: entries.map((entry) => `${mountDir}/${entry.name}`),
+      mounted: true,
+    };
+  }
+
+  private async writeMemFS(
+    ffmpeg: FFmpeg,
+    entries: Array<{ name: string; file: File }>
+  ): Promise<{ inputPaths: string[]; mounted: boolean }> {
+    for (const entry of entries) {
+      const data = entry.file.arrayBuffer
+        ? new Uint8Array(await entry.file.arrayBuffer())
+        : await fetchFile(entry.file);
+      await ffmpeg.writeFile(entry.name, data);
+    }
+    return {
+      inputPaths: entries.map((entry) => entry.name),
+      mounted: false,
+    };
+  }
+
   private async mountInputFiles(
     ffmpeg: FFmpeg,
     mountDir: string,
     entries: Array<{ name: string; file: File }>
   ): Promise<{ inputPaths: string[]; mounted: boolean }> {
-    try {
-      await ffmpeg.createDir(mountDir);
-      await ffmpeg.mount(
-        "WORKERFS" as any,
-        {
-          blobs: entries.map((entry) => ({
-            name: entry.name,
-            data: entry.file,
-          })),
-        },
-        mountDir
-      );
-      return {
-        inputPaths: entries.map((entry) => `${mountDir}/${entry.name}`),
-        mounted: true,
-      };
-    } catch {
-      for (const entry of entries) {
-        await ffmpeg.writeFile(entry.name, await fetchFile(entry.file));
+    // Use fast single-read MEMFS up to 100 MB to avoid Android WORKERFS Binder IPC stalls per demux packet;
+    // keep zero-copy WORKERFS for huge >100 MB videos to avoid browser tab OOM.
+    const WORKERFS_THRESHOLD_BYTES = 100 * 1024 * 1024;
+    const totalBytes = entries.reduce((sum, e) => sum + e.file.size, 0);
+
+    if (totalBytes > WORKERFS_THRESHOLD_BYTES) {
+      try {
+        return await this.mountWorkerFS(ffmpeg, mountDir, entries);
+      } catch {
+        return await this.writeMemFS(ffmpeg, entries);
       }
-      return {
-        inputPaths: entries.map((entry) => entry.name),
-        mounted: false,
-      };
+    }
+
+    try {
+      return await this.writeMemFS(ffmpeg, entries);
+    } catch {
+      return await this.mountWorkerFS(ffmpeg, mountDir, entries);
     }
   }
 

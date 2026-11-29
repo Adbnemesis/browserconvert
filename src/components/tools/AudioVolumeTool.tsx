@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { conversionEngine } from "@/lib/conversion/engine";
 import { formatBytes, getFileBaseName, getFileExtension } from "@/lib/utils/formatters";
 import { Volume2, Download, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
@@ -9,6 +9,7 @@ import { triggerSmartlink } from "@/lib/ads/smartlink";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioVolumeTool() {
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
   const [file, setFile] = useState<File | null>(null);
   const [volume, setVolume] = useState<number>(1.5);
   const [isProcessing, setIsProcessing] = useState(false);

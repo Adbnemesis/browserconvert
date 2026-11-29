@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { conversionEngine } from "@/lib/conversion/engine";
 import { formatBytes, getFileBaseName, getFileExtension } from "@/lib/utils/formatters";
 import { BITRATE_OPTIONS } from "@/lib/config/formats";
@@ -10,6 +10,7 @@ import { triggerSmartlink } from "@/lib/ads/smartlink";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioBitrateChangerTool() {
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
   const [file, setFile] = useState<File | null>(null);
   const [targetBitrate, setTargetBitrate] = useState<string>("192k");
   const [targetFormat, setTargetFormat] = useState<"mp3" | "m4a" | "aac" | "ogg">("mp3");

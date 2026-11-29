@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, DragEvent, ChangeEvent } from "react";
+import React, { useState, useRef, useEffect, DragEvent, ChangeEvent } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { validateInputFile } from "@/lib/utils/fileValidation";
 import { AudioVisualizer } from "@/components/ui/AudioVisualizer";
@@ -24,6 +24,8 @@ export function Dropzone({
   const [isDragOver, setIsDragOver] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

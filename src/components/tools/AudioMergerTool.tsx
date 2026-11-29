@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { conversionEngine } from "@/lib/conversion/engine";
 import { formatBytes, getFileExtension } from "@/lib/utils/formatters";
 import { ArrowUp, ArrowDown, Trash2, Download, AlertCircle, Loader2, Plus, Music, CheckCircle2 } from "lucide-react";
@@ -8,6 +8,7 @@ import { triggerSmartlink } from "@/lib/ads/smartlink";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioMergerTool() {
+  useEffect(() => conversionEngine.attachInteractionPreload(), []);
   const [files, setFiles] = useState<File[]>([]);
   const [outputFormat, setOutputFormat] = useState<"mp3" | "wav" | "m4a">("mp3");
   const [isMerging, setIsMerging] = useState(false);

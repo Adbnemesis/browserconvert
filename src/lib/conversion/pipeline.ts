@@ -32,8 +32,8 @@ export function buildFFmpegArgs(config: PipelineConfig): string[] {
     }
   }
 
-  // 4. Disable video stream explicitly (ensure audio-only output)
-  args.push("-vn");
+  // 4. Disable video, subtitle, and data streams explicitly (fast audio-only demux/output)
+  args.push("-vn", "-sn", "-dn");
 
   // 5. Build audio filters (volume, speed, etc.)
   const audioFilters: string[] = [];
@@ -70,7 +70,7 @@ export function buildFFmpegArgs(config: PipelineConfig): string[] {
       } else {
         args.push("-b:a", SUPPORTED_OUTPUT_FORMATS.mp3.defaultBitrate || "192k");
       }
-      args.push("-compression_level", "5");
+      args.push("-compression_level", "7");
       break;
 
     case "wav":
