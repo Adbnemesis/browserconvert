@@ -64,6 +64,6 @@ During video conversion, the `-vn` argument discards video stream demuxing overh
 
 ## 5. Privacy, Offline Operation & Compliance
 - **Offline Capability**: Once initial static assets and WebAssembly binaries are cached via Cache-Control headers, conversions operate offline without an active internet connection.
-- **Support & Security Contact**: adbnemesis88@gmail.com
+- **Support & Security Contact**: contact@browserconvert.net
 - **Terms of Service**: https://browserconvert.net/terms
 - **Privacy Policy**: https://browserconvert.net/privacy

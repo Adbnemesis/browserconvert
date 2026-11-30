@@ -15,7 +15,7 @@ export function ContactForm({ locale = "en" }: ContactFormProps) {
   const [copied, setCopied] = useState(false);
 
   const t = getContactFormStrings(locale);
-  const targetEmail = siteConfig.contactEmail || "adbnemesis88@gmail.com";
+  const targetEmail = siteConfig.contactEmail || "contact@browserconvert.net";
 
   const handleCopyEmail = async () => {
     try {
