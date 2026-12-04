@@ -252,8 +252,9 @@ export function Converter({
         });
       } catch (err: any) {
         const errorMessage = err?.message || "Failed to process audio stream with this codec.";
+        const normalizedError = typeof errorMessage === "string" ? errorMessage.toLowerCase() : "";
         const wasCancelled =
-          typeof errorMessage === "string" && errorMessage.toLowerCase().includes("cancelled");
+          normalizedError.includes("cancelled") || normalizedError.includes("ffmpeg.terminate");
 
         if (wasCancelled) {
           setItems((prev) =>

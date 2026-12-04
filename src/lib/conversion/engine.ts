@@ -76,29 +76,42 @@ class ConversionEngine {
         }
 
         // Fetch local core JS and WebAssembly binaries concurrently and reuse blob URLs in-session
-        const [coreURL, wasmURL] = await Promise.all([
-          this.cachedCoreURL
-            ? Promise.resolve(this.cachedCoreURL)
-            : toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript"),
-          this.cachedWasmURL
-            ? Promise.resolve(this.cachedWasmURL)
-            : toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm"),
-        ]);
+        try {
+          const [coreURL, wasmURL] = await Promise.all([
+            this.cachedCoreURL
+              ? Promise.resolve(this.cachedCoreURL)
+              : toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript"),
+            this.cachedWasmURL
+              ? Promise.resolve(this.cachedWasmURL)
+              : toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm"),
+          ]);
 
-        this.cachedCoreURL = coreURL;
-        this.cachedWasmURL = wasmURL;
+          this.cachedCoreURL = coreURL;
+          this.cachedWasmURL = wasmURL;
 
-        await instance.load({
-          coreURL,
-          wasmURL,
-        });
+          await instance.load({
+            coreURL,
+            wasmURL,
+          });
+        } catch (blobLoadErr) {
+          // Clear potentially bad cached blob URLs and fall back to direct same-origin URLs
+          // (helps on low-memory mobile browsers or environments that restrict blob: workers)
+          this.cachedCoreURL = null;
+          this.cachedWasmURL = null;
+          const origin = window.location.origin;
+          await instance.load({
+            coreURL: `${origin}/ffmpeg/ffmpeg-core.js`,
+            wasmURL: `${origin}/ffmpeg/ffmpeg-core.wasm`,
+          });
+        }
 
         this.ffmpeg = instance;
         this.isLoaded = true;
-      } catch (err) {
+      } catch (err: any) {
         console.error("Failed to load FFmpeg engine:", err);
+        const detail = err?.message ? ` (${err.message})` : "";
         throw new Error(
-          "Failed to initialize conversion engine in this browser. Please make sure your browser is up to date."
+          `Failed to initialize conversion engine in this browser${detail}. Please make sure your browser is up to date.`
         );
       } finally {
         this.isLoading = false;
@@ -222,6 +235,10 @@ class ConversionEngine {
       try {
         await ffmpeg.deleteFile(safeOutputName);
       } catch (e) {}
+
+      if (this.isCancelled) {
+        throw new Error("Conversion cancelled by user.");
+      }
 
       throw err;
     } finally {
