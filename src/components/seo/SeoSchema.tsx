@@ -64,9 +64,10 @@ export function SeoSchema({
   breadcrumbs,
   applicationCategory = "MultimediaApplication",
   datePublished = "2026-01-01T00:00:00Z",
-  dateModified = "2026-11-28T00:00:00Z",
+  dateModified = "2026-12-07T00:00:00Z",
 }: SeoSchemaProps) {
-  const currentUrl = url ? `${siteConfig.url}${url}` : siteConfig.url;
+  const normalizedPath = url && url !== "/" ? url.replace(/\/$/, "") : "";
+  const currentUrl = `${siteConfig.url}${normalizedPath}`;
   const pageTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name} - ${siteConfig.tagline}`;
   const pageDesc = description || siteConfig.description;
   const languageTag = LOCALE_TO_LANGUAGE_TAG[locale] || "en-US";
@@ -101,7 +102,34 @@ export function SeoSchema({
       height: 512,
     },
     email: siteConfig.contactEmail,
-    sameAs: siteConfig.links.github ? [siteConfig.links.github] : [],
+    ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: siteConfig.contactEmail,
+      availableLanguage: ["English", "German", "Spanish", "Portuguese", "French", "Italian"],
+    },
+  });
+
+  // 2b. WebPage node – ties every entity on the page together and carries freshness signals
+  graph.push({
+    "@type": "WebPage",
+    "@id": `${currentUrl}/#webpage`,
+    url: currentUrl,
+    name: pageTitle,
+    description: pageDesc,
+    inLanguage: languageTag,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/og-image.png`,
+      width: 1200,
+      height: 630,
+    },
+    datePublished,
+    dateModified,
+    ...(breadcrumbs && breadcrumbs.length > 0 ? { breadcrumb: { "@id": `${currentUrl}/#breadcrumbs` } } : {}),
+    ...(pageType === "application" ? { mainEntity: { "@id": `${currentUrl}/#application` } } : {}),
   });
 
   // 3. WebApplication / SoftwareApplication Schema

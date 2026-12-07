@@ -43,6 +43,22 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Keep Vercel preview / deployment URLs out of search indexes (duplicate content).
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      // Common alternate slugs people type or link to -> canonical tool pages
+      { source: "/mp3-cutter", destination: "/audio-cutter", permanent: true },
+      { source: "/audio-joiner", destination: "/audio-merger", permanent: true },
+      { source: "/mp3-joiner", destination: "/audio-merger", permanent: true },
+      { source: "/mp3-converter", destination: "/audio-converter", permanent: true },
+      { source: "/extract-audio-from-video", destination: "/video-to-mp3", permanent: true },
     ];
   },
 };

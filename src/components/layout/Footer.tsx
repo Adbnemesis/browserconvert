@@ -238,6 +238,25 @@ export function Footer() {
                     : "FLAC to MP3"}
                 </Link>
               </li>
+              {currentLocale === "en" && (
+                <>
+                  <li>
+                    <Link href="/video-to-mp3" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      Video to MP3
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/m4a-to-wav" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      M4A to WAV
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/conversions" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      All conversions
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
 
@@ -324,6 +343,13 @@ export function Footer() {
                   {t.nav.contact}
                 </Link>
               </li>
+              {currentLocale === "en" && (
+                <li>
+                  <Link href="/alternatives" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                    Compare converters
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         </div>

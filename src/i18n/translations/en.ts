@@ -58,8 +58,8 @@ export const enTranslations: TranslationSchema = {
         desc: "Audio files never leave your computer. WebAssembly processes audio locally in memory with zero cloud uploads.",
       },
       noUploads: {
-        title: "Unlimited File Sizes",
-        desc: "No artificial 50MB file size limits or paywalls. Convert full-length podcasts, concerts, and long audiobooks effortlessly.",
+        title: "Large Files up to 1 GB",
+        desc: "No 50 MB caps, daily quotas, or paywalls. Files up to 1 GB each. Convert full-length podcasts, concerts, and long audiobooks effortlessly.",
       },
       highSpeed: {
         title: "Hardware-Accelerated",

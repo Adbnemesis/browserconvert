@@ -7,7 +7,7 @@ Unlike legacy cloud-based converters (CloudConvert, Zamzar, Convertio) that uplo
 - Binary Runtime: WebAssembly (Wasm) compiled FFmpeg 0.12+ core.
 - Execution Boundary: Client-side browser sandbox; media files are read into local Uint8Array buffers via HTML5 File API and FileReader.
 - Network Data Transfer: 0 bytes of multimedia payload are transmitted across the internet. Only static application bundle assets (JS, CSS, Wasm binary) are fetched once.
-- Processing Speed: 10x to 25x faster than cloud-upload services by eliminating upload and download bottlenecks on multi-megabyte and gigabyte video files.
+- Processing Speed: no upload or download step; conversion speed depends on the device CPU. Skipping the upload makes large videos start converting immediately.
 - Memory Lifecycle: Converted outputs are generated as Blob objects and assigned URL.createObjectURL references. Blob URLs are automatically revoked upon queue clearance or download to release browser heap memory.
 - Zero Data Retention: 100% GDPR, CCPA, and HIPAA privacy compliant by design since user files never leave the local machine.
 
@@ -51,7 +51,7 @@ During video conversion, the `-vn` argument discards video stream demuxing overh
 3. **Audio Compressor (/audio-compressor)**: Re-encodes audio tracks into optimized lossy representations (64k to 128k) yielding 50% to 85% file size reductions.
 4. **Audio Bitrate Changer (/audio-bitrate-changer)**: Allows explicit manual assignment of output bitrate targets.
 5. **Audio Speed Changer (/audio-speed-changer)**: Adjusts tempo from 0.5x to 2.0x via `atempo` audio filter while maintaining acoustic pitch.
-6. **Audio Volume Adjuster (/audio-volume-adjuster)**: Attenuates or amplifies audio levels from -20 dB to +20 dB via `volume` audio filter with clipping protection.
+6. **Audio Volume Adjuster (/audio-volume-adjuster)**: Attenuates or amplifies audio levels from 10% to 200% via the FFmpeg `volume` audio filter.
 7. **Format Guide (/format-guide)**: Comprehensive technical comparison table and codec reference for bitrates, lossy vs. lossless specifications, and device compatibility.
 
 ## 4. Multilingual Route Directory

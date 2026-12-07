@@ -123,8 +123,13 @@ export const VALID_CANONICAL_ROUTES = new Set([
 export function getLocalizedPath(locale: Locale, canonicalPath: string): string {
   const cleanPath = canonicalPath.startsWith("/") ? canonicalPath : canonicalPath ? `/${canonicalPath}` : "";
   const pathToCheck = cleanPath || "/";
+  // English lives at the root and also hosts English-only pages (programmatic
+  // conversions, comparisons), so any path is valid for the default locale.
+  if (locale === DEFAULT_LOCALE) {
+    return cleanPath || "/";
+  }
   if (!VALID_CANONICAL_ROUTES.has(pathToCheck) && !VALID_CANONICAL_ROUTES.has(cleanPath)) {
-    return locale === DEFAULT_LOCALE ? "/" : `/${locale}`;
+    return `/${locale}`;
   }
   if (locale === DEFAULT_LOCALE) {
     return cleanPath || "/";

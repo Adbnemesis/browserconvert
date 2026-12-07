@@ -3,7 +3,7 @@
 ## 100% Free Forever
 - **Price**: $0/month | $0/year
 - **Registration**: Not required (no account, no email, no credit card)
-- **Usage Limits**: Unlimited conversions per day
+- **Usage Limits**: Unlimited conversions per day (files up to 1 GB each)
 - **Batch Processing**: Unlimited file queue
 - **File Privacy**: 100% client-side (files processed in local browser memory; never uploaded to servers)
 - **Included Features**:
@@ -14,7 +14,7 @@
   - Audio Compressor with lossless/lossy ratio presets
   - Bitrate Changer (64k to 320k)
   - Speed Changer (0.5x to 2.0x with pitch correction)
-  - Volume Adjuster (-20 dB to +20 dB boost)
+  - Volume Adjuster (10% to 200%)
   - Batch ZIP download
   - Custom bitrate, sample rate, channels, and time trimming
 - **Support**: Free community support via contact@browserconvert.net

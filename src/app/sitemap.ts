@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config/site";
 import { LOCALES, DEFAULT_LOCALE, getLocalizedPath } from "@/i18n";
+import { CONVERSION_PAGES } from "@/lib/seo/conversions";
+import { COMPETITORS } from "@/lib/seo/alternatives";
+import { CONTENT_LAST_UPDATED_ISO } from "@/lib/seo/freshness";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Routes available across all 6 supported locales
@@ -30,9 +33,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Long-tail routes
-  const englishOnlyRoutes: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; priority: number }[] = [];
+  // English-only programmatic & comparison routes (no localized equivalents yet, so no hreflang)
+  const englishOnlyRoutes: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; priority: number }[] = [
+    { path: "/conversions", changeFrequency: "weekly", priority: 0.85 },
+    ...CONVERSION_PAGES.map((p) => ({
+      path: `/${p.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: p.slug === "video-to-mp3" ? 0.9 : 0.8,
+    })),
+    { path: "/alternatives", changeFrequency: "monthly", priority: 0.7 },
+    ...COMPETITORS.map((c) => ({ path: `/alternatives/${c.slug}`, changeFrequency: "monthly" as const, priority: 0.65 })),
+  ];
 
-  const releaseDate = new Date("2026-11-28T00:00:00.000Z");
+  // lastmod must reflect real content changes (see src/lib/seo/freshness.ts)
+  const releaseDate = new Date(`${CONTENT_LAST_UPDATED_ISO}T00:00:00.000Z`);
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 

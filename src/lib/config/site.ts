@@ -11,6 +11,8 @@ export interface SiteConfig {
     kofi?: string;
   };
   contactEmail: string;
+  /** Verified official brand profiles only (used for Organization.sameAs). Never list URLs that 404. */
+  sameAs: string[];
   ads: {
     enabled: boolean;
     client?: string;
@@ -29,14 +31,17 @@ export const siteConfig: SiteConfig = {
   shortName: "BrowserConvert",
   tagline: "Free Online In-Browser Media & Audio Converter",
   description:
-    "Convert audio files and extract audio from videos directly in your browser. 100% private, free, and fast. Support for MP3, WAV, M4A, FLAC, AAC, OGG, OPUS, MP4, MOV, and more.",
+    "Free online audio converter that runs in your browser. Convert MP3, WAV, M4A, FLAC, AAC, OGG and OPUS, or extract audio from MP4, MOV, MKV and WEBM video. No uploads, no sign-up, no daily limits.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://browserconvert.net",
   author: "BrowserConvert Team",
   links: {
-    github: "https://github.com/browserconvert/browserconvert",
     kofi: "https://ko-fi.com/nemistory",
   },
   contactEmail: "contact@browserconvert.net",
+  sameAs: (process.env.NEXT_PUBLIC_SAME_AS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
   ads: {
     enabled: process.env.NEXT_PUBLIC_ADS_ENABLED === "true",
     client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",

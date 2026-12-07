@@ -149,10 +149,27 @@ export function HomeView({ locale = "en" }: HomeViewProps) {
               { label: "Volume Adjuster", path: "/audio-volume-adjuster" },
               { label: "Bitrate Changer", path: "/audio-bitrate-changer" },
               { label: content.audioOutputsHeading, path: "/format-guide" },
+              ...(locale === "en"
+                ? [
+                    { label: "Video to MP3", path: "/video-to-mp3" },
+                    { label: "WEBM to MP3", path: "/webm-to-mp3" },
+                    { label: "MKV to MP3", path: "/mkv-to-mp3" },
+                    { label: "AVI to MP3", path: "/avi-to-mp3" },
+                    { label: "MP4 to WAV", path: "/mp4-to-wav" },
+                    { label: "M4A to WAV", path: "/m4a-to-wav" },
+                    { label: "FLAC to WAV", path: "/flac-to-wav" },
+                    { label: "WAV to FLAC", path: "/wav-to-flac" },
+                    { label: "WMA to MP3", path: "/wma-to-mp3" },
+                    { label: "AIFF to MP3", path: "/aiff-to-mp3" },
+                    { label: "MP3 to M4A", path: "/mp3-to-m4a" },
+                    { label: "OPUS to WAV", path: "/opus-to-wav" },
+                    { label: "All conversions →", path: "/conversions" },
+                  ]
+                : []),
             ].map((item) => (
               <Link
                 key={item.path}
-                href={getLocalizedPath(locale, item.path)}
+                href={locale === "en" ? item.path : getLocalizedPath(locale, item.path)}
                 className="rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-zinc-300 hover:border-brand-500/40 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
               >
                 {item.label}
@@ -326,7 +343,7 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Kostenloser Online-Audiokonverter & Video-zu-Audio-Extraktor",
         seoDescription: "Konvertieren Sie Audiodateien und extrahieren Sie Tonspuren aus MP4-, MOV- und MKV-Videos online kostenlos. 100% privat im Browser.",
         visualizerBadge: "100% Privat · Auf dem Gerät verarbeitet",
-        heroTitlePrefix: "Audio- und Videodateien umwandeln.",
+        heroTitlePrefix: "Kostenloser Audiokonverter & Video in MP3.",
         heroTitleHighlight: "Lokal in Ihrem Browser",
         heroSubtitle: "Konvertieren Sie MP3, WAV, M4A, FLAC und extrahieren Sie Tonspuren aus MP4- oder MOV-Videos. Verarbeitung im Browser-RAM ohne Uploads.",
         dropzoneHeadline: "Audio- oder Videodateien hier ablegen",
@@ -413,7 +430,7 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Convertidor de Audio Online Gratis y Extractor de Video a Audio",
         seoDescription: "Convierte archivos de audio y extrae sonido de videos MP4, MOV y MKV online gratis. Procesamiento 100% privado en el navegador.",
         visualizerBadge: "100% Privado · Procesado en tu dispositivo",
-        heroTitlePrefix: "Convierte archivos de audio y video.",
+        heroTitlePrefix: "Convertidor de audio gratis y video a MP3.",
         heroTitleHighlight: "Localmente en tu navegador",
         heroSubtitle: "Convierte MP3, WAV, M4A, FLAC y extrae audio de videos MP4 o MOV. El procesamiento se ejecuta en la memoria del navegador sin subidas.",
         dropzoneHeadline: "Arrastra archivos de audio o video aquí",
@@ -500,7 +517,7 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Conversor de Áudio Online Grátis e Extrator de Vídeo para Áudio",
         seoDescription: "Converta arquivos de áudio e extraia som de vídeos MP4, MOV e MKV online grátis. Processamento 100% privado no navegador.",
         visualizerBadge: "100% Privado · Processado no aparelho",
-        heroTitlePrefix: "Converta arquivos de áudio e vídeo.",
+        heroTitlePrefix: "Conversor de áudio grátis e vídeo para MP3.",
         heroTitleHighlight: "Localmente no seu navegador",
         heroSubtitle: "Converta MP3, WAV, M4A, FLAC e extraia áudio de vídeos MP4 ou MOV. Processamento na memória do navegador sem envio de arquivos.",
         dropzoneHeadline: "Arraste arquivos de áudio ou vídeo para cá",
@@ -587,7 +604,7 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Convertisseur Audio en Ligne Gratuit & Extracteur Vidéo vers Audio",
         seoDescription: "Convertissez des fichiers audio et extrayez le son de vidéos MP4, MOV et MKV en ligne gratuitement. 100% privé dans le navigateur.",
         visualizerBadge: "100% Privé · Traité sur votre appareil",
-        heroTitlePrefix: "Convertissez vos fichiers audio et vidéo.",
+        heroTitlePrefix: "Convertisseur audio gratuit & vidéo en MP3.",
         heroTitleHighlight: "Localement dans votre navigateur",
         heroSubtitle: "Convertissez MP3, WAV, M4A, FLAC et extrayez l'audio de vidéos MP4 ou MOV. Le traitement s'exécute dans la mémoire du navigateur sans envoi.",
         dropzoneHeadline: "Déposez vos fichiers audio ou vidéo ici",
@@ -674,7 +691,7 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Convertitore Audio Online Gratuito & Estrattore Video in Audio",
         seoDescription: "Converti file audio ed estrai audio da video MP4, MOV e MKV online gratis. Elaborazione 100% privata nel browser.",
         visualizerBadge: "100% Privato · Elaborato sul dispositivo",
-        heroTitlePrefix: "Converti file audio e video.",
+        heroTitlePrefix: "Convertitore audio gratuito & video in MP3.",
         heroTitleHighlight: "Localmente nel tuo browser",
         heroSubtitle: "Converti MP3, WAV, M4A, FLAC ed estrai audio da video MP4 o MOV. Elaborazione nella memoria del browser senza caricamento di file.",
         dropzoneHeadline: "Trascina qui i file audio o video",
@@ -761,8 +778,8 @@ function getHomeContent(locale: Locale) {
         seoTitle: "Free Online Audio Converter & Video to Audio Extractor",
         seoDescription: "Convert audio files and extract audio from MP4, MOV, and MKV videos online for free. 100% private in-browser processing. No uploads, no limits.",
         visualizerBadge: "100% Private · Processed on Device",
-        heroTitlePrefix: "Convert audio and video files.",
-        heroTitleHighlight: "Locally in your browser",
+        heroTitlePrefix: "Free audio converter & video to MP3.",
+        heroTitleHighlight: "Processed locally in your browser",
         heroSubtitle: "Convert MP3, WAV, M4A, FLAC, and extract audio from MP4 or MOV videos. Processing runs in browser memory with zero file uploads.",
         dropzoneHeadline: "Drop audio or video files here",
         dropzoneSubheadline: "MP3, WAV, M4A, FLAC, MP4, MOV, MKV and more · Processed on device",

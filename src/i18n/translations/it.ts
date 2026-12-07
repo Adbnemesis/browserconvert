@@ -58,7 +58,7 @@ export const itTranslations: TranslationSchema = {
         desc: "I tuoi file audio non lasciano mai il tuo computer. WebAssembly elabora l'audio localmente nella memoria senza trasferimenti cloud.",
       },
       noUploads: {
-        title: "Dimensioni File Illimitate",
+        title: "File grandi fino a 1 GB",
         desc: "Nessun limite artificiale di 50MB o abbonamenti a pagamento. Converti podcast integrali, concerti e audiolibri facilmente.",
       },
       highSpeed: {

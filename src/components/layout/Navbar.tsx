@@ -98,7 +98,8 @@ export function Navbar() {
 
   const homeHref = getLocalizedPath(currentLocale, "");
   const audioConverterHref = getLocalizedPath(currentLocale, "/audio-converter");
-  const videoToMp3Href = getLocalizedPath(currentLocale, "/mp4-to-mp3");
+  // English has a dedicated generic "video to MP3" page; other locales use MP4 to MP3.
+  const videoToMp3Href = currentLocale === "en" ? "/video-to-mp3" : getLocalizedPath(currentLocale, "/mp4-to-mp3");
   const formatGuideHref = getLocalizedPath(currentLocale, "/format-guide");
   const aboutHref = getLocalizedPath(currentLocale, "/about");
 
