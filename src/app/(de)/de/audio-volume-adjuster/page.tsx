@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Audio Lautstärke anpassen",
   description:
-    "Audiodateien kostenlos online lauter oder leiser machen. Verstärken Sie leise Sprachaufnahmen oder normalisieren Sie Musikspuren. 100% Datenschutz im Browser.",
+    "Audiolautstärke kostenlos online anpassen. Machen Sie Audiodateien bis 1 GB per Regler (10 % bis 200 %) lokal im Browser lauter oder leiser – ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/audio-volume-adjuster`,
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
     title: "Audio Lautstärke anpassen",
-    description: "Verstärken Sie Audioaufnahmen direkt im Browser ohne Server-Upload.",
+    description: "Lautstärke von Audiodateien bis 1 GB per Regler (10 % bis 200 %) lokal im Browser verstärken oder absenken – ohne Upload.",
     url: `${siteConfig.url}/de/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Audio Lautstärke anpassen",
-    description: "MP3 und Audio lauter machen direkt im Browser.",
+    description: "Audiodateien per Regler (10 % bis 200 %) lokal im Browser lauter oder leiser machen – ohne Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function GermanAudioVolumeAdjusterPage() {
   const faqs = [
     {
-      q: "Wie mache ich eine leise Audiodatei lauter?",
-      a: "Wählen Sie Ihre Audiodatei aus und stellen Sie den Schieberegler auf über 100% (z.B. 150% oder 200%). Unser Tool verstärkt das Audiosignal sauber und verzerrungsfrei.",
+      q: "Wie mache ich eine Audiodatei lauter – und kann es zu Verzerrungen kommen?",
+      a: "Über die Vorlagen (50 % bis 200 %) oder den Schieberegler von 10 % bis 200 % wendet das Tool eine einfache lineare Verstärkung an – ohne automatische Pegelanpassung und ohne Übersteuerungsschutz. Wenn Sie bereits laute Aufnahmen zu stark anheben, kann der Ton übersteuern (Clipping) und verzerren.",
     },
     {
       q: "Wird die Datei auf einen Server hochgeladen?",
-      a: "Nein. Die Lautstärkeregelung wird vollständig im Browser über WebAssembly durchgeführt. Ihre privaten Sprachnotizen bleiben geschützt.",
+      a: "Nein. Dateien bis zu 1 GB pro Datei werden lokal im Browser über WebAssembly verarbeitet und nie hochgeladen.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function GermanAudioVolumeAdjusterPage() {
       <SeoSchema
         locale="de"
         title="Audio Lautstärke anpassen online"
-        description="Verstärken Sie leise Audiodateien direkt im Browser bei 100% lokalem Datenschutz."
+        description="Passen Sie die Lautstärke von Audiodateien bis 1 GB per linearer Verstärkung (10 % bis 200 %) lokal im Browser an – ohne Upload."
         url="/de/audio-volume-adjuster"
         breadcrumbs={[{ label: "Tools", href: "/de" }, { label: "Lautstärke Anpassen", href: "/de/audio-volume-adjuster" }]}
         faqs={faqs}
@@ -57,9 +57,9 @@ export default function GermanAudioVolumeAdjusterPage() {
           name: "So passen Sie die Audiolautstärke online an",
           description: "Machen Sie Audiodateien in drei einfachen Schritten lauter oder leiser.",
           steps: [
-            { name: "Datei auswählen", text: "Ziehen Sie Ihre Audiodatei in das Tool." },
-            { name: "Lautstärke regeln", text: "Wählen Sie den gewünschten Prozentsatz der Verstärkung." },
-            { name: "Speichern", text: "Klicken Sie auf Anwenden und laden Sie die optimierte Datei herunter." },
+            { name: "Datei auswählen", text: "Wählen Sie Ihre Audiodatei (bis 1 GB) von Ihrem Gerät aus." },
+            { name: "Lautstärke regeln", text: "Wählen Sie eine Vorlage oder stellen Sie den Regler zwischen 10 % und 200 % ein." },
+            { name: "Speichern", text: "Klicken Sie auf Anwenden und laden Sie die angepasste Datei herunter." },
           ],
         }}
       />
@@ -74,20 +74,20 @@ export default function GermanAudioVolumeAdjusterPage() {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 px-3 py-1 text-xs text-slate-600 dark:text-zinc-300">
           <Volume2 className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
-          <span>Audiolautstärke optimieren</span>
+          <span>Audiolautstärke anpassen</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
           Audio Lautstärke anpassen online
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Verstärken Sie leise MP3s oder dämpfen Sie zu laute Tonspuren. 100% Datenschutz in Ihrem Browser.
+          Machen Sie leise Audiodateien bis 1 GB lauter oder senken Sie zu laute Spuren ab (10 % bis 200 %, lineare Verstärkung). Lokal im Browser verarbeitet, nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
-        title="Audiodateien lauter machen ohne Qualitätsverlust"
-        lead="BrowserConvert normalisiert Audiosignale lokal im Arbeitsspeicher Ihres Endgeräts."
-        body="Retten Sie leise Sprachnotizen, Telefonmitschnitte oder Unterrichtsaufnahmen mit einem Klick, ohne vertrauliche Inhalte an fremde Server übermitteln zu müssen."
+        title="Audiodateien lokal im Browser lauter oder leiser machen"
+        lead="BrowserConvert wendet eine einfache lineare Verstärkung von 10 % bis 200 % lokal im Browser an."
+        body="Verstärken Sie leise Sprachnotizen oder dämpfen Sie zu laute Aufnahmen direkt auf Ihrem Gerät, ohne Dateien hochzuladen. Es gibt keine automatische Lautheitsanpassung und keinen Clipping-Schutz – heben Sie bereits lautes Audio daher vorsichtig an, um Übersteuerung zu vermeiden."
         icon="sliders"
       />
 

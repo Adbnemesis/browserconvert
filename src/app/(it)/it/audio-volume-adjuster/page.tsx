@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Regolare Volume Audio",
   description:
-    "Aumenta o diminuisci il volume di file audio online gratis. Amplifica registrazioni vocali basse o normalizza brani musicali. 100% privato nel tuo browser.",
+    "Regola il volume audio gratis nel browser. Aumenta registrazioni basse fino al 200% o riduci tracce forti fino al 10%. Elaborazione locale, nessun upload.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-volume-adjuster`,
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
     title: "Regolare Volume Audio",
-    description: "Amplifica il volume di file audio direttamente nel tuo browser senza upload su server.",
+    description: "Aumenta il volume fino al 200% o riducilo fino al 10% direttamente nel browser, senza caricare file su alcun server.",
     url: `${siteConfig.url}/it/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Regolare Volume Audio",
-    description: "Aumenta il volume di file MP3 direttamente nel tuo browser.",
+    description: "Regola il volume di file audio dal 10% al 200% direttamente nel browser, senza caricamenti.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function ItalianAudioVolumeAdjusterPage() {
   const faqs = [
     {
-      q: "Come posso rendere un file audio più forte?",
-      a: "Seleziona il tuo file e imposta il cursore del volume sopra il 100% (es. 150% o 200%). Il nostro algoritmo amplifica il segnale sonoro in modo pulito e senza distorsioni sgradevoli.",
+      q: "Come posso rendere un file audio più forte e c'è rischio di distorsione?",
+      a: "Seleziona il file e usa i preset o il cursore dal 10% al 200% (es. 125%, 150% o 200%). Lo strumento applica un semplice guadagno lineare, senza livellamento automatico né protezione dal clipping: amplificare troppo un audio già forte può saturare i picchi e causare distorsione, quindi conviene scegliere aumenti graduali e riascoltare il risultato.",
     },
     {
       q: "I miei file audio vengono caricati su qualche server?",
-      a: "No. La regolazione del volume viene effettuata interamente all'interno del tuo browser tramite WebAssembly.",
+      a: "No. La regolazione del volume viene effettuata localmente nel tuo browser tramite WebAssembly e i file non vengono mai caricati su server esterni.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function ItalianAudioVolumeAdjusterPage() {
       <SeoSchema
         locale="it"
         title="Regolare Volume Audio Online Gratis"
-        description="Amplifica il volume di tracce audio deboli direttamente nel tuo browser con privacy totale."
+        description="Regola il volume di file audio dal 10% al 200% con guadagno lineare direttamente nel browser, senza caricamenti su server."
         url="/it/audio-volume-adjuster"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Regola Volume", href: "/it/audio-volume-adjuster" }]}
         faqs={faqs}
@@ -58,8 +58,8 @@ export default function ItalianAudioVolumeAdjusterPage() {
           description: "Aumenta o diminuisci il suono in tre semplici passaggi.",
           steps: [
             { name: "Seleziona il file", text: "Trascina il tuo file audio nello strumento." },
-            { name: "Regola il volume", text: "Scegli la percentuale di amplificazione o attenuazione." },
-            { name: "Salva", text: "Fai clic su Applica Volume e scarica il file ottimizzato." },
+            { name: "Regola il volume", text: "Scegli un preset o sposta il cursore dal 10% al 200% per ridurre o aumentare il guadagno." },
+            { name: "Salva", text: "Fai clic su Applica Volume e scarica il file ricodificato." },
           ],
         }}
       />
@@ -74,20 +74,20 @@ export default function ItalianAudioVolumeAdjusterPage() {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 px-3 py-1 text-xs text-slate-600 dark:text-zinc-300">
           <Volume2 className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
-          <span>Ottimizzazione volume sonoro</span>
+          <span>Regolazione del volume</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
           Regolare Volume Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Amplifica brani registrati con volume basso o attenua tracce troppo forti. 100% privato nel browser.
+          Aumenta registrazioni con volume basso fino al 200% o attenua tracce troppo forti fino al 10%. Elaborazione locale nel browser, senza caricamenti.
         </p>
       </div>
 
       <DirectAnswer
-        title="Aumentare il volume audio online senza perdere nitidezza"
-        lead="BrowserConvert normalizza il segnale audio localmente nella memoria del tuo dispositivo."
-        body="Rendi chiare e comprensibili registrazioni di lezioni, note vocali o riunioni senza dover mai inviare file a server di terzi."
+        title="Aumentare o ridurre il volume audio nel browser senza caricamenti"
+        lead="BrowserConvert applica un guadagno lineare dal 10% al 200% localmente nella memoria del tuo dispositivo."
+        body="Rendi più udibili registrazioni vocali basse o abbassa tracce troppo forti senza inviare file a server esterni. Trattandosi di un semplice guadagno lineare senza limitatore di picco, aumenti eccessivi su audio già alto possono causare clipping o distorsione."
         icon="sliders"
       />
 

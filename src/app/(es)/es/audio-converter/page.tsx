@@ -14,14 +14,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Convertidor de Audio Online Gratis",
   description:
-    "Convertidor de audio online gratis. Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS con bitrates personalizables. 100% privado en tu navegador.",
+    "Convertidor de audio online gratis. Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS (hasta 1 GB) localmente en tu navegador, sin subir archivos.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-converter`,
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
     title: "Convertidor de Audio Online Gratis",
-    description: "Convierte entre todos los formatos de audio populares directamente en tu navegador con total privacidad.",
+    description: "Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS localmente en tu navegador, sin subir archivos a servidores.",
     url: `${siteConfig.url}/es/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertidor de Audio Online",
-    description: "Convierte archivos de audio directamente en tu navegador sin subir archivos a servidores.",
+    description: "Convierte archivos de audio localmente en tu navegador sin subir archivos a servidores.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -42,15 +42,15 @@ export default function SpanishAudioConverterPage() {
     },
     {
       q: "¿Cómo elijo el mejor formato de audio?",
-      a: "Elige MP3 para compatibilidad universal con cualquier dispositivo, WAV para edición en programas de audio sin compresión, M4A para dispositivos Apple y FLAC para calidad de archivo sin pérdida con menor tamaño.",
+      a: "Elige MP3 para reproducir en casi cualquier dispositivo, WAV para edición de audio sin compresión, M4A para dispositivos Apple y FLAC para archivo sin pérdida con menor tamaño que WAV.",
     },
     {
       q: "¿Se pierde calidad durante la conversión?",
-      a: "Convertir desde formatos sin pérdida (como WAV o FLAC) a un MP3 de alto bitrate (320 kbps) conserva una fidelidad sonora prácticamente indistinguible del original.",
+      a: "Depende del formato de salida. WAV y FLAC son sin pérdida, mientras que MP3, M4A, AAC, OGG y OPUS son formatos con pérdida. Al convertir a MP3 entre 192 y 320 kbps, la mayoría de las personas no nota la diferencia respecto al original.",
     },
     {
       q: "¿Puedo convertir varios archivos a la vez?",
-      a: "Sí. Puedes subir varios archivos al mismo tiempo. El convertidor los procesa secuencialmente y te permite descargarlos uno a uno o todos juntos en un archivo ZIP.",
+      a: "Sí. Puedes añadir varios archivos de hasta 1 GB cada uno al mismo tiempo. El convertidor los procesa uno a uno en tu navegador y te permite descargarlos individualmente o juntos en un ZIP.",
     },
   ];
 
@@ -59,7 +59,7 @@ export default function SpanishAudioConverterPage() {
       <SeoSchema
         locale="es"
         title="Convertidor de Audio Online Gratis"
-        description="Convierte entre MP3, WAV, M4A, FLAC, AAC y OGG con total privacidad y procesamiento local."
+        description="Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS localmente en tu navegador, sin subir archivos."
         url="/es/audio-converter"
         breadcrumbs={[{ label: "Inicio", href: "/es" }, { label: "Convertidor de Audio", href: "/es/audio-converter" }]}
         faqs={faqs}
@@ -68,7 +68,7 @@ export default function SpanishAudioConverterPage() {
           description: "Convierte cualquier archivo de audio en tres pasos sencillos.",
           steps: [
             { name: "Selecciona los Audios", text: "Arrastra tus canciones o audios al convertidor." },
-            { name: "Elige el Formato", text: "Selecciona MP3, WAV, M4A, FLAC, AAC u OGG." },
+            { name: "Elige el Formato", text: "Selecciona MP3, WAV, M4A, FLAC, AAC, OGG u OPUS y ajusta el bitrate si aplica." },
             { name: "Descarga el Resultado", text: "Haz clic en Convertir y descarga tus archivos procesados." },
           ],
         }}
@@ -90,14 +90,14 @@ export default function SpanishAudioConverterPage() {
           Convertidor de Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS directamente en tu navegador. 100% privado, rápido y sin registro.
+          Convierte entre MP3, WAV, M4A, FLAC, AAC, OGG y OPUS (hasta 1 GB por archivo). Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
-        title="Conversión de Audio 100% Privada en tu Navegador"
+        title="Conversión de Audio Local en tu Navegador"
         lead="BrowserConvert procesa todas las pistas de audio en la memoria local de tu dispositivo."
-        body="A diferencia de los convertidores tradicionales que almacenan tus canciones o grabaciones de voz en servidores remotos, nuestro motor WebAssembly garantiza que ningún dato salga de tu ordenador o teléfono."
+        body="A diferencia de los convertidores que suben tus canciones o grabaciones a servidores remotos, BrowserConvert procesa archivos de hasta 1 GB localmente mediante WebAssembly, sin enviarlos por internet."
         icon="shield"
       />
 

@@ -344,11 +344,18 @@ export function Footer() {
                 </Link>
               </li>
               {currentLocale === "en" && (
-                <li>
-                  <Link href="/alternatives" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                    Compare converters
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link href="/how-it-works" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      How it works &amp; benchmarks
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/alternatives" className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                      Compare converters
+                    </Link>
+                  </li>
+                </>
               )}
             </ul>
           </div>

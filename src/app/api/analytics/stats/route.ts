@@ -63,7 +63,8 @@ export async function GET(request: NextRequest) {
           COUNT(*) FILTER (WHERE event_name = 'file_downloaded')::int AS file_downloads,
           COUNT(*) FILTER (WHERE event_name = 'zip_downloaded')::int AS zip_downloads,
           COUNT(*) FILTER (WHERE event_name = 'tool_used')::int AS tools_used,
-          COALESCE(ROUND(AVG(duration_ms) FILTER (WHERE event_name = 'conversion_completed' AND duration_ms IS NOT NULL)), 0)::int AS avg_duration_ms
+          COALESCE(ROUND(AVG(duration_ms) FILTER (WHERE event_name = 'conversion_completed' AND duration_ms IS NOT NULL AND duration_ms < 600000)), 0)::int AS avg_duration_ms,
+          COALESCE(ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY duration_ms) FILTER (WHERE event_name = 'conversion_completed' AND duration_ms IS NOT NULL)), 0)::int AS median_duration_ms
         FROM analytics_events
         WHERE created_at >= ${since}
       `,
@@ -209,6 +210,7 @@ export async function GET(request: NextRequest) {
       zip_downloads: 0,
       tools_used: 0,
       avg_duration_ms: 0,
+      median_duration_ms: 0,
     };
 
     const totalFinished = summary.conversions_completed + summary.conversions_failed;

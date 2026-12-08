@@ -62,8 +62,8 @@ export const ptTranslations: TranslationSchema = {
         desc: "Sem limites artificiais de 50MB ou planos pagos. Converta podcasts longos, apresentações e audiolivros inteiros com total facilidade.",
       },
       highSpeed: {
-        title: "Aceleração por Hardware",
-        desc: "Web Workers aproveitam todos os núcleos do seu processador para transcodificação de áudio ultra rápida e sem travamentos.",
+        title: "Rápido, sem esperar upload",
+        desc: "A conversão começa assim que você clica, sem nenhum upload. Ela roda em um Web Worker em segundo plano, então a página continua respondendo.",
       },
       batchSupport: {
         title: "Conversão em Lote e ZIP",
@@ -100,7 +100,7 @@ export const ptTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Cortador de Áudio Online",
-      subtitle: "Corte trechos de áudio com precisão de milissegundos diretamente no navegador. Sem upload.",
+      subtitle: "Corte trechos de áudio com precisão de meio segundo diretamente no navegador. Sem upload.",
       selectPrompt: "Selecione um arquivo de áudio para cortar",
       startLabel: "Início",
       endLabel: "Fim",

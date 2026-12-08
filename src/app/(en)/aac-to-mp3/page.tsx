@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "AAC to MP3 Converter",
   description:
-    "Convert AAC to MP3 free. Turn raw AAC streams and streaming tracks into universal MP3 at 128-320 kbps, right in your browser. No upload, no sign-up.",
+    "Convert AAC to MP3 free. Turn .aac (ADTS) audio files into MP3 at 64 to 320 kbps, right in your browser. Nothing is uploaded, and there's no sign-up needed.",
   alternates: {
     canonical: `${siteConfig.url}/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
     title: "AAC to MP3 Converter",
-    description: "Transform raw AAC audio streams and streaming tracks into universal MP3 format in your browser.",
+    description: "Turn .aac audio files into MP3s that play almost anywhere, right in your browser.",
     url: `${siteConfig.url}/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "AAC to MP3 Converter",
-    description: "Transform raw AAC audio into universal MP3 format with 100% in-browser privacy.",
+    description: "Turn .aac audio files into MP3. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,65 +38,65 @@ export default function AacToMp3Page() {
   const faqs = [
     {
       q: "What is the difference between AAC and MP3?",
-      a: "AAC (Advanced Audio Coding) was designed as the successor to MP3, offering higher acoustic fidelity at matching bitrates. However, MP3 remains the most universally recognized format in consumer hardware, legacy MP3 players, and older car stereos.",
+      a: "AAC (Advanced Audio Coding) was designed as a successor to MP3 and generally sounds better at the same bitrate. MP3 is still the safer choice for compatibility, though, especially with older MP3 players and car stereos.",
     },
     {
       q: "What bitrate should I choose when converting AAC to MP3?",
-      a: "Because transcoding from one lossy format to another can introduce slight compression loss, we recommend selecting 192 kbps or 256 kbps MP3 to keep sound transparent.",
+      a: "Converting from one lossy format to another adds a little extra loss, so choose a bitrate at least as high as the original. 192 or 256 kbps is a good choice for music; the result won't sound better than the AAC file you started with.",
     },
   ];
 
   const comparisonRows = [
     {
-      feature: "Compression Architecture",
-      sourceValue: "Advanced Audio Coding (MPEG-4 Part 3)",
-      targetValue: "MPEG-1 Audio Layer III (MP3)",
+      feature: "Format",
+      sourceValue: "AAC (MPEG-4 Part 3)",
+      targetValue: "MP3 (MPEG-1 Audio Layer III)",
     },
     {
       feature: "Compression Efficiency",
-      sourceValue: "High (Clean fidelity at 128 kbps)",
-      targetValue: "Moderate (Standard fidelity at 192 kbps)",
+      sourceValue: "Higher (sounds good at 128 kbps)",
+      targetValue: "Lower (needs about 192 kbps for similar quality)",
     },
     {
       feature: "Hardware Player Compatibility",
-      sourceValue: "Inconsistent on older MP3 players & car decks",
-      targetValue: "100% Universal on every digital audio device",
+      sourceValue: "Inconsistent on older MP3 players and car decks",
+      targetValue: "Plays on nearly every audio device",
     },
     {
-      feature: "Streaming Standard",
-      sourceValue: "Default for YouTube, Apple Music, and DAB+",
-      targetValue: "Standard for podcasts, RSS feeds & audiobooks",
+      feature: "Where It's Used",
+      sourceValue: "YouTube, Apple Music, DAB+ radio",
+      targetValue: "Podcasts, audiobooks, music downloads",
     },
     {
-      feature: "Transcoding Recommendation",
-      sourceValue: "Keep original bitstream if compatible",
-      targetValue: "Re-encode at 192k or 256k for maximum compatibility",
+      feature: "Our Advice",
+      sourceValue: "Keep the AAC if your device plays it",
+      targetValue: "Convert at 192k or 256k when you need MP3",
     },
   ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
-        title="AAC to MP3 Converter - Raw AAC Streams to MP3"
-        description="Convert raw AAC audio streams to MP3 online for free with 100% in-browser privacy."
+        title="AAC to MP3 Converter - Convert .aac Files to MP3"
+        description="Convert AAC audio files to MP3 for free. Files are processed in your browser and never uploaded."
         url="/aac-to-mp3"
         breadcrumbs={[{ label: "AAC to MP3", href: "/aac-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "How to Convert AAC Audio to MP3",
-          description: "Convert AAC and ADTS audio files into universal MP3 in three easy steps.",
+          description: "Convert AAC (ADTS) audio files to MP3 in three steps.",
           steps: [
             {
               name: "Add AAC Files",
-              text: "Drag and drop your raw .aac or ADTS files into the converter area.",
+              text: "Select or drag your .aac files into the converter.",
             },
             {
-              name: "Select MP3 & Bitrate",
-              text: "Select MP3 format and choose 192 kbps or 256 kbps for pristine sound fidelity.",
+              name: "Choose a bitrate",
+              text: "MP3 is already selected. Pick 192 kbps or 256 kbps for music.",
             },
             {
               name: "Convert & Download",
-              text: "Click Convert to process in-browser and download your universally playable MP3.",
+              text: "Click Convert. The file is processed in your browser, then you can download the MP3.",
             },
           ],
         }}
@@ -107,20 +107,20 @@ export default function AacToMp3Page() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 border border-brand-200 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>Advanced Audio to Universal MP3</span>
+          <span>AAC to MP3</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Convert AAC to MP3 Online Free
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Convert raw AAC and ADTS audio files into universal MP3. Fast, free, and processed entirely inside
-          your web browser with zero server uploads.
+          Convert .aac (ADTS) audio files to MP3. Free, and processed entirely in your browser,
+          so nothing is uploaded.
         </p>
       </div>
 
       <DirectAnswer
-        question="How do I convert an AAC file to MP3 for universal device playback?"
-        answer="To convert an AAC file to MP3, upload your file to BrowserConvert, choose MP3 at 192 kbps or 256 kbps, and click Convert. While AAC provides excellent sound efficiency, older car stereos and media players often fail to read raw .aac streams. Converting to MP3 ensures 100% playback compatibility across all devices, with files processed 100% locally in your browser."
+        question="How do I convert an AAC file to MP3 so it plays on more devices?"
+        answer="Open the file in BrowserConvert, keep MP3 as the output, set the bitrate to 192 or 256 kbps and click Convert. AAC is an efficient format, but many older car stereos and media players can't read standalone .aac files. MP3 plays on nearly everything, and the conversion happens in your browser without uploading the file."
       />
 
       <div className="relative">
@@ -128,7 +128,7 @@ export default function AacToMp3Page() {
           defaultOutputFormat="mp3"
           acceptTypes="audio/aac,audio/x-aac,.aac"
           dropzoneHeadline="Drop your AAC audio files here to convert to MP3"
-          dropzoneSubheadline="Supports raw AAC and ADTS streams • 100% Local"
+          dropzoneSubheadline="Raw AAC (ADTS) files • Processed in your browser"
         />
       </div>
 
@@ -137,9 +137,9 @@ export default function AacToMp3Page() {
       {/* Comparison Table */}
       <ComparisonTable
         sourceName="AAC (Advanced Audio Coding)"
-        targetName="MP3 (Universal Standard)"
+        targetName="MP3"
         rows={comparisonRows}
-        caption="Technical Comparison: AAC Audio vs. Universal MP3"
+        caption="AAC vs. MP3"
       />
 
       {/* Guide */}
@@ -148,9 +148,9 @@ export default function AacToMp3Page() {
           Why Convert AAC to MP3?
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          AAC is standard for YouTube, iTunes, PlayStation, and digital radio broadcasting. When dealing with standalone
-          <code>.aac</code> files, legacy hardware devices and audio players may refuse playback. Converting to standard MP3
-          allows seamless playback across any audio player.
+          AAC is used by YouTube, iTunes, PlayStation and DAB+ digital radio. Standalone <code>.aac</code> files,
+          though, are often refused by older hardware and some audio players. Converting to MP3 lets you play them
+          on almost any device.
         </p>
 
         <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs">

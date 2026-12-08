@@ -51,6 +51,6 @@ export const siteConfig: SiteConfig = {
       footerBanner: process.env.NEXT_PUBLIC_AD_SLOT_FOOTER || "demo-footer",
     },
   },
-  privacyPolicyUpdated: "November 2026",
+  privacyPolicyUpdated: "December 2026",
   termsUpdated: "November 2026",
 };

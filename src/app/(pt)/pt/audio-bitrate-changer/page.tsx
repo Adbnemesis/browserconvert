@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Alterar Bitrate de Áudio Online",
   description:
-    "Altere o bitrate de seus áudios online grátis. Ajuste para 64k, 128k, 192k, 256k ou 320k kbps para MP3, M4A e AAC. 100% privado no navegador, sem uploads.",
+    "Altere o bitrate de áudios online grátis entre 64, 96, 128, 160, 192, 256 e 320 kbps em MP3, M4A, AAC ou OGG. Processado localmente, sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/audio-bitrate-changer`,
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
     title: "Alterar Bitrate de Áudio Online",
-    description: "Recodifique áudios para taxas de até 320 kbps diretamente no seu navegador.",
+    description: "Recodifique áudios em MP3, M4A, AAC ou OGG de 64 a 320 kbps diretamente no navegador, sem uploads.",
     url: `${siteConfig.url}/pt/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Alterar Bitrate de Áudio",
-    description: "Recodifique áudios sem enviar arquivos para a internet.",
+    description: "Altere o bitrate de áudios para MP3, M4A, AAC ou OGG localmente no navegador, sem enviar arquivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function PortugueseAudioBitratePage() {
   const faqs = [
     {
       q: "Converter um MP3 de 128 kbps para 320 kbps vai melhorar a qualidade?",
-      a: "Não. Frequências perdidas na compressão inicial não voltam. Contudo, recodificar faixas WAV ou FLAC master para 320 kbps garante a melhor qualidade MP3 possível.",
+      a: "Não. Frequências perdidas na compressão inicial não voltam. Já ao recodificar arquivos sem perdas (como WAV ou FLAC) para 192 a 320 kbps, a maioria das pessoas não percebe diferença em relação ao original.",
     },
     {
       q: "Qual taxa de bits devo escolher para músicas?",
-      a: "Para músicas em geral, 192k ou 256k kbps oferece o equilíbrio perfeito entre tamanho e qualidade sonora. Para podcasts ou aulas, 128 kbps é suficiente.",
+      a: "Para músicas em geral, 160, 192 ou 256 kbps oferece bom equilíbrio entre tamanho e qualidade (com 320 kbps como teto). Para voz e podcasts, 64, 96 ou 128 kbps costuma bastar. A saída pode ser MP3, M4A, AAC ou OGG.",
     },
     {
       q: "O arquivo é enviado para a internet?",
-      a: "Não. A recodificação é processada 100% na memória RAM do seu aparelho via WebAssembly.",
+      a: "Não. Arquivos de até 1 GB são recodificados localmente no seu navegador via WebAssembly, sem envio para servidores.",
     },
   ];
 
@@ -54,16 +54,16 @@ export default function PortugueseAudioBitratePage() {
       <SeoSchema
         locale="pt"
         title="Alterar Bitrate de Áudio Online Grátis"
-        description="Recodifique arquivos de áudio para 128k, 192k, 256k ou 320k kbps com processamento local no navegador."
+        description="Altere o bitrate de arquivos de áudio (64, 96, 128, 160, 192, 256 ou 320 kbps) em MP3, M4A, AAC ou OGG localmente no navegador."
         url="/pt/audio-bitrate-changer"
         breadcrumbs={[{ label: "Ferramentas", href: "/pt" }, { label: "Alterar Bitrate", href: "/pt/audio-bitrate-changer" }]}
         faqs={faqs}
         howTo={{
           name: "Como Mudar o Bitrate de um Áudio Online",
-          description: "Recodifique qualquer áudio para a taxa de bits desejada em três passos simples.",
+          description: "Recodifique arquivos de áudio de até 1 GB para a taxa de bits desejada em três passos simples.",
           steps: [
-            { name: "Selecione o Arquivo", text: "Escolha seu arquivo de áudio no seu aparelho." },
-            { name: "Escolha o Bitrate", text: "Selecione 64k, 128k, 192k, 256k ou 320k kbps." },
+            { name: "Selecione o Arquivo", text: "Escolha seu arquivo de áudio (até 1 GB) no seu aparelho." },
+            { name: "Escolha o Bitrate", text: "Selecione 64, 96, 128, 160, 192, 256 ou 320 kbps e o formato (MP3, M4A, AAC ou OGG)." },
             { name: "Converta e Baixe", text: "Clique em Alterar Bitrate e baixe seu áudio recodificado." },
           ],
         }}
@@ -85,14 +85,14 @@ export default function PortugueseAudioBitratePage() {
           Alterar Bitrate de Áudio Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Recodifique arquivos MP3, M4A e AAC para taxas de 64k até 320k kbps. 100% privado no seu navegador.
+          Recodifique arquivos de até 1 GB para MP3, M4A, AAC ou OGG em 64, 96, 128, 160, 192, 256 ou 320 kbps. Processado localmente no navegador, sem uploads.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Modificar a Taxa de Bits no Navegador Sem Fazer Upload"
-        lead="O BrowserConvert recodifica sua faixa de áudio localmente com codecs de alta fidelidade."
-        body="Ao contrário de outros serviços na nuvem, a mudança de taxa de bits acontece diretamente na memória do seu aparelho. Máxima velocidade e privacidade total."
+        lead="O BrowserConvert recodifica sua faixa de áudio localmente para MP3, M4A, AAC ou OGG."
+        body="Escolha qualquer uma das taxas suportadas (64, 96, 128, 160, 192, 256 ou 320 kbps) em arquivos de até 1 GB. O processamento roda localmente no seu navegador, sem enviar arquivos para servidores."
         icon="sliders"
       />
 

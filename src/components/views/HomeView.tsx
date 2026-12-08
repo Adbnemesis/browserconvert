@@ -242,13 +242,24 @@ export function HomeView({ locale = "en" }: HomeViewProps) {
 
       {/* SECTION 4: STEPS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-xl mb-8">
-          <h2 className="text-lg sm:text-xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
-            {content.howItWorksTitle}
-          </h2>
-          <p className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
-            {content.howItWorksSubtitle}
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+          <div className="max-w-xl">
+            <h2 className="text-lg sm:text-xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
+              {content.howItWorksTitle}
+            </h2>
+            <p className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
+              {content.howItWorksSubtitle}
+            </p>
+          </div>
+          {locale === "en" && (
+            <Link
+              href="/how-it-works"
+              className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline shrink-0"
+            >
+              <span>Architecture &amp; measured speed benchmarks</span>
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -776,7 +787,7 @@ function getHomeContent(locale: Locale) {
     default: // "en"
       return {
         seoTitle: "Free Online Audio Converter & Video to Audio Extractor",
-        seoDescription: "Convert audio files and extract audio from MP4, MOV, and MKV videos online for free. 100% private in-browser processing. No uploads, no limits.",
+        seoDescription: "Convert audio files and extract audio from MP4, MOV, and MKV videos online for free. Processed in your browser with no uploads and no daily limits.",
         visualizerBadge: "100% Private · Processed on Device",
         heroTitlePrefix: "Free audio converter & video to MP3.",
         heroTitleHighlight: "Processed locally in your browser",
@@ -831,13 +842,13 @@ function getHomeContent(locale: Locale) {
         step2Desc: "Select output format, set bitrates from 64 to 320 kbps, or adjust sample rates and trimming.",
         step3Title: "Export audio",
         step3Desc: "Click Convert to process locally. Save individual tracks or download the entire batch as a ZIP.",
-        featuresTitle: "System capabilities",
-        featuresSubtitle: "Engineered around client privacy and audio standards.",
+        featuresTitle: "What you get",
+        featuresSubtitle: "Built around privacy and standard audio formats.",
         features: [
           { icon: ShieldCheck, title: "Client-side privacy", desc: "Files never leave your computer. All processing runs directly inside your browser memory without uploading to any server." },
           { icon: Zap, title: "No account required", desc: "Drop files and convert immediately. No sign-up, no email confirmation, and no daily conversion quotas." },
           { icon: Sliders, title: "Exact audio controls", desc: "Set bitrates from 64 to 320 kbps, configure sample rates, select mono or stereo, and trim timestamps." },
-          { icon: FolderArchive, title: "Batch queue & ZIP export", desc: "Process multiple tracks simultaneously and download the converted batch in a single archive." },
+          { icon: FolderArchive, title: "Batch queue & ZIP export", desc: "Queue many tracks at once and download the converted batch as a single ZIP archive." },
         ],
         faqTitle: "Frequently asked questions",
         faqSubtitle: "Common questions about in-browser private audio conversion.",

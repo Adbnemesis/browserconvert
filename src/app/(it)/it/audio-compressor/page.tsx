@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Comprimere Audio Online",
   description:
-    "Comprimi file audio online gratis. Riduci le dimensioni di MP3, WAV, FLAC e M4A fino all'85% con un suono chiaro. Nessun caricamento.",
+    "Comprimi audio gratis nel browser. Riduci file MP3, WAV, FLAC e M4A con 4 preset da 64 a 160 kbps in MP3, OPUS o M4A. Elaborazione locale, nessun upload.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-compressor`,
     languages: getHreflangAlternates("/audio-compressor"),
   },
   openGraph: {
     title: "Comprimere Audio Online",
-    description: "Riduci le dimensioni dei tuoi file MP3, WAV e FLAC direttamente nel tuo browser.",
+    description: "Riduci le dimensioni di file MP3, WAV, FLAC e M4A nel browser con 4 preset da 64 a 160 kbps, senza caricamenti.",
     url: `${siteConfig.url}/it/audio-compressor`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Compressore Audio Online",
-    description: "Riduci le dimensioni di file audio direttamente nel tuo browser.",
+    description: "Comprimi file audio in MP3, OPUS o M4A da 64 a 160 kbps direttamente nel browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,15 +36,15 @@ export default function ItalianAudioCompressorPage() {
   const faqs = [
     {
       q: "Di quanto si possono ridurre le dimensioni di un file audio?",
-      a: "I file non compressi come WAV o AIFF possono essere ridotti dell'85%-90%. Un file MP3 a 320 kbps può essere dimezzato passando a 128 o 192 kbps.",
+      a: "Lo strumento offre 4 preset di bitrate (64, 96, 128 e 160 kbps) con uscita in MP3, OPUS o M4A e non esegue la conversione in mono. I file non compressi come WAV si riducono spesso dell'85% o più, i FLAC di circa il 60–85% a seconda del preset, mentre un MP3 già compresso si riduce meno in base al bitrate iniziale.",
     },
     {
       q: "C'è perdita udibile di qualità sonora?",
-      a: "A 192 kbps la qualità audio rimane eccellente e indistinguibile nell'ascolto comune con cuffie o in auto.",
+      a: "La compressione abbassa il bitrate ed è sempre lossy, quindi comporta una perdita di qualità. I preset a 128 e 160 kbps sono adatti alla musica, 96 kbps funziona bene per parlato e podcast, mentre 64 kbps è pensato per la voce: la musica a 64 kbps può risultare più opaca e meno definita (OPUS regge meglio ai bitrate bassi).",
     },
     {
       q: "I miei file vengono caricati su qualche server?",
-      a: "No. La compressione avviene totalmente in locale tramite WebAssembly direttamente all'interno del tuo browser.",
+      a: "No. La compressione avviene localmente tramite WebAssembly nel tuo browser e i file non vengono mai caricati su alcun server.",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function ItalianAudioCompressorPage() {
       <SeoSchema
         locale="it"
         title="Comprimere Audio Online Gratis"
-        description="Riduci le dimensioni di MP3, WAV e FLAC mantenendo un'ottima fedeltà sonora."
+        description="Comprimi file MP3, WAV, FLAC e M4A in MP3, OPUS o M4A con preset da 64 a 160 kbps nel browser, senza caricamenti."
         url="/it/audio-compressor"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Comprimi Audio", href: "/it/audio-compressor" }]}
         faqs={faqs}
@@ -61,9 +61,9 @@ export default function ItalianAudioCompressorPage() {
           name: "Come comprimere un file audio online",
           description: "Riduci qualsiasi traccia audio in tre semplici passaggi.",
           steps: [
-            { name: "Seleziona il file", text: "Trascina il tuo file MP3, WAV o FLAC nel compressore." },
-            { name: "Scegli la qualità", text: "Seleziona 128 kbps (file leggero) o 192 kbps (alta qualità)." },
-            { name: "Comprimi e Scarica", text: "Fai clic su Comprimi e scarica il file ottimizzato." },
+            { name: "Seleziona il file", text: "Trascina il tuo file MP3, WAV, FLAC o M4A nel compressore." },
+            { name: "Scegli preset e formato", text: "Seleziona uno dei 4 preset (64, 96, 128 o 160 kbps) e il formato di uscita (MP3, OPUS o M4A)." },
+            { name: "Comprimi e Scarica", text: "Fai clic su Comprimi e scarica il file ridotto." },
           ],
         }}
       />
@@ -84,14 +84,14 @@ export default function ItalianAudioCompressorPage() {
           Comprimere Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Riduci le dimensioni di MP3, WAV, FLAC e M4A preservando un audio pulito. 100% privato nel tuo browser.
+          Riduci le dimensioni di MP3, WAV, FLAC e M4A scegliendo tra 4 preset (64, 96, 128 o 160 kbps) in formato MP3, OPUS o M4A. Elaborazione locale nel browser.
         </p>
       </div>
 
       <DirectAnswer
-        title="Ridurre le dimensioni dei file audio online senza perdite udibili"
-        lead="BrowserConvert ottimizza i file audio direttamente nella memoria del tuo dispositivo."
-        body="Risparmia spazio prezioso sul tuo smartphone o prepara file leggeri per l'invio via email senza dover condividere le tue tracce con server terzi."
+        title="Ridurre le dimensioni dei file audio direttamente nel browser"
+        lead="BrowserConvert ricodifica i file audio a un bitrate inferiore direttamente nella memoria del tuo dispositivo."
+        body="Scegli tra i preset a 64, 96, 128 o 160 kbps (uscita MP3, OPUS o M4A) per preparare allegati email o file più leggeri senza caricare le tracce su server esterni."
         icon="sliders"
       />
 

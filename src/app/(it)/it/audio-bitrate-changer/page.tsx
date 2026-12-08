@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Modificare Bitrate Audio",
   description:
-    "Modifica il bitrate di file audio online gratis. Ricodifica le tue tracce in 128k, 192k, 256k o 320 kbps. 100% privato nel tuo browser, nessun upload.",
+    "Modifica il bitrate audio gratis nel browser. Ricodifica da 64 a 320 kbps (incluso 160 kbps) in MP3, M4A, AAC o OGG. Elaborazione locale, nessun caricamento.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-bitrate-changer`,
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
     title: "Modificare Bitrate Audio",
-    description: "Ricodifica i file audio nei bitrate standard direttamente nel tuo browser.",
+    description: "Ricodifica file audio da 64 a 320 kbps in formato MP3, M4A, AAC o OGG direttamente nel browser.",
     url: `${siteConfig.url}/it/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Modificare Bitrate Audio",
-    description: "Imposta il bitrate audio (kbps) direttamente nel tuo browser.",
+    description: "Cambia il bitrate audio (64–320 kbps) in MP3, M4A, AAC o OGG direttamente nel browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function ItalianAudioBitrateChangerPage() {
   const faqs = [
     {
-      q: "Quale bitrate dovrei scegliere per i miei file MP3?",
-      a: "192 kbps offre il miglior equilibrio tra dimensioni contenute e qualità audio elevata. Per gli amanti della massima fedeltà consigliamo 320 kbps.",
+      q: "Quali bitrate e formati sono supportati?",
+      a: "Puoi scegliere 64, 96, 128, 160, 192, 256 o 320 kbps con uscita in MP3, M4A, AAC o OGG. Per il parlato bastano 64–128 kbps, per l'ascolto quotidiano 160–192 kbps e per la massima qualità MP3 256–320 kbps. Ricorda che alzare il bitrate di un file già compresso non migliora la qualità audio.",
     },
     {
       q: "I miei file audio vengono caricati su qualche server?",
-      a: "No. La ricodifica del bitrate viene eseguita localmente tramite WebAssembly all'interno del tuo browser.",
+      a: "No. La ricodifica del bitrate avviene localmente tramite WebAssembly nel tuo browser e i file non vengono mai caricati su server esterni.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function ItalianAudioBitrateChangerPage() {
       <SeoSchema
         locale="it"
         title="Modificare Bitrate Audio Online Gratis"
-        description="Regola il bitrate di file audio in 128k, 192k o 320 kbps direttamente nel tuo browser."
+        description="Modifica il bitrate audio (64, 96, 128, 160, 192, 256 o 320 kbps) in MP3, M4A, AAC o OGG nel browser, senza caricamenti."
         url="/it/audio-bitrate-changer"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Modifica Bitrate", href: "/it/audio-bitrate-changer" }]}
         faqs={faqs}
@@ -58,7 +58,7 @@ export default function ItalianAudioBitrateChangerPage() {
           description: "Regola il bitrate in tre semplici passaggi.",
           steps: [
             { name: "Seleziona il file", text: "Trascina il tuo file audio nello strumento." },
-            { name: "Scegli il bitrate", text: "Seleziona 128k, 192k, 256k o 320 kbps." },
+            { name: "Scegli bitrate e formato", text: "Seleziona 64, 96, 128, 160, 192, 256 o 320 kbps e il formato di uscita (MP3, M4A, AAC o OGG)." },
             { name: "Scarica", text: "Fai clic su Cambia Bitrate e scarica il file ricodificato." },
           ],
         }}
@@ -80,14 +80,14 @@ export default function ItalianAudioBitrateChangerPage() {
           Modificare Bitrate Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Ricodifica i file audio nei bitrate standard (128k, 192k, 256k, 320k). 100% privato nel browser.
+          Ricodifica i file audio a 64, 96, 128, 160, 192, 256 o 320 kbps in formato MP3, M4A, AAC o OGG. Elaborazione locale nel browser, nessun caricamento.
         </p>
       </div>
 
       <DirectAnswer
         title="Regolare il bitrate audio nel browser senza upload"
         lead="BrowserConvert ricodifica le tracce audio localmente nella memoria del tuo dispositivo."
-        body="Riduci le dimensioni per una facile condivisione o aumenta la qualità per impianti audio ad alta fedeltà."
+        body="Riduci il bitrate per ottenere file più leggeri o ricodifica al valore richiesto da piattaforme podcast e radio (MP3, M4A, AAC o OGG), senza inviare nulla a server esterni. Alzare il bitrate di un file già compresso non ne migliora la qualità."
         icon="sliders"
       />
 

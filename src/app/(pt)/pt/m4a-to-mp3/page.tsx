@@ -14,14 +14,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Converter M4A para MP3 Online Grátis",
   description:
-    "Converta M4A para MP3 online grátis. Transforme notas de voz do iPhone e gravações M4A em MP3 universal. 100% privado no navegador, sem upload para servidores.",
+    "Converta M4A para MP3 online grátis no navegador. Transforme notas de voz do iPhone e arquivos M4A (até 1 GB) em MP3, localmente e sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/m4a-to-mp3`,
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
     title: "Converter M4A para MP3 Online Grátis",
-    description: "Converta gravações M4A e notas de voz da Apple para MP3 diretamente no seu navegador.",
+    description: "Converta gravações M4A e notas de voz do iPhone (até 1 GB) para MP3 localmente no navegador, sem uploads.",
     url: `${siteConfig.url}/pt/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Conversor M4A para MP3",
-    description: "Converta notas de voz do iPhone para MP3 com total privacidade.",
+    description: "Converta notas de voz do iPhone e arquivos M4A para MP3 localmente no navegador, sem uploads.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,23 +38,23 @@ export default function PortugueseM4aToMp3Page() {
   const faqs = [
     {
       q: "Por que as gravações do iPhone são salvas em M4A?",
-      a: "A Apple utiliza o contêiner M4A com compressão AAC para economizar espaço e garantir ótimo som. No entanto, muitos aparelhos de som, computadores antigos e caixas de som exigem o formato universal MP3.",
+      a: "A Apple utiliza o contêiner M4A com compressão AAC para economizar espaço e manter boa qualidade de som. No entanto, muitos aparelhos de som, computadores antigos e caixas de som exigem o formato MP3.",
     },
     {
       q: "Ocorre perda de qualidade ao converter M4A em MP3?",
-      a: "Ao escolher 192k ou 320 kbps, a diferença é imperceptível para o ouvido humano. Suas gravações de voz e músicas mantêm excelente fidelidade.",
+      a: "Sim. O MP3 é um formato com perdas, e recodificar um arquivo M4A (normalmente AAC) envolve alguma perda. Mesmo assim, escolhendo 192 a 320 kbps, a maioria das pessoas não percebe diferença em voz ou música.",
     },
     {
       q: "Minhas notas de voz particulares são enviadas para algum servidor?",
-      a: "Não. A conversão ocorre 100% na memória do seu navegador através de WebAssembly. Suas gravações particulares nunca saem do seu aparelho.",
+      a: "Não. A conversão ocorre localmente no seu navegador via WebAssembly, com suporte a arquivos de até 1 GB. Suas gravações não são enviadas para servidores.",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Ecossistema", sourceValue: "Apple (Padrão em iPhone, iPad e Mac)", targetValue: "MPEG (Padrão mundial aberto)" },
+    { feature: "Ecossistema", sourceValue: "Apple (Padrão em iPhone, iPad e Mac)", targetValue: "MPEG (Padrão amplamente adotado)" },
     { feature: "Codec Principal", sourceValue: "AAC (Advanced Audio Coding)", targetValue: "MPEG-1 Audio Layer III" },
-    { feature: "Compatibilidade", sourceValue: "Excelente em aparelhos Apple; limitada em outros", targetValue: "Universal (100% dos aparelhos digitais)" },
-    { feature: "Uso Principal", sourceValue: "Notas de voz do iPhone, gravações do gravador", targetValue: "Compartilhar por WhatsApp, e-mail e som de carro" },
+    { feature: "Compatibilidade", sourceValue: "Excelente em aparelhos Apple; limitada em outros", targetValue: "Quase todos os players e aparelhos digitais" },
+    { feature: "Uso Principal", sourceValue: "Notas de voz do iPhone, gravações do gravador", targetValue: "Compartilhar por WhatsApp, e-mail e som automotivo" },
   ];
 
   return (
@@ -62,16 +62,16 @@ export default function PortugueseM4aToMp3Page() {
       <SeoSchema
         locale="pt"
         title="Converter M4A para MP3 Online Grátis"
-        description="Converta notas de voz do iPhone e áudios M4A em MP3 com processamento local no seu navegador."
+        description="Converta notas de voz do iPhone e arquivos M4A de até 1 GB para MP3 com processamento local no navegador."
         url="/pt/m4a-to-mp3"
         breadcrumbs={[{ label: "Conversor", href: "/pt" }, { label: "M4A para MP3", href: "/pt/m4a-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "Como Converter M4A para MP3 Online",
-          description: "Transforme gravações M4A em MP3 em três passos rápidos.",
+          description: "Transforme gravações M4A de até 1 GB em MP3 em três passos simples.",
           steps: [
-            { name: "Selecione o Arquivo M4A", text: "Arraste suas gravações M4A para o conversor." },
-            { name: "Escolha a Qualidade", text: "Selecione 192 ou 320 kbps para o áudio de saída." },
+            { name: "Selecione o Arquivo M4A", text: "Arraste suas gravações M4A (até 1 GB cada) para o conversor." },
+            { name: "Escolha a Qualidade", text: "Selecione 192 kbps (padrão) ou 320 kbps para o áudio de saída." },
             { name: "Baixe o MP3", text: "Clique em Converter e baixe seu arquivo MP3 compatível." },
           ],
         }}
@@ -93,14 +93,14 @@ export default function PortugueseM4aToMp3Page() {
           Converter M4A para MP3 Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Transforme notas de voz do iPhone e arquivos M4A em MP3 universal. 100% privado no navegador, sem limites nem uploads.
+          Transforme notas de voz do iPhone e arquivos M4A (até 1 GB) em MP3 compatível com quase todos os aparelhos. Processado localmente no navegador, sem uploads.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Converter Notas de Voz do iPhone em MP3 Sem Fazer Upload"
         lead="O BrowserConvert recodifica arquivos M4A da Apple diretamente no seu navegador."
-        body="Suas gravações particulares nunca são enviadas para servidores na nuvem. O processamento é realizado na memória RAM do seu próprio aparelho com privacidade total."
+        body="Suas gravações não são enviadas para servidores na nuvem. O processamento acontece localmente no seu navegador em arquivos de até 1 GB."
         icon="apple"
       />
 

@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Converter AAC para MP3 Online Grátis",
-  description: "Converta AAC para MP3 online grátis. Transforme arquivos AAC em MP3 universal compatível com sons de carro e players antigos. 100% local.",
+  description: "Converta AAC para MP3 online grátis no navegador. Transforme arquivos AAC de até 1 GB em MP3 para som de carro e players, localmente e sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
     title: "Converter AAC para MP3 Online Grátis",
-    description: "Converta AAC para MP3 online grátis. Transforme arquivos AAC em MP3 universal compatível com sons de carro e players antigos. 100% local.",
+    description: "Converta AAC para MP3 online grátis no navegador. Transforme arquivos AAC de até 1 GB em MP3 para som de carro e players, localmente e sem enviar arquivos.",
     url: `${siteConfig.url}/pt/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_PT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Converter AAC para MP3 Online Grátis",
-    description: "Converta AAC para MP3 online grátis. Transforme arquivos AAC em MP3 universal compatível com sons de carro e players antigos. 100% local.",
+    description: "Converta AAC para MP3 online grátis no navegador. Transforme arquivos AAC de até 1 GB em MP3 para som de carro e players, localmente e sem enviar arquivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,28 +36,28 @@ export default function PT_aac_to_mp3_Page() {
   const faqs = [
     {
         "q": "Qual a diferença entre AAC e MP3?",
-        "a": "O AAC comprime com maior eficiência, mas o MP3 é o padrão universal compatível em qualquer reprodutor."
+        "a": "Ambos usam compressão com perdas. O AAC costuma ser mais eficiente na mesma taxa de bits, mas o MP3 funciona em quase todos os reprodutores e sons automotivos."
     },
     {
         "q": "Qual taxa de bits utilizar?",
-        "a": "Recomendamos 192 kbps ou 320 kbps para manter ótima fidelidade sonora."
+        "a": "Como tanto AAC quanto MP3 são formatos com perdas, a recodificação envolve alguma perda. Escolher 192 kbps (padrão) a 320 kbps garante que a maioria das pessoas não perceba diferença."
     },
     {
         "q": "Meus áudios são enviados para a internet?",
-        "a": "Não, todo o processo é feito localmente no seu navegador."
+        "a": "Não. Arquivos de até 1 GB são processados localmente no seu navegador, sem envio para servidores."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Eficiência de compressão",
-        "sourceValue": "Alta eficiência por bit",
-        "targetValue": "Excelente a 192k–320 kbps"
+        "sourceValue": "Alta eficiência por bit (com perdas)",
+        "targetValue": "Boa qualidade de 192 a 320 kbps (com perdas)"
     },
     {
         "feature": "Compatibilidade de aparelhos",
         "sourceValue": "Aparelhos modernos",
-        "targetValue": "100% de players e aparelhos de som"
+        "targetValue": "Quase todos os players e aparelhos de som"
     }
 ];
 
@@ -65,8 +65,8 @@ export default function PT_aac_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="pt"
-        title="Converter AAC para MP3 Online Grátis - Áudio AAC para MP3 Universal"
-        description="Converta AAC para MP3 online grátis. Transforme arquivos AAC em MP3 universal compatível com sons de carro e players antigos. 100% local."
+        title="Converter AAC para MP3 Online Grátis"
+        description="Converta AAC para MP3 online grátis no navegador. Transforme arquivos AAC de até 1 GB em MP3 para som de carro e players, localmente e sem enviar arquivos."
         url="/pt/aac-to-mp3"
         breadcrumbs={[
           { label: "Conversor", href: "/pt" },
@@ -91,13 +91,13 @@ export default function PT_aac_to_mp3_Page() {
           Converter AAC para MP3 Online Grátis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Converta arquivos de áudio AAC em MP3 universal. Garanta reprodução perfeita em qualquer som automotivo, celular ou equipamento multimídia.
+          Converta arquivos de áudio AAC (até 1 GB) para MP3 compatível com quase todos os sons automotivos, celulares e players. Processado localmente no navegador.
         </p>
       </div>
 
       <DirectAnswer
         question="Por que converter um áudio AAC para MP3?"
-        answer="Muitos sons de carro e aparelhos USB não leem arquivos .aac. O MP3 garante compatibilidade absoluta em 100% dos equipamentos de áudio."
+        answer="Muitos sons automotivos e players USB mais antigos não reproduzem arquivos .aac. Converter para MP3 torna o áudio compatível com quase todos os equipamentos, com processamento local no navegador."
       />
 
       <div className="relative">

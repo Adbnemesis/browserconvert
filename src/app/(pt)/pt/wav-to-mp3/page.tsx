@@ -14,14 +14,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Converter WAV para MP3 Online Grátis",
   description:
-    "Converta WAV para MP3 online grátis. Comprima gravações WAV sem perdas para MP3 de até 320kbps. 100% privado no seu navegador, sem upload para servidores.",
+    "Converta WAV para MP3 online grátis no navegador. Reduza arquivos WAV de até 1 GB para MP3 (até 320 kbps), com processamento local e sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/wav-to-mp3`,
     languages: getHreflangAlternates("/wav-to-mp3"),
   },
   openGraph: {
     title: "Converter WAV para MP3 Online Grátis",
-    description: "Comprima gravações WAV para MP3 a 320kbps diretamente no seu navegador.",
+    description: "Converta arquivos WAV de até 1 GB para MP3 em até 320 kbps diretamente no navegador, sem uploads.",
     url: `${siteConfig.url}/pt/wav-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Conversor WAV para MP3",
-    description: "Converta gravações de áudio WAV para MP3 com total privacidade.",
+    description: "Converta arquivos de áudio WAV de até 1 GB para MP3 localmente no seu navegador, sem uploads.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,24 +38,24 @@ export default function PortugueseWavToMp3Page() {
   const faqs = [
     {
       q: "Quanto espaço eu economizo convertendo WAV para MP3?",
-      a: "Um arquivo WAV consome cerca de 10 MB por minuto. Convertendo para MP3 a 192 ou 320 kbps, você economiza entre 85% e 90% do espaço, reduzindo para cerca de 1.4 MB por minuto.",
+      a: "Um arquivo WAV estéreo de 16 bits e 44,1 kHz ocupa cerca de 10,6 MB por minuto. Em MP3, 192 kbps usa cerca de 1,4 MB/min (~86% menor) e 320 kbps cerca de 2,4 MB/min (~77% menor).",
     },
     {
       q: "Dá para perceber a diferença entre WAV e MP3 a 320 kbps?",
-      a: "Em fones de ouvido comuns e caixas de som residenciais, o ouvido humano comum não percebe diferença perceptível entre WAV de 16 bits e MP3 a 320 kbps.",
+      a: "O MP3 usa compressão com perdas, então parte dos dados do WAV original é descartada. Ainda assim, em 192 a 320 kbps, a maioria das pessoas não percebe diferença em fones ou caixas de som comuns.",
     },
     {
       q: "Qual bitrate devo escolher para converter WAV em MP3?",
-      a: "Para ouvir no celular ou carro, 192 ou 256 kbps é ideal. Para portfólio musical ou apresentações profissionais, escolha 320 kbps.",
+      a: "O padrão de 192 kbps ou 256 kbps atende bem ao uso diário no celular ou no carro. Se quiser a maior taxa de bits do formato MP3, selecione 320 kbps nas configurações.",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Tipo de Compressão", sourceValue: "PCM Linear Sem Compressão (Áudio puro)", targetValue: "Compressão Psicoacústica Inteligente" },
-    { feature: "Taxa de Bits (Bitrate)", sourceValue: "1.411 kbps (16 bits / 44.1 kHz estéreo)", targetValue: "128 kbps a 320 kbps (Configurável)" },
-    { feature: "Tamanho (Faixa 4 min)", sourceValue: "Cerca de 40 MB – 50 MB", targetValue: "Cerca de 4 MB – 9 MB (~85% a 90% de economia)" },
-    { feature: "Uso Recomendado", sourceValue: "Gravações em estúdio, edição em DAWs", targetValue: "Celulares, som de carro, compartilhamento" },
-    { feature: "Compatibilidade", sourceValue: "Alta em PCs/Macs; limitada em aparelhos antigos", targetValue: "Universal (100% dos aparelhos digitais)" },
+    { feature: "Tipo de Compressão", sourceValue: "PCM Linear Sem Compressão", targetValue: "Compressão com perdas (psicoacústica)" },
+    { feature: "Taxa de Bits (Bitrate)", sourceValue: "1.411 kbps (16 bits / 44,1 kHz estéreo)", targetValue: "64 kbps a 320 kbps (padrão 192 kbps)" },
+    { feature: "Tamanho (Faixa 4 min)", sourceValue: "Cerca de 42 MB", targetValue: "Cerca de 4 MB – 9,6 MB (~77% a 90% menor)" },
+    { feature: "Uso Recomendado", sourceValue: "Gravações e edição em DAWs", targetValue: "Celulares, som automotivo e compartilhamento" },
+    { feature: "Compatibilidade", sourceValue: "Alta em PCs/Macs; limitada em aparelhos antigos", targetValue: "Quase todos os players e aparelhos digitais" },
   ];
 
   return (
@@ -63,17 +63,17 @@ export default function PortugueseWavToMp3Page() {
       <SeoSchema
         locale="pt"
         title="Converter WAV para MP3 Online Grátis"
-        description="Comprima faixas WAV para MP3 a 320kbps com processamento local no seu navegador."
+        description="Converta arquivos WAV de até 1 GB para MP3 em até 320 kbps com processamento local no navegador."
         url="/pt/wav-to-mp3"
         breadcrumbs={[{ label: "Conversor", href: "/pt" }, { label: "WAV para MP3", href: "/pt/wav-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "Como Converter WAV para MP3 Online",
-          description: "Converta arquivos WAV para MP3 em três passos fáceis.",
+          description: "Converta arquivos WAV de até 1 GB para MP3 em três passos simples.",
           steps: [
-            { name: "Selecione o Arquivo WAV", text: "Arraste seus áudios WAV para o conversor." },
-            { name: "Escolha a Qualidade", text: "Selecione 192 ou 320 kbps para máxima fidelidade." },
-            { name: "Baixe o MP3", text: "Clique em Converter e baixe seu áudio MP3 na hora." },
+            { name: "Selecione o Arquivo WAV", text: "Arraste seus áudios WAV (até 1 GB cada) para o conversor." },
+            { name: "Escolha a Qualidade", text: "Selecione 192 kbps (padrão) ou até 320 kbps nas configurações." },
+            { name: "Baixe o MP3", text: "Clique em Converter e baixe seu arquivo MP3 quando terminar." },
           ],
         }}
       />
@@ -94,14 +94,14 @@ export default function PortugueseWavToMp3Page() {
           Converter WAV para MP3 Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Comprima gravações de estúdio WAV para MP3 a 320 kbps ou 192 kbps. 100% privado no navegador, sem limites nem cadastro.
+          Converta arquivos WAV de até 1 GB para MP3 em 192 ou 320 kbps. Processado localmente no seu navegador, sem enviar arquivos nem exigir cadastro.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Converter WAV para MP3 no Navegador Sem Fazer Upload"
-        lead="O BrowserConvert comprime arquivos WAV diretamente na memória do seu computador ou celular."
-        body="Usando WebAssembly e libmp3lame, a compressão acontece em velocidade máxima no seu próprio dispositivo. Suas gravações particulares nunca são transmitidas para a nuvem."
+        lead="O BrowserConvert converte arquivos WAV diretamente na memória do seu computador ou celular."
+        body="Usando WebAssembly e libmp3lame, a conversão de arquivos de até 1 GB acontece localmente no seu dispositivo. Suas gravações não são enviadas para servidores na nuvem."
         icon="music"
       />
 

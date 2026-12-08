@@ -62,8 +62,8 @@ export const frTranslations: TranslationSchema = {
         desc: "Aucune limite artificielle de 50 Mo ni abonnement payant. Convertissez des podcasts intégraux, concerts et livres audio facilement.",
       },
       highSpeed: {
-        title: "Accélération Matérielle",
-        desc: "Les Web Workers multithread exploitent les cœurs de votre processeur pour un transcodage audio ultra rapide et sans latence.",
+        title: "Rapide, sans attente d'envoi",
+        desc: "La conversion démarre dès que vous cliquez, sans aucun envoi. Elle s'exécute dans un Web Worker en arrière-plan pour que la page reste réactive.",
       },
       batchSupport: {
         title: "Conversion par Lot & ZIP",
@@ -100,7 +100,7 @@ export const frTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Couper et Rogner Audio",
-      subtitle: "Découpez vos fichiers audio avec une précision à la milliseconde directement dans votre navigateur.",
+      subtitle: "Découpez vos fichiers audio avec une précision d'une demi-seconde directement dans votre navigateur.",
       selectPrompt: "Sélectionnez un fichier audio à découper",
       startLabel: "Heure de début",
       endLabel: "Heure de fin",

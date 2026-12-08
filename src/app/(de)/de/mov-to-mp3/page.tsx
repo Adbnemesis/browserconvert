@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "MOV in MP3 umwandeln",
-  description: "QuickTime MOV in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus iPhone-Videos und Mac-Bildschirmaufnahmen. 100% lokal im Browser.",
+  description: "QuickTime MOV in MP3 kostenlos online umwandeln. Audio aus iPhone-Videos und Mac-Aufnahmen bis 1 GB lokal im Browser extrahieren – ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/mov-to-mp3`,
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
     title: "MOV in MP3 umwandeln",
-    description: "QuickTime MOV in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus iPhone-Videos und Mac-Bildschirmaufnahmen. 100% lokal im Browser.",
+    description: "QuickTime MOV in MP3 kostenlos online umwandeln. Audio aus iPhone-Videos und Mac-Aufnahmen bis 1 GB lokal im Browser extrahieren – ohne Upload.",
     url: `${siteConfig.url}/de/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MOV in MP3 umwandeln",
-    description: "QuickTime MOV in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus iPhone-Videos und Mac-Bildschirmaufnahmen. 100% lokal im Browser.",
+    description: "QuickTime MOV in MP3 kostenlos online umwandeln. Audio aus iPhone-Videos und Mac-Aufnahmen bis 1 GB lokal im Browser extrahieren – ohne Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,34 +35,34 @@ export const metadata: Metadata = {
 export default function DE_mov_to_mp3_Page() {
   const faqs = [
     {
-        "q": "Kann ich 4K HDR MOV-Aufnahmen vom iPhone umwandeln?",
-        "a": "Ja. BrowserConvert verarbeitet gezielt den Audiostrom und ignoriert die schwere Videospur. Die Extraktion dauert nur wenige Sekunden."
+        "q": "Kann ich MOV-Aufnahmen vom iPhone oder Mac umwandeln?",
+        "a": "Ja, für Dateien bis zu 1 GB pro Datei. BrowserConvert liest gezielt die Audiospur aus, überspringt das Videobild und kodiert den Ton lokal als MP3."
     },
     {
         "q": "Warum sollte man MOV in MP3 umwandeln?",
-        "a": "Ein 5-minütiges iPhone-Video ist oft mehrere Gigabyte groß. Die extrahierte MP3-Audiospur ist nur wenige Megabyte groß und lässt sich leicht teilen."
+        "a": "QuickTime-MOV-Videos belegen deutlich mehr Speicherplatz als reine Audiodateien. Eine 5-minütige MP3-Spur bei 192 kbps ist nur rund 7 MB groß und läuft auf nahezu jedem Gerät. MP3 ist verlustbehaftet; bei 192–320 kbps hören die meisten Menschen jedoch keinen Unterschied."
     },
     {
         "q": "Werden meine persönlichen Videos hochgeladen?",
-        "a": "Nein. Die Verarbeitung erfolgt zu 100% lokal auf Ihrem Rechner oder Smartphone über WebAssembly."
+        "a": "Nein. Die Verarbeitung erfolgt lokal auf Ihrem Rechner oder Smartphone über WebAssembly; Dateien werden nie hochgeladen."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Inhalt",
-        "sourceValue": "Video (H.264/ProRes) + Audio",
-        "targetValue": "Reine Audiospur (MP3)"
+        "sourceValue": "Video (H.264/HEVC/ProRes) + Audio",
+        "targetValue": "Reine Audiospur (MP3, verlustbehaftet)"
     },
     {
-        "feature": "Dateigröße (5 Min)",
-        "sourceValue": "500 MB – 2 GB+",
-        "targetValue": "5 MB – 10 MB (98% kleiner)"
+        "feature": "Dateigröße (5 Min.)",
+        "sourceValue": "ca. 200 MB – 800 MB (max. 1 GB/Datei)",
+        "targetValue": "ca. 5 MB – 12 MB (deutlich kleiner)"
     },
     {
         "feature": "Verarbeitung",
-        "sourceValue": "Kein Upload erforderlich",
-        "targetValue": "100% lokales Demuxing"
+        "sourceValue": "Kein Server-Upload (bis 1 GB/Datei)",
+        "targetValue": "Lokal im Browser per WebAssembly"
     }
 ];
 
@@ -70,8 +70,8 @@ export default function DE_mov_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="de"
-        title="MOV in MP3 umwandeln - Kostenlos Audio aus QuickTime MOV extrahieren"
-        description="QuickTime MOV in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus iPhone-Videos und Mac-Bildschirmaufnahmen. 100% lokal im Browser."
+        title="MOV in MP3 umwandeln – Kostenlos Audio aus QuickTime MOV extrahieren"
+        description="QuickTime MOV in MP3 kostenlos online umwandeln. Audio aus iPhone-Videos und Mac-Aufnahmen bis 1 GB lokal im Browser extrahieren – ohne Upload."
         url="/de/mov-to-mp3"
         breadcrumbs={[
           { label: "Konverter", href: "/de" },
@@ -96,13 +96,13 @@ export default function DE_mov_to_mp3_Page() {
           MOV in MP3 kostenlos online umwandeln
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Extrahieren Sie hochwertige MP3-Audiospuren aus iPhone QuickTime MOV-Videos. Sparen Sie 98% Dateigröße bei voller Privatsphäre.
+          Extrahieren Sie MP3-Tonspuren aus QuickTime-MOV-Videos von iPhone oder Mac (bis 1 GB pro Datei). Lokal im Browser verarbeitet, nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
-        question="Kann man Ton aus großen 4K iPhone MOV-Videos extrahieren?"
-        answer="Ja. BrowserConvert trennt den Audiostrom direkt auf Ihrem Gerät vom Videobild. Das spart enorme Zeit und Rechenleistung, ohne dass Gigabytes an Videodaten hochgeladen werden."
+        question="Kann man Ton aus iPhone- und Mac-MOV-Videos extrahieren?"
+        answer="Ja, für MOV-Dateien bis zu 1 GB pro Datei. BrowserConvert trennt den Audiostrom direkt auf Ihrem Gerät vom Video und kodiert ihn lokal als MP3 – ganz ohne Server-Upload."
       />
 
       <div className="relative">

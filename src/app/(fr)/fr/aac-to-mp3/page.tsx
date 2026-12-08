@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertir AAC en MP3 Gratuit en Ligne",
-  description: "Convertir AAC en MP3 en ligne gratuitement. Rendez vos fichiers AAC compatibles avec tous les autoradios et baladeurs MP3. 100% local.",
+  description: "Convertissez vos fichiers AAC en MP3 gratuitement dans votre navigateur pour presque tous les autoradios et lecteurs. Traitement local, jamais téléversé.",
   alternates: {
     canonical: `${siteConfig.url}/fr/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
     title: "Convertir AAC en MP3 Gratuit en Ligne",
-    description: "Convertir AAC en MP3 en ligne gratuitement. Rendez vos fichiers AAC compatibles avec tous les autoradios et baladeurs MP3. 100% local.",
+    description: "Convertissez vos fichiers AAC en MP3 gratuitement dans votre navigateur pour presque tous les autoradios et lecteurs. Traitement local, jamais téléversé.",
     url: `${siteConfig.url}/fr/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertir AAC en MP3 Gratuit en Ligne",
-    description: "Convertir AAC en MP3 en ligne gratuitement. Rendez vos fichiers AAC compatibles avec tous les autoradios et baladeurs MP3. 100% local.",
+    description: "Convertissez vos fichiers AAC en MP3 gratuitement dans votre navigateur pour presque tous les autoradios et lecteurs. Traitement local, jamais téléversé.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,28 +36,28 @@ export default function FR_aac_to_mp3_Page() {
   const faqs = [
     {
         "q": "Quelle est la différence entre AAC et MP3 ?",
-        "a": "Le codec AAC est plus récent et efficace, mais le MP3 reste la référence universelle reconnue partout."
+        "a": "Le codec AAC est plus récent et plus efficace à débit égal, mais le MP3 reste pris en charge par presque tous les autoradios, baladeurs et logiciels."
     },
     {
         "q": "Quel débit binaire sélectionner ?",
-        "a": "192 kbps ou 320 kbps offre une qualité transparente et chaleureuse."
+        "a": "L'AAC et le MP3 sont tous deux des formats avec perte : réencoder en MP3 retire légèrement des données. À 192 kbps (par défaut) ou 320 kbps, la plupart des auditeurs n'entendent pas de différence."
     },
     {
         "q": "Mes données sont-elles envoyées en ligne ?",
-        "a": "Non, le traitement s'opère à 100% localement dans votre navigateur."
+        "a": "Non. Le traitement s'exécute localement dans votre navigateur via WebAssembly (jusqu'à 1 Go par fichier) et vos fichiers ne sont jamais téléversés."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Efficacité d'encodage",
-        "sourceValue": "Très élevée à faible débit",
-        "targetValue": "Excellente à 192–320 kbps"
+        "sourceValue": "Élevée à faible débit (avec perte)",
+        "targetValue": "Bonne qualité à 192–320 kbps (avec perte)"
     },
     {
         "feature": "Compatibilité matérielle",
         "sourceValue": "Appareils récents",
-        "targetValue": "100% universelle"
+        "targetValue": "Presque tous les appareils et lecteurs"
     }
 ];
 
@@ -65,8 +65,8 @@ export default function FR_aac_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="fr"
-        title="Convertir AAC en MP3 Gratuit en Ligne - Audio AAC en MP3 Universel"
-        description="Convertir AAC en MP3 en ligne gratuitement. Rendez vos fichiers AAC compatibles avec tous les autoradios et baladeurs MP3. 100% local."
+        title="Convertir AAC en MP3 Gratuit en Ligne - Audio AAC en MP3"
+        description="Convertissez vos fichiers AAC en MP3 gratuitement dans votre navigateur pour presque tous les autoradios et lecteurs. Traitement local, jamais téléversé."
         url="/fr/aac-to-mp3"
         breadcrumbs={[
           { label: "Convertisseur", href: "/fr" },
@@ -91,13 +91,13 @@ export default function FR_aac_to_mp3_Page() {
           Convertir AAC en MP3 Gratuit en Ligne
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Convertissez vos fichiers audio AAC en MP3 universel. Écoutez vos morceaux sur n'importe quel autoradio ou lecteur sans souci de compatibilité.
+          Convertissez vos fichiers audio AAC en MP3 (jusqu'à 1 Go par fichier) pour les écouter sur presque tous les autoradios et lecteurs. Traitement local dans votre navigateur.
         </p>
       </div>
 
       <DirectAnswer
         question="Pourquoi convertir un fichier AAC en MP3 ?"
-        answer="Le format AAC pur (.aac) n'est pas toujours reconnu par les anciens équipements audio ou autoradios USB. Le MP3 assure une compatibilité totale sans perte audible."
+        answer="Le format AAC brut (.aac) n'est pas toujours reconnu par les anciens équipements audio ou autoradios USB. Le convertir en MP3 (format avec perte) permet une lecture sur presque tous les appareils ; à 192 ou 320 kbps, la plupart des auditeurs n'entendent pas de différence. Traitement local dans votre navigateur, sans téléversement."
       />
 
       <div className="relative">
@@ -111,7 +111,7 @@ export default function FR_aac_to_mp3_Page() {
 
       <ComparisonTable
         sourceName="Audio AAC"
-        targetName="MP3 Universel"
+        targetName="Audio MP3"
         rows={comparisonRows}
       />
 

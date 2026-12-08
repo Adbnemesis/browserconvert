@@ -37,6 +37,7 @@ interface StatsResponse {
     total_downloads: number;
     tools_used: number;
     avg_duration_ms: number;
+    median_duration_ms?: number;
     success_rate: number;
   };
   timeline: Array<{
@@ -402,13 +403,17 @@ export function AdminDashboard() {
             />
             <KpiCard
               icon={<Clock className="h-4 w-4 text-amber-500" />}
-              label="Avg Speed"
+              label="Median Speed"
               value={
-                stats.summary.avg_duration_ms > 0
-                  ? `${(stats.summary.avg_duration_ms / 1000).toFixed(2)}s`
+                (stats.summary.median_duration_ms ?? stats.summary.avg_duration_ms) > 0
+                  ? `${((stats.summary.median_duration_ms ?? stats.summary.avg_duration_ms) / 1000).toFixed(2)}s`
                   : "—"
               }
-              sub="Browser processing"
+              sub={
+                stats.summary.avg_duration_ms > 0
+                  ? `Avg ${(stats.summary.avg_duration_ms / 1000).toFixed(1)}s · processing`
+                  : "Browser processing"
+              }
             />
             <KpiCard
               icon={<AlertTriangle className="h-4 w-4 text-rose-500" />}

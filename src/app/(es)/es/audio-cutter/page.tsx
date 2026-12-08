@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Cortador de Audio Online",
   description:
-    "Cortador y recortador de audio online gratis. Corta MP3, WAV, M4A y FLAC con precisión milimétrica. 100% privado en tu navegador, sin subir archivos.",
+    "Cortador de audio online gratis. Recorta MP3, WAV, M4A y FLAC (hasta 1 GB) en pasos de 0.5 s con vista previa de reproducción, localmente en tu navegador.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-cutter`,
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
     title: "Cortador de Audio Online",
-    description: "Corta y recorta archivos MP3, WAV, M4A y FLAC con vista previa en tiempo real. 100% privado en el navegador.",
+    description: "Recorta archivos MP3, WAV, M4A y FLAC en pasos de 0.5 segundos con vista previa de reproducción, localmente en tu navegador.",
     url: `${siteConfig.url}/es/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cortador de Audio Online",
-    description: "Recorta pistas de audio con precisión de milisegundos directamente en tu navegador.",
+    description: "Recorta pistas de audio en pasos de 0.5 segundos con vista previa, localmente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,7 +37,7 @@ export default function SpanishAudioCutterPage() {
   const faqs = [
     {
       q: "¿Cómo funciona el Cortador de Audio sin subir mis archivos a un servidor?",
-      a: "BrowserConvert recorta el audio directamente en tu navegador. Al seleccionar una canción, el navegador decodifica el audio y recorta los puntos exactos de inicio y fin en la memoria local sin subir nada a la nube.",
+      a: "BrowserConvert procesa el archivo localmente en tu navegador (hasta 1 GB) sin subirlo a servidores. Te permite escuchar una vista previa de reproducción, ajustar inicio y fin en pasos de 0.5 segundos y exportar el fragmento recodificado.",
     },
     {
       q: "¿Puedo recortar audio desde el teléfono móvil?",
@@ -45,7 +45,7 @@ export default function SpanishAudioCutterPage() {
     },
     {
       q: "¿Qué formatos de audio puedo cortar?",
-      a: "Puedes recortar cualquier archivo MP3, WAV, M4A, FLAC, OGG o AAC con exportación limpia y sin pérdida audible de calidad.",
+      a: "Admite archivos MP3, WAV, M4A, FLAC, OGG y AAC de hasta 1 GB. El cortador vuelve a codificar el fragmento exportado (no realiza un corte sin recodificación): WAV se exporta como WAV, M4A como M4A y los demás formatos como MP3.",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function SpanishAudioCutterPage() {
       <SeoSchema
         locale="es"
         title="Cortador de Audio Online y Recortador de Canciones"
-        description="Corta archivos MP3, WAV, M4A y FLAC con vista previa y procesamiento 100% privado en el navegador."
+        description="Recorta archivos MP3, WAV, M4A y FLAC en pasos de 0.5 segundos con vista previa de reproducción local en tu navegador."
         url="/es/audio-cutter"
         breadcrumbs={[{ label: "Herramientas de Audio", href: "/es" }, { label: "Cortador de Audio", href: "/es/audio-cutter" }]}
         faqs={faqs}
@@ -68,11 +68,11 @@ export default function SpanishAudioCutterPage() {
             },
             {
               name: "Ajusta Inicio y Fin",
-              text: "Utiliza los controles deslizantes o ingresa los segundos exactos de recorte.",
+              text: "Escucha la vista previa de reproducción y ajusta inicio y fin en pasos de 0.5 segundos.",
             },
             {
               name: "Exporta y Descarga",
-              text: "Haz clic en Recortar y descarga tu pista de audio recortada al instante.",
+              text: "Haz clic en Recortar y descarga el fragmento de audio recodificado.",
             },
           ],
         }}
@@ -95,15 +95,15 @@ export default function SpanishAudioCutterPage() {
           Cortador de Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Recorta archivos MP3, WAV, M4A y FLAC con precisión milimétrica. Procesamiento 100% privado del lado del cliente.
+          Recorta archivos MP3, WAV, M4A y FLAC (hasta 1 GB) en pasos de 0.5 segundos con vista previa de reproducción. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       {/* Interactive Tool Component */}
       <DirectAnswer
         title="Cómo Recortar Archivos de Audio en el Navegador"
-        lead="BrowserConvert recorta audio localmente utilizando decodificadores nativos de audio en el navegador."
-        body="A diferencia de otros editores de audio en línea que requieren subir tu archivo a servidores lentos, este cortador opera 100% en la memoria de tu dispositivo. Tus audios y grabaciones privadas nunca viajan por internet."
+        lead="BrowserConvert recorta y recodifica fragmentos de audio localmente en tu navegador con vista previa de reproducción."
+        body="Ajusta los puntos de inicio y fin en pasos de 0.5 segundos con los controles y la vista previa de audio. Todo se procesa localmente en tu dispositivo (hasta 1 GB por archivo) sin subir tus grabaciones a servidores."
         icon="sliders"
       />
 

@@ -16,7 +16,7 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "MP4 to MP3 Converter",
   description:
-    "Convert MP4 to MP3 online for free. Extract audio from MP4 video files directly in your browser with 320kbps high quality. 100% private, no server uploads.",
+    "Convert MP4 to MP3 free in your browser. Pull the audio out of any MP4 video at up to 320 kbps. Your file is never uploaded. No sign-up or watermark.",
   alternates: {
     canonical: `${siteConfig.url}/mp4-to-mp3`,
     languages: getHreflangAlternates("/mp4-to-mp3"),
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MP4 to MP3 Converter",
     description:
-      "Convert MP4 to MP3 online for free. Extract high quality audio from MP4 video files directly in your browser.",
+      "Convert MP4 to MP3 for free. Extract the audio from MP4 videos right in your browser, at up to 320 kbps.",
     url: `${siteConfig.url}/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "MP4 to MP3 Converter",
-    description: "Extract high quality audio from MP4 video files directly in your browser with 100% client-side privacy.",
+    description: "Extract the audio from MP4 videos in your browser. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -40,7 +40,7 @@ export default function Mp4ToMp3Page() {
   const faqs = [
     {
       q: "Does converting MP4 to MP3 reduce the audio quality?",
-      a: "BrowserConvert extracts the audio stream directly and re-encodes it using the high-performance libmp3lame codec. When choosing 192 kbps or 320 kbps, the sound is virtually identical to the audio contained in the original MP4 video.",
+      a: "A little. The audio in an MP4 is usually already compressed (AAC), so re-encoding it to MP3 with the LAME encoder is a lossy-to-lossy step. At 192 or 320 kbps most people can't hear a difference from the original soundtrack, but the MP3 can never sound better than the source.",
     },
     {
       q: "Is my MP4 video uploaded to any server?",
@@ -48,39 +48,39 @@ export default function Mp4ToMp3Page() {
     },
     {
       q: "Can I extract audio from 4K or large MP4 files?",
-      a: "Yes. Because the video frames are discarded and only the audio stream is parsed, even high-resolution video files can be converted efficiently. We recommend files under 1 GB for smooth browser memory performance.",
+      a: "Yes, as long as the file is under 1 GB, which is the per-file limit. The video stream is skipped rather than decoded, so a 4K video doesn't take much longer than a 1080p one of the same length. Very large files can still be slow on phones or older computers.",
     },
     {
-      q: "What if my MP4 video has multiple audio channels?",
-      a: "By default, BrowserConvert retains stereo channels. You can also force Mono in Advanced Settings if you are extracting a podcast interview or speech recording to reduce file size.",
+      q: "What if my MP4 video has surround sound or several audio tracks?",
+      a: "MP3 only supports mono and stereo, so surround audio is downmixed to stereo. If the video has more than one audio track, FFmpeg picks the default one. For interviews or speech, you can switch to Mono in Advanced Settings to make the file smaller.",
     },
   ];
 
   const comparisonRows = [
     {
       feature: "Media Type",
-      sourceValue: "Video + Audio Container (Multiplexed)",
-      targetValue: "Pure Standalone Audio Track",
+      sourceValue: "Container holding video and audio",
+      targetValue: "Audio only",
     },
     {
       feature: "Typical Audio Codec",
-      sourceValue: "AAC-LC, HE-AAC, or ALAC",
-      targetValue: "MPEG-1 Audio Layer III (libmp3lame)",
+      sourceValue: "AAC (sometimes MP3 or AC-3)",
+      targetValue: "MP3 (LAME encoder)",
     },
     {
       feature: "Typical File Size",
-      sourceValue: "50 MB – 500 MB+ (Includes video frames)",
-      targetValue: "3 MB – 10 MB (~90% to 95% reduction)",
+      sourceValue: "Large, since most of the size is video",
+      targetValue: "About 1–2.4 MB per minute (128–320 kbps)",
     },
     {
       feature: "Hardware Compatibility",
-      sourceValue: "Requires video display & H.264/HEVC decoder",
-      targetValue: "Universal (100% of car stereos, DAWs & players)",
+      sourceValue: "Needs a player that handles video codecs",
+      targetValue: "Plays on nearly every car stereo, DAW and player",
     },
     {
       feature: "Battery & CPU Usage",
-      sourceValue: "High (demuxing and decoding video frames)",
-      targetValue: "Very Low (lightweight audio playback)",
+      sourceValue: "Higher, because video has to be decoded",
+      targetValue: "Low, audio only",
     },
   ];
 
@@ -88,25 +88,25 @@ export default function Mp4ToMp3Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         title="MP4 to MP3 Converter - Extract Audio from MP4"
-        description="Convert MP4 to MP3 online for free with 100% in-browser client-side privacy."
+        description="Convert MP4 to MP3 for free. The conversion runs in your browser and files are never uploaded."
         url="/mp4-to-mp3"
         breadcrumbs={[{ label: "MP4 to MP3", href: "/mp4-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "How to Convert MP4 to MP3 in Browser",
-          description: "Extract high fidelity MP3 audio from any MP4 video file in three easy steps.",
+          description: "Extract MP3 audio from an MP4 video in three steps.",
           steps: [
             {
               name: "Upload MP4 Video",
               text: "Drag and drop your MP4 video file into the converter box. Files are processed locally on your device.",
             },
             {
-              name: "Choose Quality Bitrate",
-              text: "Select MP3 as target format and pick 192 kbps or 320 kbps for optimal audio fidelity.",
+              name: "Choose a bitrate",
+              text: "MP3 is already selected. Pick 192 kbps for a good balance of size and quality, or 320 kbps for the best quality.",
             },
             {
               name: "Extract & Download",
-              text: "Click Convert to extract the audio locally. Download your standalone MP3 audio track instantly.",
+              text: "Click Convert to extract the audio on your device, then download the MP3 when it's ready.",
             },
           ],
         }}
@@ -124,15 +124,15 @@ export default function Mp4ToMp3Page() {
           Convert MP4 to MP3 Online Free
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Extract high-quality MP3 audio from any MP4 video file. Fast, simple, and 100% private in-browser
-          processing without watermarks or file size penalties.
+          Pull the soundtrack out of an MP4 video and save it as an MP3. Everything runs in your browser, so
+          your video is never uploaded. Free, no watermark, files up to 1 GB.
         </p>
       </div>
 
       {/* Answer-First / Direct Answer Block for AI Search & Featured Snippets */}
       <DirectAnswer
         question="How to convert MP4 to MP3 without uploading files to a server?"
-        answer="To convert MP4 to MP3 privately, upload your video to BrowserConvert. Our browser engine extracts the audio track and encodes it into MP3 locally on your device. Select 192 kbps or 320 kbps for high fidelity. Your video never leaves your computer, ensuring complete confidentiality."
+        answer="Open your video in BrowserConvert. A WebAssembly build of FFmpeg running in your browser extracts the audio track and encodes it to MP3 on your own device. Choose 192 kbps or 320 kbps for good quality. The video is never sent to a server."
       />
 
       {/* Converter preconfigured with MP3 output */}
@@ -141,7 +141,7 @@ export default function Mp4ToMp3Page() {
           defaultOutputFormat="mp3"
           acceptTypes="video/mp4,.mp4,video/*"
           dropzoneHeadline="Drop your MP4 video file here to extract MP3"
-          dropzoneSubheadline="High quality 320kbps & 192kbps MP3 audio • 100% Local Browser Extraction"
+          dropzoneSubheadline="MP3 at up to 320 kbps • Processed in your browser, never uploaded"
         />
       </div>
 
@@ -152,41 +152,41 @@ export default function Mp4ToMp3Page() {
         sourceName="MP4 Video Container"
         targetName="MP3 Audio Stream"
         rows={comparisonRows}
-        caption="Technical Comparison: MP4 Source vs. Extracted MP3 Audio"
+        caption="MP4 video vs. extracted MP3 audio"
       />
 
       {/* Educational Guide Section */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-8">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-            How Audio Extraction from MP4 Video Works
+            How MP4 to MP3 extraction works
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-            An MP4 file is a multimedia container that wraps video (commonly H.264 or HEVC), audio (commonly AAC),
-            and subtitle streams into a single file. When you extract MP3 from an MP4 file with BrowserConvert, our
-            browser engine demuxes the container, isolates the audio track, and re-encodes it into universal MP3.
+            An MP4 file is a container that holds video (usually H.264 or HEVC), audio (usually AAC), and sometimes
+            subtitles. When you convert MP4 to MP3, BrowserConvert reads the container, takes out the audio track,
+            and re-encodes it as MP3.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-slate-900">1. Select Bitrate for Quality</h3>
+            <h3 className="text-sm font-bold text-slate-900">1. Pick a sensible bitrate</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Standard YouTube or web MP4 videos typically encode audio at 128 to 160 kbps. Selecting <strong>192 kbps</strong> or <strong>320 kbps</strong> ensures no additional compression artifacts are introduced during extraction.
+              Web videos often carry audio at around 128 to 160 kbps. Choosing <strong>192 kbps</strong> or <strong>320 kbps</strong> keeps the extra loss from re-encoding to a minimum. Going higher than that won't add detail the source doesn't have.
             </p>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-slate-900">2. Save Battery & Memory</h3>
+            <h3 className="text-sm font-bold text-slate-900">2. Video is skipped</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Because BrowserConvert runs locally with the <code>-vn</code> flag (video disabled), heavy video frames are ignored entirely, allowing your computer or phone to process the file in seconds.
+              BrowserConvert runs FFmpeg with the <code>-vn</code> flag (no video), so the video frames are never decoded. That makes extraction much faster and lighter than converting the whole video.
             </p>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-slate-900">3. Playable Everywhere</h3>
+            <h3 className="text-sm font-bold text-slate-900">3. Plays almost anywhere</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              MP3 is playable on every digital audio workstation, car stereo, smart TV, smartphone, and portable speaker without requiring video codecs.
+              MP3 plays on nearly every phone, car stereo, smart TV, speaker and audio editor, with no video codec needed.
             </p>
           </div>
         </div>

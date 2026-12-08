@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Fusionner Audio en Ligne",
   description:
-    "Fusionner des fichiers audio en ligne gratuitement. Combinez plusieurs pistes MP3, WAV et M4A en un seul morceau fluide. 100% privé dans votre navigateur.",
+    "Fusionnez plusieurs pistes MP3, WAV et M4A en un seul fichier gratuitement (sortie MP3, WAV ou M4A). Traitement local dans votre navigateur, sans envoi.",
   alternates: {
     canonical: `${siteConfig.url}/fr/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Fusionner Audio en Ligne",
-    description: "Combinez plusieurs morceaux audio en un seul fichier directement dans votre navigateur.",
+    description: "Assemblez plusieurs pistes audio bout à bout en MP3, WAV ou M4A directement dans votre navigateur, sans téléversement.",
     url: `${siteConfig.url}/fr/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Fusionner Audio en Ligne",
-    description: "Assemblez vos fichiers audio gratuitement dans votre navigateur.",
+    description: "Assemblez vos fichiers audio bout à bout en MP3, WAV ou M4A localement dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 export default function FrenchAudioMergerPage() {
   const faqs = [
     {
-      q: "Combien de fichiers puis-je fusionner ensemble ?",
-      a: "Il n'y a aucune limite artificielle. Vous pouvez assembler 2, 5 pistes ou plus pour créer un podcast complet ou un mix musical.",
+      q: "Combien de fichiers puis-je fusionner, et un silence est-il ajouté entre les pistes ?",
+      a: "Vous pouvez assembler deux pistes ou plus selon la mémoire disponible dans votre navigateur. Les pistes sont collées bout à bout sans pause ajoutée ; tout silence déjà présent au début ou à la fin d'un fichier d'origine est conservé.",
     },
     {
       q: "Puis-je combiner des formats différents (ex. MP3 et WAV) ?",
-      a: "Oui. Vous pouvez ajouter simultanément des fichiers MP3, WAV et M4A. Notre outil les uniformise dans un format de sortie unique.",
+      a: "Oui. Vous pouvez mélanger des fichiers MP3, WAV, M4A ou d'autres formats audio dans la même liste. FFmpeg les décode, les assemble dans l'ordre choisi et exporte le résultat en MP3 (192 kbps), WAV (PCM 16 bits) ou M4A (AAC 192 kbps).",
     },
     {
       q: "Mes enregistrements privés sont-ils téléversés ?",
-      a: "Non. Tout s'exécute directement dans la mémoire de votre navigateur sans aucun serveur tiers.",
+      a: "Non. Tout s'exécute localement dans la mémoire de votre navigateur via WebAssembly ; vos fichiers restent sur votre appareil et ne sont jamais envoyés sur un serveur.",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function FrenchAudioMergerPage() {
       <SeoSchema
         locale="fr"
         title="Fusionner Audio en Ligne Gratuit"
-        description="Combinez plusieurs pistes MP3 et WAV en un seul fichier directement dans votre navigateur."
+        description="Assemblez plusieurs pistes audio bout à bout en MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps), localement dans votre navigateur."
         url="/fr/audio-merger"
         breadcrumbs={[{ label: "Outils", href: "/fr" }, { label: "Fusionner Audio", href: "/fr/audio-merger" }]}
         faqs={faqs}
@@ -62,8 +62,8 @@ export default function FrenchAudioMergerPage() {
           description: "Assemblez vos pistes audio en trois étapes simples.",
           steps: [
             { name: "Ajoutez les fichiers", text: "Déposez deux ou plusieurs fichiers audio dans l'outil." },
-            { name: "Organisez l'ordre", text: "Définissez l'ordre de lecture des morceaux." },
-            { name: "Fusionnez & Téléchargez", text: "Cliquez sur Fusionner et téléchargez le morceau complet." },
+            { name: "Organisez l'ordre", text: "Réglez l'ordre avec les flèches et choisissez MP3 (192k), WAV (16 bits) ou M4A (AAC 192k)." },
+            { name: "Fusionnez & Téléchargez", text: "Cliquez sur Fusionner et téléchargez le fichier assemblé." },
           ],
         }}
       />
@@ -84,14 +84,14 @@ export default function FrenchAudioMergerPage() {
           Fusionner Audio en Ligne Gratuit
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Combinez plusieurs pistes MP3, WAV et M4A en un seul fichier audio. 100% privé dans le navigateur.
+          Assemblez plusieurs pistes audio bout à bout sans espace ajouté, puis exportez en MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps). Traitement local dans votre navigateur.
         </p>
       </div>
 
       <DirectAnswer
         title="Assembler des fichiers audio en ligne sans téléversement"
         lead="BrowserConvert fusionne vos morceaux localement grâce à WebAssembly."
-        body="Créez des playlists sans interruption, des podcasts ou assemblez vos enregistrements vocaux directement sur votre ordinateur sans perte de qualité."
+        body="Les pistes s'enchaînent sans silence ajouté, tout en conservant les silences déjà présents au début ou à la fin de chaque fichier. Exportez en MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps) sur votre appareil, sans téléversement."
         icon="sliders"
       />
 

@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "OPUS to MP3 Converter",
   description:
-    "Convert OPUS to MP3 free. Turn WhatsApp voice notes, Discord recordings and Telegram audio into universal MP3 in your browser. Nothing is uploaded.",
+    "Convert OPUS to MP3 free. Turn WhatsApp voice notes, Discord recordings and Telegram audio into MP3s that play almost anywhere. Nothing is uploaded.",
   alternates: {
     canonical: `${siteConfig.url}/opus-to-mp3`,
     languages: getHreflangAlternates("/opus-to-mp3"),
   },
   openGraph: {
     title: "OPUS to MP3 Converter",
-    description: "Convert WhatsApp voice messages and Discord recordings into universal MP3 files in your browser.",
+    description: "Convert WhatsApp voice messages and Discord recordings into MP3 files, right in your browser.",
     url: `${siteConfig.url}/opus-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "OPUS to MP3 Converter",
-    description: "Convert WhatsApp and Discord OPUS voice notes to MP3 with 100% in-browser privacy.",
+    description: "Convert WhatsApp and Discord OPUS voice notes to MP3. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,43 +38,43 @@ export default function OpusToMp3Page() {
   const faqs = [
     {
       q: "Where do OPUS files come from?",
-      a: "OPUS is the default voice compression format for WhatsApp audio messages, Discord voice channels, Telegram voice notes, and modern WebRTC telephone calls because it provides exceptional speech intelligibility with near-zero latency.",
+      a: "Opus is the codec behind WhatsApp and Telegram voice messages, Discord voice chat and most WebRTC calls. It's popular because speech stays clear at low bitrates and the delay is very small, which matters for live calls.",
     },
     {
       q: "Why can't I edit OPUS files in my video editor or DAW?",
-      a: "Most desktop video editors (Premiere Pro, DaVinci Resolve) and legacy audio editors do not import raw .opus files. Converting them to MP3 or WAV makes them instantly editable on any timeline.",
+      a: "Many video editors and older audio editors won't import .opus files. Converting them to MP3 or WAV lets you drop them onto a timeline like any other audio clip. Converting won't make the recording sound better than the original voice note, though.",
     },
     {
       q: "Is converting OPUS to MP3 private on BrowserConvert?",
-      a: "Yes. Sensitive voice notes, meeting recordings, and personal calls are processed locally in your browser and are never uploaded to any remote server or third party.",
+      a: "Yes. Voice notes, meeting recordings and calls are processed in your browser and are never uploaded to our servers or shared with anyone.",
     },
   ];
 
   const comparisonRows = [
     {
-      feature: "Codec Specification",
-      sourceValue: "IETF RFC 6716 OPUS (SILK + CELT algorithms)",
-      targetValue: "MPEG-1 Audio Layer III (libmp3lame)",
+      feature: "Codec",
+      sourceValue: "Opus, IETF RFC 6716 (SILK + CELT)",
+      targetValue: "MP3 (LAME encoder)",
     },
     {
-      feature: "Primary Native Platforms",
+      feature: "Where It's Used",
       sourceValue: "WhatsApp, Discord, Telegram, WebRTC calls",
-      targetValue: "Every digital media player, DAW & car stereo",
+      targetValue: "Nearly every media player, DAW and car stereo",
     },
     {
-      feature: "Video Editor Timeline Import",
-      sourceValue: "Unsupported by Premiere, DaVinci, Final Cut",
-      targetValue: "100% plug-and-play on all timeline tracks",
+      feature: "Video Editor Import",
+      sourceValue: "Not supported by many editors",
+      targetValue: "Supported by virtually all editors",
     },
     {
       feature: "Speech Clarity at Low Bitrate",
-      sourceValue: "Exceptional even at 24k - 64k",
-      targetValue: "Requires 96k - 192k for equivalent clarity",
+      sourceValue: "Clear speech at around 24–64 kbps",
+      targetValue: "Needs more bits; 96–128 kbps is safe for speech",
     },
     {
-      feature: "Privacy Guarantee",
-      sourceValue: "Private conversations stay in local browser RAM",
-      targetValue: "Zero server storage; 100% confidential",
+      feature: "Privacy on BrowserConvert",
+      sourceValue: "Processed in your browser's memory",
+      targetValue: "Never uploaded or stored on our servers",
     },
   ];
 
@@ -82,25 +82,25 @@ export default function OpusToMp3Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         title="OPUS to MP3 Converter - WhatsApp & Discord Audio to MP3"
-        description="Convert OPUS voice notes from WhatsApp, Discord, and Telegram to MP3 online for free with 100% client-side privacy."
+        description="Convert OPUS voice notes from WhatsApp, Discord and Telegram to MP3 for free. Files are processed in your browser and never uploaded."
         url="/opus-to-mp3"
         breadcrumbs={[{ label: "OPUS to MP3", href: "/opus-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "How to Convert OPUS Voice Notes to MP3",
-          description: "Convert WhatsApp voice messages and Discord OPUS audio into MP3 in three simple steps.",
+          description: "Convert WhatsApp voice messages and other OPUS audio into MP3 in three steps.",
           steps: [
             {
-              name: "Upload OPUS Voice Note",
-              text: "Drag and drop your WhatsApp voice memo or Discord recording (.opus) into the converter.",
+              name: "Add your OPUS file",
+              text: "Select or drag your WhatsApp voice message or other .opus recording into the converter.",
             },
             {
-              name: "Choose MP3 Bitrate",
-              text: "Select MP3 and choose 128 kbps or 192 kbps for crystal-clear voice fidelity.",
+              name: "Choose a bitrate",
+              text: "MP3 is already selected. 128 kbps is plenty for voice; use 192 kbps for music.",
             },
             {
               name: "Convert & Download",
-              text: "Click Convert to decode and save your voice memo as an MP3 file playable anywhere.",
+              text: "Click Convert, then download your recording as an MP3.",
             },
           ],
         }}
@@ -111,20 +111,20 @@ export default function OpusToMp3Page() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700 border border-cyan-200 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>Voice & VoIP to Universal MP3</span>
+          <span>Voice Notes to MP3</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Convert OPUS to MP3 Online Free
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Convert WhatsApp voice recordings, Discord clips, and Telegram voice notes from OPUS to MP3.
-          Fast, private, and compatible with all media players and video editors.
+          Convert WhatsApp voice messages, Discord clips and Telegram voice notes from OPUS to MP3,
+          so you can play them in any media player or edit them in a video editor. Nothing is uploaded.
         </p>
       </div>
 
       <DirectAnswer
         question="How do I convert a WhatsApp or Discord voice message (.opus) to MP3?"
-        answer="To convert a WhatsApp voice memo or Discord OPUS file to MP3, upload the .opus file to BrowserConvert. Select MP3 at 128 kbps or 192 kbps and click Convert. Because video editors and car players reject raw OPUS streams, converting to MP3 makes your voice recording universally editable and playable with 100% in-browser confidentiality."
+        answer="Save the voice message as a file, then open the .opus file in BrowserConvert. Keep MP3 as the output, choose 128 or 192 kbps and click Convert. Many video editors and car stereos can't open OPUS files, but MP3 works almost everywhere. The file is processed in your browser and never uploaded."
       />
 
       <div className="relative">
@@ -132,7 +132,7 @@ export default function OpusToMp3Page() {
           defaultOutputFormat="mp3"
           acceptTypes="audio/opus,audio/ogg,.opus"
           dropzoneHeadline="Drop your OPUS voice notes here to convert to MP3"
-          dropzoneSubheadline="WhatsApp voice messages, Discord recordings, and WebRTC clips • 100% Local"
+          dropzoneSubheadline="WhatsApp voice messages, Discord recordings and WebRTC clips • Processed in your browser"
         />
       </div>
 
@@ -140,22 +140,22 @@ export default function OpusToMp3Page() {
 
       {/* Comparison Table */}
       <ComparisonTable
-        sourceName="OPUS (VoIP & Voice Notes)"
-        targetName="MP3 (Universal Playback)"
+        sourceName="OPUS (Calls & Voice Notes)"
+        targetName="MP3"
         rows={comparisonRows}
-        caption="Technical Comparison: OPUS Voice Stream vs. MP3 Audio"
+        caption="OPUS voice audio vs. MP3"
       />
 
       {/* Guide */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-6">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-          Unlocking WhatsApp and Discord Voice Recordings
+          Using WhatsApp and Discord recordings elsewhere
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          OPUS is an extraordinary IETF audio standard combining Skype’s SILK codec (for speech) and Xiph’s CELT codec
-          (for music). While it dominates real-time communications, standalone <code>.opus</code> files are frequently rejected
-          by standard car stereos, transcription software, and video editing suites. Converting to MP3 bridges this gap
-          flawlessly while keeping personal conversations 100% confidential.
+          Opus is an open IETF standard that combines Skype's SILK codec (tuned for speech) with Xiph's CELT codec
+          (tuned for music). It's everywhere in real-time chat, but standalone <code>.opus</code> files are often
+          refused by car stereos, transcription tools and video editors. Converting to MP3 solves that, and because it
+          happens in your browser, your conversations stay on your device.
         </p>
 
         <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs">

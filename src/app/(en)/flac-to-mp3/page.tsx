@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "FLAC to MP3 Converter",
   description:
-    "Convert FLAC to MP3 online for free. Transform lossless FLAC albums into high-fidelity 320kbps or 192kbps MP3 files for smartphones and car stereos. 100% private.",
+    "Convert FLAC to MP3 free in your browser. Turn lossless FLAC albums into 320 or 192 kbps MP3s for phones and car stereos. Files are never uploaded.",
   alternates: {
     canonical: `${siteConfig.url}/flac-to-mp3`,
     languages: getHreflangAlternates("/flac-to-mp3"),
   },
   openGraph: {
     title: "FLAC to MP3 Converter",
-    description: "Transform lossless FLAC albums into high-fidelity 320kbps MP3 files directly in your browser.",
+    description: "Turn lossless FLAC albums into 320 kbps MP3 files, right in your browser.",
     url: `${siteConfig.url}/flac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "FLAC to MP3 Converter",
-    description: "Transform lossless FLAC albums into 320kbps MP3 files with 100% in-browser privacy.",
+    description: "Turn lossless FLAC albums into 320 kbps MP3 files. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,69 +38,69 @@ export default function FlacToMp3Page() {
   const faqs = [
     {
       q: "Why convert FLAC to MP3?",
-      a: "FLAC provides bit-perfect lossless compression, but FLAC files are large (typically 30-50 MB per song) and unsupported by some car stereos, older smartphones, and Apple's native Music app. Converting to 320 kbps MP3 saves 75% of storage space while preserving stellar audio clarity.",
+      a: "FLAC is lossless, but the files are large (often 20 to 40 MB per song), and some car stereos, older phones and Apple's Music app don't support it. A 320 kbps MP3 is roughly 60 to 70% smaller and still sounds very good; a 192 kbps MP3 saves even more space.",
     },
     {
       q: "What bitrate should I choose for FLAC to MP3?",
-      a: "Because FLAC starts from pristine master fidelity, we strongly recommend converting at 320 kbps or 256 kbps to maintain full dynamic range and top-end brilliance.",
+      a: "Since FLAC is a clean, lossless source, it's worth using 256 or 320 kbps if storage allows. Note that the converter defaults to 192 kbps, so change it in Advanced Settings. 192 kbps is still a sensible choice if you want smaller files.",
     },
     {
       q: "Will batch converting a whole album work?",
-      a: "Yes. You can drag an entire folder of FLAC tracks into BrowserConvert. The engine converts each track sequentially to protect your browser's memory, and lets you download the completed album as a single ZIP archive.",
+      a: "Yes. Select or drag all the FLAC tracks into BrowserConvert at once. They are converted one at a time to keep memory use under control, and when they're done you can save them all as a single ZIP file.",
     },
   ];
 
   const comparisonRows = [
     {
       feature: "Compression Standard",
-      sourceValue: "Free Lossless Audio Codec (Bit-perfect)",
-      targetValue: "MPEG-1 Layer III (Lossy perceptual)",
+      sourceValue: "Lossless (FLAC)",
+      targetValue: "Lossy (MP3)",
     },
     {
       feature: "Typical Bitrate",
-      sourceValue: "800 kbps – 1,411 kbps (VBR Lossless)",
-      targetValue: "320 kbps CBR or 192 kbps CBR",
+      sourceValue: "About 700–1,100 kbps for CD-quality audio",
+      targetValue: "320 kbps or 192 kbps (constant)",
     },
     {
       feature: "Average Album Size",
-      sourceValue: "350 MB – 600 MB",
-      targetValue: "80 MB – 120 MB (~75% space reduction)",
+      sourceValue: "Roughly 250 MB – 400 MB (CD quality)",
+      targetValue: "About 70 MB – 120 MB at 192–320 kbps",
     },
     {
       feature: "Apple Ecosystem Support",
-      sourceValue: "Not supported natively by iOS Music/iTunes",
-      targetValue: "100% native on iOS, macOS, watchOS, CarPlay",
+      sourceValue: "Can't be imported into the Apple Music app",
+      targetValue: "Supported on iPhone, Mac, Apple Watch and CarPlay",
     },
     {
-      feature: "Acoustic Fidelity",
-      sourceValue: "Identical to master studio recording",
-      targetValue: "Transparent fidelity (indistinguishable on consumer gear)",
+      feature: "Sound Quality",
+      sourceValue: "Identical to the source it was made from",
+      targetValue: "Lossy, but hard to tell apart on everyday gear at 320 kbps",
     },
   ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
-        title="FLAC to MP3 Converter - Hi-Res Lossless to 320kbps MP3"
-        description="Convert FLAC to MP3 online for free with 100% private in-browser processing."
+        title="FLAC to MP3 Converter - Lossless FLAC to 320kbps MP3"
+        description="Convert FLAC to MP3 for free. Files are processed in your browser and never uploaded."
         url="/flac-to-mp3"
         breadcrumbs={[{ label: "FLAC to MP3", href: "/flac-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "How to Convert FLAC to 320kbps MP3",
-          description: "Convert high-resolution FLAC albums into 320kbps MP3 in three easy steps.",
+          description: "Convert FLAC albums into 320kbps MP3 in three steps.",
           steps: [
             {
               name: "Add FLAC Tracks",
-              text: "Drag and drop your FLAC songs or entire album into the converter.",
+              text: "Select or drag your FLAC songs, or a whole album, into the converter.",
             },
             {
               name: "Set Bitrate to 320 kbps",
-              text: "Select MP3 and choose 320 kbps to maintain maximum acoustic fidelity.",
+              text: "MP3 is already selected. Open Advanced Settings and change the bitrate from 192 to 320 kbps.",
             },
             {
               name: "Convert & Download ZIP",
-              text: "Click Convert. When batch completes, click Download All (ZIP) to get your album.",
+              text: "Click Convert. When all tracks are done, click Save all as ZIP to download the album.",
             },
           ],
         }}
@@ -111,20 +111,20 @@ export default function FlacToMp3Page() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 border border-purple-200 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>Lossless Audiophile to MP3</span>
+          <span>Lossless to MP3</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Convert FLAC to MP3 Online Free
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Convert studio-grade FLAC audio files to high-bitrate 320 kbps MP3. Perfect for listening to your
-          lossless music collection on iPhone, Android, and car audio systems.
+          Convert lossless FLAC files to MP3 at up to 320 kbps, so your music collection fits on and plays
+          on iPhones, Android phones and car stereos.
         </p>
       </div>
 
       <DirectAnswer
-        question="What is the best way to convert FLAC to MP3 without quality degradation?"
-        answer="To convert FLAC to MP3 with maximum audio fidelity, transcode to 320 kbps MP3 using the LAME encoder on BrowserConvert. FLAC provides bit-perfect studio recordings; converting to 320 kbps MP3 retains over 95% of perceptual nuance while shrinking file sizes by 75% for universal playback on iPhone, Android, and car stereos. BrowserConvert processes files 100% locally in your browser."
+        question="What's the best way to convert FLAC to MP3 and keep good quality?"
+        answer="Convert to 320 kbps MP3 with the LAME encoder, which BrowserConvert uses. MP3 is lossy, so the result isn't identical to the FLAC, but at 320 kbps most people can't hear a difference on ordinary headphones or in the car. Files end up roughly 60 to 70% smaller and play on iPhone, Android and car stereos. Everything is processed in your browser."
       />
 
       <div className="relative">
@@ -132,7 +132,7 @@ export default function FlacToMp3Page() {
           defaultOutputFormat="mp3"
           acceptTypes="audio/flac,.flac"
           dropzoneHeadline="Drop your FLAC audio files here to convert to MP3"
-          dropzoneSubheadline="Defaults to 320 kbps high-fidelity MP3 • 100% In-Browser Conversion"
+          dropzoneSubheadline="MP3 at up to 320 kbps • Processed in your browser"
         />
       </div>
 
@@ -140,41 +140,40 @@ export default function FlacToMp3Page() {
 
       {/* Comparison Table */}
       <ComparisonTable
-        sourceName="FLAC (Lossless Studio)"
-        targetName="MP3 (320kbps High-Bitrate)"
+        sourceName="FLAC (Lossless)"
+        targetName="MP3 (320 kbps)"
         rows={comparisonRows}
-        caption="Technical Comparison: Lossless FLAC vs. 320 kbps MP3"
+        caption="Lossless FLAC vs. 320 kbps MP3"
       />
 
       {/* Guide */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-6">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-          FLAC vs MP3: Studio Fidelity Meets Universal Portability
+          FLAC vs MP3: quality vs. portability
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          FLAC (Free Lossless Audio Codec) is the gold standard for audio archiving because it compresses audio like a ZIP file
-          without discarding any musical frequencies. However, carrying an uncompressed or FLAC music library on a mobile
-          device consumes dozens of gigabytes. Converting to MP3 produces lightweight files that play on virtually any software
-          or hardware player created in the last 25 years.
+          FLAC (Free Lossless Audio Codec) is a popular archiving format because it shrinks audio the way a ZIP file
+          does, without throwing any of it away. Even so, a large FLAC library can take up dozens of gigabytes on a
+          phone. Converting to MP3 gives you much smaller files that play on almost any player, old or new.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">75% Smaller Files</h3>
+            <h3 className="text-xs font-bold text-slate-900">Smaller files</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              A 40 MB FLAC file converts into an ~8 MB 320 kbps MP3 file.
+              A 30 MB FLAC song becomes roughly a 10 MB MP3 at 320 kbps.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">iOS & Apple Compatible</h3>
+            <h3 className="text-xs font-bold text-slate-900">Works with Apple Music</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Native Apple Music and iTunes sync MP3 effortlessly without requiring third-party players.
+              The Music app on Mac and iPhone imports and syncs MP3 without any third-party player.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">Preserved Dynamic Range</h3>
+            <h3 className="text-xs font-bold text-slate-900">LAME encoder</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Encoded using genuine LAME algorithms for transparent acoustic response.
+              MP3s are made with LAME, the widely used open-source MP3 encoder.
             </p>
           </div>
         </div>

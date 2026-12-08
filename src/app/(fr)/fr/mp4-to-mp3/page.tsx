@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Convertir MP4 en MP3 Gratuit en Ligne",
   description:
-    "Convertir MP4 en MP3 en ligne gratuitement. Extrayez le son de vos vidéos MP4 directement dans votre navigateur à 320 kbps. 100% privé, sans téléversement.",
+    "Convertissez vos vidéos MP4 en MP3 gratuitement dans votre navigateur, jusqu'à 320 kbps. Traitement local sur votre appareil, fichiers jamais téléversés.",
   alternates: {
     canonical: `${siteConfig.url}/fr/mp4-to-mp3`,
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
     title: "Convertir MP4 en MP3 Gratuit en Ligne",
-    description: "Convertissez des vidéos MP4 en MP3 haute qualité directement dans votre navigateur.",
+    description: "Extrayez la piste audio de vos vidéos MP4 en MP3 jusqu'à 320 kbps directement dans votre navigateur.",
     url: `${siteConfig.url}/fr/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -37,15 +37,15 @@ export default function FrenchMp4ToMp3Page() {
   const faqs = [
     {
       q: "La conversion de MP4 en MP3 réduit-elle la qualité du son ?",
-      a: "BrowserConvert extrait la piste audio et l'encode avec le moteur libmp3lame. À 192 ou 320 kbps, le son est pratiquement indiscernable de la piste originale de la vidéo.",
+      a: "Un peu, car le MP3 est un format avec perte et la piste audio d'un MP4 est généralement déjà compressée en AAC (parfois en MP3 ou AC-3). Avec l'encodeur libmp3lame à 192 ou 320 kbps, la plupart des auditeurs n'entendent pas de différence par rapport à la bande-son d'origine.",
     },
     {
       q: "Ma vidéo MP4 est-elle envoyée sur un serveur ?",
-      a: "Non. Tout le processus s'exécute localement dans votre navigateur via WebAssembly. Votre fichier vidéo reste sur votre appareil et ne transite jamais sur Internet.",
+      a: "Non. Tout le traitement s'exécute localement dans votre navigateur via WebAssembly. Votre fichier vidéo reste sur votre appareil et n'est jamais téléversé.",
     },
     {
       q: "Puis-je extraire le son de vidéos 4K volumineuses ?",
-      a: "Oui. Comme les images vidéo ne sont pas traitées et que seul le flux audio est extrait, la conversion est extrêmement rapide même pour les gros fichiers vidéo.",
+      a: "Oui, jusqu'à 1 Go par fichier. Comme les images vidéo sont ignorées et que seul le flux audio est extrait, la conversion est plus rapide qu'un réencodage vidéo complet, même si les fichiers proches de 1 Go peuvent prendre plus de temps sur mobile.",
     },
     {
       q: "Est-ce compatible avec les smartphones ?",
@@ -54,9 +54,9 @@ export default function FrenchMp4ToMp3Page() {
   ];
 
   const comparisonRows = [
-    { feature: "Type de contenu", sourceValue: "Vidéo + Audio (Conteneur multimédia)", targetValue: "Audio uniquement (Piste audio compressée)" },
-    { feature: "Taille typique (5 min)", sourceValue: "50 Mo – 200 Mo (selon la résolution)", targetValue: "5 Mo – 12 Mo (~90% d'économie d'espace)" },
-    { feature: "Compatibilité", sourceValue: "Lecteurs vidéo, navigateurs, TV", targetValue: "Universelle (100% des appareils audio)" },
+    { feature: "Type de contenu", sourceValue: "Vidéo + Audio (généralement AAC, parfois MP3 ou AC-3)", targetValue: "Audio uniquement (MP3 avec perte)" },
+    { feature: "Taille typique (5 min)", sourceValue: "50 Mo – 200 Mo (selon la résolution)", targetValue: "Env. 5 Mo – 12 Mo (128 à 320 kbps)" },
+    { feature: "Compatibilité", sourceValue: "Lecteurs vidéo, navigateurs, TV", targetValue: "Presque tous les appareils et lecteurs audio" },
     { feature: "Utilisation idéale", sourceValue: "Visionner des films, tutoriels, clips", targetValue: "Écouter de la musique, podcasts, voix" },
   ];
 
@@ -65,17 +65,17 @@ export default function FrenchMp4ToMp3Page() {
       <SeoSchema
         locale="fr"
         title="Convertir MP4 en MP3 Gratuit en Ligne"
-        description="Extrayez le son de vidéos MP4 directement dans votre navigateur à 320 kbps avec traitement 100% local."
+        description="Extrayez la piste audio de vos vidéos MP4 en MP3 jusqu'à 320 kbps. Traitement local dans votre navigateur, sans téléversement."
         url="/fr/mp4-to-mp3"
         breadcrumbs={[{ label: "Convertisseur", href: "/fr" }, { label: "MP4 en MP3", href: "/fr/mp4-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "Comment convertir MP4 en MP3 en ligne",
-          description: "Extrayez le son de n'importe quelle vidéo MP4 en trois étapes simples.",
+          description: "Extrayez le son d'une vidéo MP4 en trois étapes simples.",
           steps: [
-            { name: "Sélectionnez la vidéo", text: "Déposez votre vidéo MP4 dans le convertisseur." },
-            { name: "Choisissez le débit MP3", text: "Sélectionnez 128, 192 ou 320 kbps pour la qualité de sortie." },
-            { name: "Téléchargez le MP3", text: "Cliquez sur Convertir et téléchargez votre fichier MP3 instantanément." },
+            { name: "Sélectionnez la vidéo", text: "Déposez votre vidéo MP4 (jusqu'à 1 Go) dans le convertisseur." },
+            { name: "Choisissez le débit MP3", text: "Sélectionnez 192 kbps (par défaut) ou jusqu'à 320 kbps pour la sortie." },
+            { name: "Téléchargez le MP3", text: "Cliquez sur Convertir puis téléchargez votre fichier MP3 une fois prêt." },
           ],
         }}
       />
@@ -96,14 +96,14 @@ export default function FrenchMp4ToMp3Page() {
           Convertir MP4 en MP3 Gratuit en Ligne
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Extrayez la bande-son de vos vidéos MP4 en haute fidélité (jusqu'à 320 kbps). Traitement 100% confidentiel dans votre navigateur.
+          Extrayez la bande-son de vos vidéos MP4 en MP3 jusqu'à 320 kbps (jusqu'à 1 Go par fichier). Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
         title="Comment extraire le son d'une vidéo MP4 sans l'envoyer sur Internet"
         lead="BrowserConvert sépare la piste audio de votre fichier MP4 directement dans votre navigateur."
-        body="Grâce à WebAssembly, notre outil extrait l'audio sans jamais téléverser vos volumineux fichiers vidéo sur un serveur. Vous économisez du temps, de la bande passante et protégez intégralement votre vie privée."
+        body="Grâce à WebAssembly, l'outil extrait l'audio localement sans téléverser vos fichiers vidéo (jusqu'à 1 Go) sur un serveur. Vos fichiers restent sur votre appareil."
         icon="film"
       />
 

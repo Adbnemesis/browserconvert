@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertire MP3 in WAV Online Gratis",
-  description: "Converti MP3 in WAV online gratis. Decomprimi file audio MP3 in WAV PCM non compresso a 16 bit per produzione musicale e DJ. 100% locale.",
+  description: "Converti MP3 in WAV gratis nel browser. Decodifica file MP3 in WAV PCM a 16 bit non compresso per DAW, editor audio e DJ. Elaborazione locale, nessun upload.",
   alternates: {
     canonical: `${siteConfig.url}/it/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
     title: "Convertire MP3 in WAV Online Gratis",
-    description: "Converti MP3 in WAV online gratis. Decomprimi file audio MP3 in WAV PCM non compresso a 16 bit per produzione musicale e DJ. 100% locale.",
+    description: "Converti MP3 in WAV gratis nel browser. Decodifica file MP3 in WAV PCM a 16 bit non compresso per DAW, editor audio e DJ. Elaborazione locale, nessun upload.",
     url: `${siteConfig.url}/it/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertire MP3 in WAV Online Gratis",
-    description: "Converti MP3 in WAV online gratis. Decomprimi file audio MP3 in WAV PCM non compresso a 16 bit per produzione musicale e DJ. 100% locale.",
+    description: "Converti MP3 in WAV gratis nel browser. Decodifica file MP3 in WAV PCM a 16 bit non compresso per DAW, editor audio e DJ. Elaborazione locale, nessun upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,33 +36,33 @@ export default function IT_mp3_to_wav_Page() {
   const faqs = [
     {
         "q": "La conversione restituisce la qualità originaria prima dell'MP3?",
-        "a": "I dati scartati dalla compressione MP3 originale non possono essere recuperati, ma il formato WAV facilita l'editing senza ulteriori perdite."
+        "a": "No. I dati scartati quando l'MP3 è stato creato non possono essere recuperati: il WAV suona uguale all'MP3 di partenza, ma lavorare su WAV evita ulteriori perdite durante tagli e salvataggi ripetuti."
     },
     {
-        "q": "Quali sono le caratteristiche del WAV generato?",
-        "a": "BrowserConvert esporta file WAV PCM a 16 bit e 44.1 kHz, compatibili con tutti i software professionali."
+        "q": "Quali sono le caratteristiche e le dimensioni del WAV generato?",
+        "a": "BrowserConvert esporta file WAV PCM a 16 bit mantenendo la frequenza di campionamento originale, a meno che tu non la cambi nelle impostazioni. Un WAV stereo a 16 bit e 44,1 kHz occupa circa 10,6 MB al minuto: un MP3 da 5 MB a 128 kbps diventa circa 55 MB in WAV."
     },
     {
         "q": "I file vengono caricati su server remoti?",
-        "a": "No, la conversione viene elaborata al 100% in locale nel browser."
+        "a": "No, la conversione viene elaborata localmente nel browser (fino a 1 GB per file) e i tuoi file non vengono mai caricati su alcun server."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Codifica audio",
-        "sourceValue": "Compressione percettiva",
-        "targetValue": "PCM lineare non compresso"
+        "sourceValue": "MP3 con perdita (lossy)",
+        "targetValue": "PCM a 16 bit non compresso (sample rate originale)"
     },
     {
-        "feature": "Destinazione d'uso",
-        "sourceValue": "Ascolto su smartphone e web",
-        "targetValue": "DAW, mixer e montaggio"
+        "feature": "Dimensione (brano ~5 min)",
+        "sourceValue": "Circa 5 MB (a 128 kbps)",
+        "targetValue": "Circa 55 MB (~10,6 MB/min a 44,1 kHz stereo)"
     },
     {
-        "feature": "Prestazioni in editing",
-        "sourceValue": "Richiede decodifica continua",
-        "targetValue": "Editing immediato a latenza zero"
+        "feature": "Editing in DAW",
+        "sourceValue": "Richiede decodifica e perde qualità a ogni riesportazione",
+        "targetValue": "Nessuna decodifica e nessuna perdita ulteriore"
     }
 ];
 
@@ -70,8 +70,8 @@ export default function IT_mp3_to_wav_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="it"
-        title="Convertire MP3 in WAV Online Gratis - Decomprimere Audio per DAW"
-        description="Converti MP3 in WAV online gratis. Decomprimi file audio MP3 in WAV PCM non compresso a 16 bit per produzione musicale e DJ. 100% locale."
+        title="Convertire MP3 in WAV Online Gratis - Decodifica MP3 in WAV 16 bit"
+        description="Converti MP3 in WAV gratis nel browser. Decodifica file MP3 in WAV PCM a 16 bit non compresso per DAW, editor audio e DJ. Elaborazione locale, nessun upload."
         url="/it/mp3-to-wav"
         breadcrumbs={[
           { label: "Convertitore", href: "/it" },
@@ -96,13 +96,13 @@ export default function IT_mp3_to_wav_Page() {
           Convertire MP3 in WAV Online Gratis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Decomprimi file MP3 in WAV PCM a 16 bit non compresso. Ideale per software DAW, console per DJ e montaggio video.
+          Decodifica file MP3 in WAV PCM a 16 bit non compresso (alla frequenza di campionamento originale) per DAW, console DJ e montaggio. Elaborazione locale nel browser.
         </p>
       </div>
 
       <DirectAnswer
-        question="Qual è il vantaggio di convertire file MP3 in formato WAV?"
-        answer="Il formato WAV non compresso evita il sovraccarico della CPU durante l'editing in tempo reale e previene ulteriori perdite di qualità durante le sessioni di mixaggio."
+        question="Perché convertire MP3 in WAV e la qualità migliora?"
+        answer="No, la conversione non ripristina la qualità persa nell'MP3. Decodifica però l'audio in WAV PCM a 16 bit non compresso (mantenendo la frequenza originale se non modificata), utile per DAW, sampler e lettori DJ ed evita nuove perdite nei salvataggi successivi."
       />
 
       <div className="relative">

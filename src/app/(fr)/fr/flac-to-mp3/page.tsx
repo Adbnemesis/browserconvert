@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertir FLAC en MP3 Gratuit en Ligne",
-  description: "Convertir FLAC en MP3 en ligne gratuitement. Transformez vos albums FLAC sans perte en fichiers MP3 320 kbps haute fidélité. 100% privé.",
+  description: "Convertissez vos fichiers FLAC sans perte en MP3 à 192 ou 320 kbps gratuitement dans votre navigateur. Traitement local, vos fichiers ne sont pas téléversés.",
   alternates: {
     canonical: `${siteConfig.url}/fr/flac-to-mp3`,
     languages: getHreflangAlternates("/flac-to-mp3"),
   },
   openGraph: {
     title: "Convertir FLAC en MP3 Gratuit en Ligne",
-    description: "Convertir FLAC en MP3 en ligne gratuitement. Transformez vos albums FLAC sans perte en fichiers MP3 320 kbps haute fidélité. 100% privé.",
+    description: "Convertissez vos fichiers FLAC sans perte en MP3 à 192 ou 320 kbps gratuitement dans votre navigateur. Traitement local, vos fichiers ne sont pas téléversés.",
     url: `${siteConfig.url}/fr/flac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertir FLAC en MP3 Gratuit en Ligne",
-    description: "Convertir FLAC en MP3 en ligne gratuitement. Transformez vos albums FLAC sans perte en fichiers MP3 320 kbps haute fidélité. 100% privé.",
+    description: "Convertissez vos fichiers FLAC sans perte en MP3 à 192 ou 320 kbps gratuitement dans votre navigateur. Traitement local, vos fichiers ne sont pas téléversés.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,38 +36,38 @@ export default function FR_flac_to_mp3_Page() {
   const faqs = [
     {
         "q": "Pourquoi convertir du FLAC en MP3 ?",
-        "a": "Les fichiers FLAC sont très volumineux (30 à 50 Mo par piste) et incompatibles avec de nombreux autoradios ou Apple Music. Le MP3 à 320 kbps économise 75% d'espace avec un son éclatant."
+        "a": "Les fichiers FLAC sont volumineux (souvent 20 à 40 Mo par piste) et ne sont pas pris en charge par tous les autoradios ni par l'app Musique d'Apple. Le MP3 est un format avec perte : à 320 kbps, le fichier est environ 60 à 70 % plus léger ; à 192 kbps, le gain de place est encore plus important."
     },
     {
         "q": "Quel débit binaire choisir ?",
-        "a": "Nous conseillons 320 kbps pour préserver au maximum la dynamique sonore de la source studio."
+        "a": "Le débit de sortie par défaut est de 192 kbps, ce qui réduit bien la taille des fichiers. Comme le FLAC est une source sans perte, vous pouvez sélectionner 256 ou 320 kbps dans les paramètres avancés pour conserver davantage de détails."
     },
     {
         "q": "Mes fichiers sont-ils envoyés sur un serveur distant ?",
-        "a": "Non. Le traitement s'effectue localement dans votre navigateur via WebAssembly. Vos pistes restent sur votre appareil."
+        "a": "Non. Le traitement s'effectue localement dans votre navigateur via WebAssembly (jusqu'à 1 Go par fichier). Vos pistes restent sur votre appareil et ne sont jamais téléversées."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Type de compression",
-        "sourceValue": "Sans perte (Bit-perfect)",
-        "targetValue": "Avec compression psychoacoustique"
+        "sourceValue": "Sans perte (FLAC)",
+        "targetValue": "Avec perte (MP3)"
     },
     {
         "feature": "Débit binaire",
-        "sourceValue": "800–1411 kbps",
-        "targetValue": "320 kbps ou 192 kbps"
+        "sourceValue": "Env. 700–1 100 kbps (qualité CD)",
+        "targetValue": "192 kbps par défaut, jusqu'à 320 kbps"
     },
     {
         "feature": "Taille d'album moyenne",
-        "sourceValue": "350–600 Mo",
-        "targetValue": "80–120 Mo (~75% d'économie)"
+        "sourceValue": "Env. 250–400 Mo (qualité CD)",
+        "targetValue": "Env. 70–120 Mo (~60 à 70 % plus léger à 320 kbps)"
     },
     {
         "feature": "Compatibilité",
-        "sourceValue": "Limitée sur anciens appareils",
-        "targetValue": "100% universelle"
+        "sourceValue": "Limitée sur certains autoradios et Apple Music",
+        "targetValue": "Presque tous les appareils et lecteurs"
     }
 ];
 
@@ -75,8 +75,8 @@ export default function FR_flac_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="fr"
-        title="Convertir FLAC en MP3 Gratuit en Ligne - Audio Haute Fidélité 320kbps"
-        description="Convertir FLAC en MP3 en ligne gratuitement. Transformez vos albums FLAC sans perte en fichiers MP3 320 kbps haute fidélité. 100% privé."
+        title="Convertir FLAC en MP3 Gratuit en Ligne - FLAC sans perte en MP3"
+        description="Convertissez vos fichiers FLAC sans perte en MP3 à 192 ou 320 kbps gratuitement dans votre navigateur. Traitement local, vos fichiers ne sont pas téléversés."
         url="/fr/flac-to-mp3"
         breadcrumbs={[
           { label: "Convertisseur", href: "/fr" },
@@ -101,13 +101,13 @@ export default function FR_flac_to_mp3_Page() {
           Convertir FLAC en MP3 Gratuit en Ligne
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Convertissez vos fichiers audio FLAC de qualité studio en MP3 320 kbps universels. Idéal pour iPhone, Android et autoradios.
+          Convertissez vos fichiers FLAC sans perte en MP3 jusqu'à 320 kbps (192 kbps par défaut, fichiers jusqu'à 1 Go) pour iPhone, Android et autoradios. Traitement local dans votre navigateur.
         </p>
       </div>
 
       <DirectAnswer
-        question="Comment convertir un fichier FLAC en MP3 sans perte audible ?"
-        answer="Utilisez un encodage MP3 à 320 kbps sur BrowserConvert. Le format FLAC conserve la qualité studio originale; le convertir à 320 kbps conserve plus de 95% des nuances tout en réduisant la taille de 75%."
+        question="Comment convertir un fichier FLAC en MP3 en gardant une bonne qualité ?"
+        answer="Le MP3 est un format avec perte : le fichier final n'est pas identique au FLAC, mais entre 192 et 320 kbps avec libmp3lame, la plupart des auditeurs n'entendent pas de différence sur des écouteurs ou en voiture. Le convertisseur utilise 192 kbps par défaut ; sélectionnez 320 kbps dans les paramètres pour réduire la taille d'environ 60 à 70 %. Traitement local dans votre navigateur, sans téléversement."
       />
 
       <div className="relative">
@@ -121,7 +121,7 @@ export default function FR_flac_to_mp3_Page() {
 
       <ComparisonTable
         sourceName="FLAC (Sans perte)"
-        targetName="MP3 (Universel 320k)"
+        targetName="MP3 (192 à 320 kbps)"
         rows={comparisonRows}
       />
 

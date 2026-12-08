@@ -6,6 +6,7 @@ import { formatBytes, getFileBaseName, getFileExtension } from "@/lib/utils/form
 import { Minimize2, Download, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import { ConversionItem } from "@/lib/conversion/types";
 import { triggerSmartlink } from "@/lib/ads/smartlink";
+import { SponsorNote } from "@/components/common/SponsorNote";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioCompressorTool() {
@@ -192,22 +193,25 @@ export function AudioCompressorTool() {
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Compression complete</span>
                 </div>
-                <a
-                  href={outputResult.url}
-                  download={outputResult.name}
-                  onClick={() => {
-                    triggerSmartlink();
-                    trackEvent("file_downloaded", {
-                      tool: "audio_compressor",
-                      outputFormat: getFileExtension(outputResult.name) || "mp3",
-                      fileSizeBucket: getFileSizeBucket(outputResult.blob.size),
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 transition-colors"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Download</span>
-                </a>
+                <div className="flex flex-col items-end gap-1 text-right">
+                  <a
+                    href={outputResult.url}
+                    download={outputResult.name}
+                    onClick={() => {
+                      triggerSmartlink();
+                      trackEvent("file_downloaded", {
+                        tool: "audio_compressor",
+                        outputFormat: getFileExtension(outputResult.name) || "mp3",
+                        fileSizeBucket: getFileSizeBucket(outputResult.blob.size),
+                      });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 transition-colors"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Download</span>
+                  </a>
+                  <SponsorNote className="max-w-[16rem] justify-end" />
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-600 dark:text-zinc-400 pt-1 border-t border-slate-200/60 dark:border-white/5">

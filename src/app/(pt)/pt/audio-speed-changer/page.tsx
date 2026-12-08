@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Acelerar Áudio Online",
   description:
-    "Acelere ou desacelere áudios online grátis. Ajuste o tempo de 0.5x até 2.0x sem desafinar a voz. 100% privado no navegador, sem upload para servidores.",
+    "Acelere ou desacelere áudios online grátis com opções fixas de 0.5x a 2.0x mantendo o tom via FFmpeg atempo. Processado localmente, sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/audio-speed-changer`,
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
     title: "Acelerar Áudio Online",
-    description: "Altere a velocidade de reprodução do áudio sem distorcer o tom diretamente no seu navegador.",
+    description: "Altere a velocidade do áudio com predefinições de 0.5x a 2.0x usando FFmpeg atempo diretamente no navegador.",
     url: `${siteConfig.url}/pt/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Acelerar Áudio Online",
-    description: "Acelere podcasts e músicas sem enviar arquivos para a internet.",
+    description: "Acelere ou desacelere áudios (0.5x a 2.0x) localmente no navegador, sem enviar arquivos para servidores.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function PortugueseAudioSpeedPage() {
   const faqs = [
     {
       q: "Acelerar o áudio vai deixar a voz fina ou distorcida?",
-      a: "Não. O BrowserConvert usa algoritmos de compensação de tempo que preservam a altura natural da voz, acelerando a fala sem parecer um esquilo.",
+      a: "A ferramenta usa o filtro atempo do FFmpeg para alterar a velocidade mantendo o tom original da voz. Porém, em velocidades extremas como 0.5x ou 2.0x, podem surgir leves artefatos sonoros.",
     },
     {
       q: "Quais velocidades estão disponíveis?",
-      a: "Você pode escolher entre 0.5x, 0.75x (mais lento) ou 1.25x, 1.5x e 2.0x (mais rápido).",
+      a: "A ferramenta oferece apenas seis opções predefinidas (sem controle deslizante contínuo): 0.5x, 0.75x, 1.0x (normal), 1.25x, 1.5x e 2.0x.",
     },
     {
       q: "O arquivo é enviado para a internet?",
-      a: "Não. A mudança de velocidade é processada 100% na memória RAM do seu próprio aparelho.",
+      a: "Não. Arquivos de até 1 GB são processados localmente no seu navegador via WebAssembly, sem envio para servidores.",
     },
   ];
 
@@ -54,17 +54,17 @@ export default function PortugueseAudioSpeedPage() {
       <SeoSchema
         locale="pt"
         title="Acelerar Áudio Online Grátis"
-        description="Acelere ou diminua a velocidade de áudios de 0.5x a 2.0x sem desafinar com processamento local."
+        description="Altere a velocidade de áudios com predefinições (0.5x, 0.75x, 1.0x, 1.25x, 1.5x ou 2.0x) usando FFmpeg atempo localmente no navegador."
         url="/pt/audio-speed-changer"
         breadcrumbs={[{ label: "Ferramentas", href: "/pt" }, { label: "Acelerar Áudio", href: "/pt/audio-speed-changer" }]}
         faqs={faqs}
         howTo={{
           name: "Como Mudar a Velocidade de um Áudio Online",
-          description: "Acelere ou desacelere qualquer áudio em três passos simples.",
+          description: "Acelere ou desacelere arquivos de áudio de até 1 GB em três passos simples.",
           steps: [
-            { name: "Selecione o Arquivo", text: "Escolha seu arquivo de áudio no seu aparelho." },
-            { name: "Escolha a Velocidade", text: "Selecione de 0.5x até 2.0x." },
-            { name: "Aplique e Baixe", text: "Clique em Aplicar Velocidade e baixe seu áudio acelerado." },
+            { name: "Selecione o Arquivo", text: "Escolha seu arquivo de áudio (até 1 GB) no seu aparelho." },
+            { name: "Escolha a Velocidade", text: "Selecione uma das seis predefinições: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x ou 2.0x." },
+            { name: "Aplique e Baixe", text: "Clique em Aplicar Velocidade e baixe seu arquivo processado." },
           ],
         }}
       />
@@ -85,14 +85,14 @@ export default function PortugueseAudioSpeedPage() {
           Acelerar Áudio Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Acelere ou desacelere músicas e gravações de áudio de 0.5x a 2.0x sem alterar o tom. 100% privado no navegador.
+          Altere a velocidade de músicas e gravações (até 1 GB) com predefinições de 0.5x a 2.0x via FFmpeg atempo. Processado localmente no navegador, sem uploads.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Acelerar Músicas e Aulas no Navegador Sem Fazer Upload"
-        lead="O BrowserConvert acelera o andamento da faixa mantendo o tom sonoro original."
-        body="Ao contrário de conversores lentos que enviam arquivos para servidores remotos, nosso processador de tempo opera diretamente na memória do seu dispositivo. Máxima velocidade e privacidade total."
+        lead="O BrowserConvert muda o andamento do áudio usando o filtro atempo do FFmpeg para preservar o tom."
+        body="Basta escolher uma das seis opções fixas (0.5x, 0.75x, 1.0x, 1.25x, 1.5x ou 2.0x) em arquivos de até 1 GB — em 0.5x ou 2.0x podem ocorrer leves artefatos. Todo o processamento acontece localmente no navegador, sem uploads."
         icon="sliders"
       />
 

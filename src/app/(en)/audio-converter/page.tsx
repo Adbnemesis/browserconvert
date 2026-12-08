@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Online Audio Converter",
   description:
-    "Free online audio converter. Convert between MP3, WAV, M4A, FLAC, AAC, OGG, and OPUS with custom bitrates and sample rates. 100% private in-browser processing.",
+    "Free online audio converter. Convert between MP3, WAV, M4A, FLAC, AAC, OGG and OPUS, and set bitrate and sample rate. Runs in your browser, no upload.",
   alternates: {
     canonical: `${siteConfig.url}/audio-converter`,
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
     title: "Online Audio Converter",
-    description: "Free online audio converter with 100% private in-browser processing.",
+    description: "Free audio converter that runs in your browser. Files are never uploaded.",
     url: `${siteConfig.url}/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "Online Audio Converter",
-    description: "Free in-browser audio converter supporting all major audio formats with zero server uploads.",
+    description: "Free in-browser audio converter for MP3, WAV, M4A, FLAC, AAC, OGG and OPUS. No uploads.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,57 +38,57 @@ export default function AudioConverterPage() {
   const faqs = [
     {
       q: "What audio formats can I convert between?",
-      a: "BrowserConvert supports converting between MP3, WAV, M4A, AAC, FLAC, OGG, and OPUS. You can also import legacy formats like AIFF and WMA.",
+      a: "You can convert to MP3, WAV, M4A, AAC, FLAC, OGG and OPUS. Input can be any of those, plus AIFF and WMA, and the audio track from common video files such as MP4, MOV, MKV and WebM.",
     },
     {
       q: "How do I choose the best audio format?",
-      a: "Choose MP3 for universal playback on any device, WAV for uncompressed studio-quality audio editing, M4A for Apple devices, and FLAC for lossless archive quality with reduced file size.",
+      a: "Pick MP3 if it needs to play everywhere, WAV (16-bit) for editing software, M4A for Apple devices, OPUS for small speech files, and FLAC when you want lossless audio in a smaller file than WAV.",
     },
     {
       q: "Is there any quality loss during audio conversion?",
-      a: "Converting between lossy formats (such as MP3 to M4A or vice versa) involves re-encoding, which can cause minor fidelity loss. Converting from a lossless format (like WAV or FLAC) to a high-bitrate MP3 (320 kbps) preserves near-indistinguishable quality.",
+      a: "It depends on the formats. Converting between lossy formats (for example MP3 to M4A) re-encodes the audio and loses a little quality each time. Converting a lossless file (WAV or FLAC) to a 320 kbps MP3 is still lossy, but most people can't hear the difference. Converting lossy to lossless (MP3 to WAV or FLAC) adds no further loss, but it doesn't restore anything either.",
     },
     {
       q: "Can I convert multiple files at once?",
-      a: "Yes. You can upload multiple audio files in a single batch. BrowserConvert converts them sequentially and allows you to download all results individually or as a single ZIP file.",
+      a: "Yes. Add several files at once. BrowserConvert converts them one after another, and you can download each result or save them all as a single ZIP file.",
     },
   ];
 
   const formatCards = [
     { name: "MP4 to MP3", href: "/mp4-to-mp3", desc: "Extract MP3 audio from MP4 video clips" },
-    { name: "WAV to MP3", href: "/wav-to-mp3", desc: "Convert studio WAV recordings to portable MP3" },
-    { name: "M4A to MP3", href: "/m4a-to-mp3", desc: "Convert Apple Voice Memos and iTunes songs" },
-    { name: "MOV to MP3", href: "/mov-to-mp3", desc: "Extract audio from iPhone QuickTime recordings" },
-    { name: "MP3 to WAV", href: "/mp3-to-wav", desc: "Decompress MP3 to 16-bit PCM WAV for DAWs" },
-    { name: "FLAC to MP3", href: "/flac-to-mp3", desc: "Convert audiophile FLAC albums to MP3 320k" },
-    { name: "OGG to MP3", href: "/ogg-to-mp3", desc: "Convert game assets and WhatsApp notes to MP3" },
-    { name: "OPUS to MP3", href: "/opus-to-mp3", desc: "Convert Discord voice and VoIP audio to MP3" },
-    { name: "AAC to MP3", href: "/aac-to-mp3", desc: "Convert Advanced Audio Coding to universal MP3" },
+    { name: "WAV to MP3", href: "/wav-to-mp3", desc: "Shrink WAV recordings into portable MP3s" },
+    { name: "M4A to MP3", href: "/m4a-to-mp3", desc: "Convert iPhone Voice Memos and iTunes songs" },
+    { name: "MOV to MP3", href: "/mov-to-mp3", desc: "Extract audio from iPhone and QuickTime videos" },
+    { name: "MP3 to WAV", href: "/mp3-to-wav", desc: "Turn MP3 into 16-bit PCM WAV for DAWs" },
+    { name: "FLAC to MP3", href: "/flac-to-mp3", desc: "Convert lossless FLAC albums to MP3" },
+    { name: "OGG to MP3", href: "/ogg-to-mp3", desc: "Convert game audio and voice notes to MP3" },
+    { name: "OPUS to MP3", href: "/opus-to-mp3", desc: "Convert WhatsApp and Discord voice audio to MP3" },
+    { name: "AAC to MP3", href: "/aac-to-mp3", desc: "Convert .aac files to widely supported MP3" },
   ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
-        title="Universal Online Audio Converter"
-        description="Convert audio files between all major formats directly in your web browser with 100% privacy."
+        title="Free Online Audio Converter"
+        description="Convert audio files between MP3, WAV, M4A, FLAC, AAC, OGG and OPUS in your browser. Files are never uploaded."
         url="/audio-converter"
         breadcrumbs={[{ label: "Audio Converter", href: "/audio-converter" }]}
         faqs={faqs}
         howTo={{
-          name: "How to Convert Any Audio Format Online",
-          description: "Convert any audio format to MP3, WAV, M4A, FLAC, OGG, or OPUS in three easy steps.",
+          name: "How to Convert Audio Files Online",
+          description: "Convert audio to MP3, WAV, M4A, AAC, FLAC, OGG or OPUS in three steps.",
           steps: [
             {
-              name: "Add Audio Tracks",
-              text: "Upload one or multiple audio tracks in any format (MP3, WAV, FLAC, M4A, OGG, etc.).",
+              name: "Add Audio Files",
+              text: "Add one or more audio files (MP3, WAV, FLAC, M4A, OGG and others), up to 1 GB each.",
             },
             {
-              name: "Select Output & Settings",
-              text: "Choose your target format and configure optional bitrate or sample rate parameters.",
+              name: "Choose Format & Settings",
+              text: "Choose the output format and, if you like, set the bitrate, sample rate or channels.",
             },
             {
               name: "Convert & Download",
-              text: "Click Convert to encode your files in your browser and download the results individually or in a ZIP archive.",
+              text: "Click Convert. Files are encoded in your browser; download them one by one or as a ZIP.",
             },
           ],
         }}
@@ -100,20 +100,20 @@ export default function AudioConverterPage() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 px-3 py-1 text-xs text-slate-600 dark:text-zinc-300 mb-3">
           <FileAudio className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
-          <span className="font-mono text-[11px]">Universal audio converter</span>
+          <span className="font-mono text-[11px]">Audio converter</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Free Online Audio Converter
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Convert audio files across all major formats directly in your web browser. Fast, 100% private,
-          and with adjustable bitrates, sample rates, and trimming.
+          Convert audio between all the common formats in your browser. Set the bitrate, sample rate
+          and channels, or trim the start and end. Your files are never uploaded.
         </p>
       </div>
 
       <DirectAnswer
         question="How do I convert audio files online without installing software or uploading data?"
-        answer="BrowserConvert provides a fast, client-side audio conversion engine. Drag and drop your audio files into the converter below, choose your desired output format (MP3, WAV, M4A, FLAC, OGG, OPUS), adjust your bitrate or sample rate in Advanced Settings, and download the converted audio instantly. Your files are processed in local device memory and never uploaded to any remote server."
+        answer="BrowserConvert runs FFmpeg as WebAssembly inside your browser. Drop your audio files into the converter below, pick an output format (MP3, WAV, M4A, AAC, FLAC, OGG or OPUS), adjust the bitrate or sample rate in Advanced Settings if you need to, and download the result. Files are processed in your device's memory and never sent to a server."
       />
 
       {/* Primary Working Converter */}
@@ -131,10 +131,10 @@ export default function AudioConverterPage() {
       <section className="space-y-6">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-            Dedicated Conversion Hubs
+            Converters for common formats
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            Choose a dedicated conversion pipeline with pre-tuned parameters for your workflow.
+            Each page opens the converter with the right output format already selected.
           </p>
         </div>
 
@@ -167,27 +167,27 @@ export default function AudioConverterPage() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700">
               1
             </span>
-            <h3 className="font-bold text-slate-900 text-sm">Upload Your Tracks</h3>
+            <h3 className="font-bold text-slate-900 text-sm">Add your files</h3>
             <p>
-              Click &ldquo;Choose Files&rdquo; or drag your audio tracks into the dropzone. You can add multiple files to convert in a single batch.
+              Click the drop area or drag your audio files onto it. You can add several files and convert them in one go.
             </p>
           </div>
           <div className="flex flex-col gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700">
               2
             </span>
-            <h3 className="font-bold text-slate-900 text-sm">Select Output Settings</h3>
+            <h3 className="font-bold text-slate-900 text-sm">Choose output settings</h3>
             <p>
-              Pick your target format (MP3, WAV, M4A, FLAC, etc.). Expand Advanced Settings to configure bitrates from 64 kbps to 320 kbps or trim start/end timestamps.
+              Pick the output format (MP3, WAV, M4A, FLAC and so on). Open Advanced Settings to set a bitrate from 64 to 320 kbps or trim the start and end.
             </p>
           </div>
           <div className="flex flex-col gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700">
               3
             </span>
-            <h3 className="font-bold text-slate-900 text-sm">Instant Local Download</h3>
+            <h3 className="font-bold text-slate-900 text-sm">Convert and download</h3>
             <p>
-              Click Convert to process files sequentially in memory. Download each track individually or save all files in a single organized ZIP package.
+              Click Convert. Files are processed one at a time on your device. Download each one, or save them all as a ZIP.
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
+import { SponsorNote } from "@/components/common/SponsorNote";
 import { ConversionItem } from "@/lib/conversion/types";
 import { QueueItem } from "./QueueItem";
 import { Play, DownloadCloud, Trash2, StopCircle, CheckCircle2 } from "lucide-react";
@@ -98,6 +99,8 @@ export function QueueList({
           </button>
         </div>
       </div>
+
+      {hasCompleted && <SponsorNote className="justify-end px-1" />}
 
       {/* Queue Items */}
       <div className="space-y-2">

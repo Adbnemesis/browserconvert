@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Convertir WAV en MP3 Gratuit en Ligne",
   description:
-    "Convertir WAV en MP3 en ligne gratuitement. Compressez des fichiers audio WAV sans perte en MP3 haute qualité à 320 kbps. Dans votre navigateur, sans envoi.",
+    "Convertissez vos fichiers WAV en MP3 gratuitement dans votre navigateur, de 64 à 320 kbps. Traitement local sur votre appareil, jamais téléversé.",
   alternates: {
     canonical: `${siteConfig.url}/fr/wav-to-mp3`,
     languages: getHreflangAlternates("/wav-to-mp3"),
   },
   openGraph: {
     title: "Convertir WAV en MP3 Gratuit en Ligne",
-    description: "Compressez vos fichiers audio WAV en MP3 haute fidélité à 320 kbps directement dans votre navigateur.",
+    description: "Convertissez vos fichiers audio WAV en MP3 jusqu'à 320 kbps directement dans votre navigateur, sans téléversement.",
     url: `${siteConfig.url}/fr/wav-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertisseur WAV en MP3",
-    description: "Compressez vos pistes audio WAV en MP3 avec une confidentialité totale.",
+    description: "Convertissez vos pistes audio WAV en MP3 localement dans votre navigateur, sans téléversement.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,28 +37,28 @@ export default function FrenchWavToMp3Page() {
   const faqs = [
     {
       q: "Combien d'espace puis-je économiser en convertissant WAV en MP3 ?",
-      a: "Un fichier WAV non compressé utilise environ 10 Mo par minute. En le convertissant en MP3 à 192 ou 320 kbps, la taille diminue de 85% à 90%, n'occupant plus que 1,4 à 2,4 Mo par minute.",
+      a: "Un fichier WAV stéréo 16 bits à 44,1 kHz pèse environ 10,6 Mo par minute. En MP3 à 192 kbps (env. 1,4 Mo/min), la taille baisse d'environ 85 % ; à 320 kbps (env. 2,4 Mo/min), elle baisse d'environ 77 %.",
     },
     {
       q: "Entend-on une différence de qualité sonore entre WAV et MP3 à 320 kbps ?",
-      a: "Lors d'écoutes à l'aveugle avec des casques ou enceintes standards, la quasi-totalité des auditeurs ne perçoit aucune différence entre un fichier WAV 16 bits et un MP3 à 320 kbps.",
+      a: "Le MP3 est un format avec perte : des détails sont retirés lors de l'encodage. Cependant, entre 192 et 320 kbps avec l'encodeur libmp3lame, la plupart des auditeurs n'entendent pas de différence sur des écouteurs, des enceintes courantes ou en voiture. Conservez le WAV si vous avez besoin d'une copie exacte.",
     },
     {
       q: "Quel est le meilleur débit (bitrate) pour convertir WAV en MP3 ?",
-      a: "Pour écouter sur mobile ou baladeur, 192 ou 256 kbps offre le ratio idéal taille/qualité. Pour les projets musicaux exigeants, privilégiez 320 kbps.",
+      a: "192 kbps (réglage par défaut) offre un bon compromis entre taille et qualité pour la musique. Choisissez 320 kbps pour garder le maximum de détails en MP3, ou 96 à 128 kbps pour la voix.",
     },
     {
-      q: "L'outil fonctionne-t-il hors connexion ?",
-      a: "Une fois la page chargée dans votre navigateur, WebAssembly exécute la conversion entièrement sur votre appareil sans aucune connexion réseau requise.",
+      q: "L'outil fonctionne-t-il sans envoyer mes fichiers ?",
+      a: "Oui. Une fois le moteur WebAssembly chargé dans votre navigateur, la conversion s'exécute localement sur votre appareil (jusqu'à 1 Go par fichier), sans jamais téléverser vos fichiers.",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Type de compression", sourceValue: "PCM Linéaire Non Compressé (Son brut studio)", targetValue: "Compression Psychoacoustique Perceptive" },
-    { feature: "Débit binaire (Bitrate)", sourceValue: "1 411 kbps (16 bits / 44,1 kHz stéréo)", targetValue: "128 kbps à 320 kbps (Personnalisable)" },
-    { feature: "Taille typique (4 min)", sourceValue: "Env. 40 Mo – 50 Mo", targetValue: "Env. 4 Mo – 9 Mo (~85% à 90% d'économie)" },
-    { feature: "Utilisation recommandée", sourceValue: "Enregistrement studio, master, logiciels MAO", targetValue: "Smartphones, baladeurs, streaming" },
-    { feature: "Compatibilité", sourceValue: "Excellente sur PC/Mac ; limitée sur certains mobiles", targetValue: "Universelle (100% des appareils audio)" },
+    { feature: "Type de compression", sourceValue: "PCM linéaire non compressé", targetValue: "Compression avec perte (MP3)" },
+    { feature: "Débit binaire (Bitrate)", sourceValue: "1 411 kbps (16 bits / 44,1 kHz stéréo)", targetValue: "64 kbps à 320 kbps (au choix)" },
+    { feature: "Taille typique (4 min)", sourceValue: "Env. 42 Mo (16 bits / 44,1 kHz stéréo)", targetValue: "Env. 4 Mo – 9,6 Mo (128 à 320 kbps)" },
+    { feature: "Utilisation recommandée", sourceValue: "Enregistrement, mixage, archivage, logiciels MAO", targetValue: "Smartphones, baladeurs, partage, autoradios" },
+    { feature: "Compatibilité", sourceValue: "Bonne sur ordinateur ; limitée sur certains lecteurs", targetValue: "Presque tous les appareils et lecteurs audio" },
   ];
 
   return (
@@ -66,7 +66,7 @@ export default function FrenchWavToMp3Page() {
       <SeoSchema
         locale="fr"
         title="Convertir WAV en MP3 Gratuit en Ligne"
-        description="Compressez vos fichiers audio WAV en MP3 de 320 kbps avec traitement 100% local dans votre navigateur."
+        description="Convertissez vos fichiers audio WAV en MP3 jusqu'à 320 kbps. Traitement local dans votre navigateur, sans téléversement."
         url="/fr/wav-to-mp3"
         breadcrumbs={[{ label: "Convertisseur", href: "/fr" }, { label: "WAV en MP3", href: "/fr/wav-to-mp3" }]}
         faqs={faqs}
@@ -74,8 +74,8 @@ export default function FrenchWavToMp3Page() {
           name: "Comment convertir WAV en MP3 en ligne",
           description: "Convertissez vos enregistrements WAV en trois étapes simples.",
           steps: [
-            { name: "Sélectionnez le fichier WAV", text: "Déposez vos enregistrements WAV dans le convertisseur." },
-            { name: "Réglez le débit", text: "Choisissez 192 ou 320 kbps pour une fidélité sonore optimale." },
+            { name: "Sélectionnez le fichier WAV", text: "Déposez vos enregistrements WAV (jusqu'à 1 Go) dans le convertisseur." },
+            { name: "Réglez le débit", text: "Gardez 192 kbps (par défaut) ou choisissez 320 kbps dans les paramètres." },
             { name: "Téléchargez le MP3", text: "Cliquez sur Tout Convertir et téléchargez vos fichiers MP3." },
           ],
         }}
@@ -97,14 +97,14 @@ export default function FrenchWavToMp3Page() {
           Convertir WAV en MP3 Gratuit en Ligne
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Compressez vos fichiers WAV en MP3 haute clarté à 320 kbps ou 192 kbps. 100% privé, sans limites de taille ni inscription.
+          Convertissez vos fichiers WAV non compressés en MP3 de 64 à 320 kbps (jusqu'à 1 Go par fichier). Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
         title="Convertir WAV en MP3 dans le navigateur sans téléversement"
         lead="BrowserConvert compresse vos pistes WAV directement dans la mémoire de votre appareil."
-        body="Grâce à WebAssembly et libmp3lame, l'encodage s'effectue à vitesse maximale sur votre processeur. Vos enregistrements vocaux et maquettes musicales restent totalement confidentiels."
+        body="Grâce à WebAssembly et libmp3lame, la conversion s'effectue localement sur votre processeur. Vos enregistrements vocaux et pistes musicales restent sur votre appareil et ne sont jamais envoyés sur un serveur."
         icon="music"
       />
 

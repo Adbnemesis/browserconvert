@@ -14,21 +14,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Audio Compressor Online",
   description:
-    "Compress audio files online for free. Reduce the file size of MP3, WAV, FLAC, and M4A without sacrificing clarity. 100% private in-browser compression.",
+    "Compress audio files online for free. Shrink MP3, WAV, FLAC and M4A files with four bitrate presets, from 64 to 160 kbps. Runs in your browser, no upload.",
   alternates: {
     canonical: `${siteConfig.url}/audio-compressor`,
     languages: getHreflangAlternates("/audio-compressor"),
   },
   openGraph: {
     title: "Audio Compressor Online",
-    description: "Compress MP3, WAV, and FLAC audio files by up to 85% directly in your browser with 100% privacy.",
+    description: "Shrink MP3, WAV and FLAC audio files in your browser. Files are never uploaded.",
     url: `${siteConfig.url}/audio-compressor`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "Audio Compressor Online",
-    description: "Compress audio files with customizable presets and 100% client-side privacy.",
+    description: "Make audio files smaller with simple bitrate presets. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function AudioCompressorPage() {
   const faqs = [
     {
       q: "How does audio compression work on BrowserConvert?",
-      a: "BrowserConvert compresses audio by re-encoding uncompressed or bloated audio files into high-efficiency MP3 or AAC codecs with optimized bitrates (such as 128 kbps or 96 kbps) and mono channel downmixing where appropriate, cutting file sizes by 50% to 85%.",
+      a: "It re-encodes your file at a lower bitrate. You choose one of four presets (64, 96, 128 or 160 kbps) and an output format: MP3, OPUS or M4A (AAC). A WAV or FLAC file usually shrinks by 85% or more; an MP3 that's already compressed shrinks less, depending on its original bitrate.",
     },
     {
       q: "Will compression make my audio sound muffled or robotic?",
-      a: "No. By using modern perceptual encoding presets (such as High Quality 192k or Medium 128k), speech, podcasts, and music retain crisp clarity while shedding redundant frequency data.",
+      a: "That depends on the preset. 128 and 160 kbps sound good for music. 96 kbps is fine for speech and podcasts, and 64 kbps is meant for voice only; music at 64 kbps MP3 will sound noticeably duller. OPUS holds up best at the lowest bitrates.",
     },
     {
       q: "Can I compress audio to email it or send via messaging apps?",
-      a: "Yes. Most email services limit attachments to 25 MB. Compressing an uncompressed 60 MB WAV file reduces it down to approximately 4 MB to 7 MB, making it effortless to send as an attachment.",
+      a: "Yes. Many email services, including Gmail, limit attachments to 25 MB. A 60 MB WAV file (about 6 minutes of CD-quality audio) comes out at roughly 4 to 7 MB with the 96 to 160 kbps presets, which is easy to attach.",
     },
   ];
 
@@ -53,25 +53,25 @@ export default function AudioCompressorPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         title="Online Audio Compressor - Reduce File Size"
-        description="Compress MP3, WAV, and FLAC audio files online for free with 100% client-side privacy."
+        description="Compress MP3, WAV and FLAC audio files for free. Files are processed in your browser and never uploaded."
         url="/audio-compressor"
         breadcrumbs={[{ label: "Audio Tools", href: "/audio-converter" }, { label: "Audio Compressor", href: "/audio-compressor" }]}
         faqs={faqs}
         howTo={{
           name: "How to Compress Audio Files Online",
-          description: "Reduce audio file sizes by up to 85% in three easy steps.",
+          description: "Make an audio file smaller in three steps.",
           steps: [
             {
-              name: "Upload Audio File",
-              text: "Select any large MP3, WAV, FLAC, or M4A file from your computer or smartphone.",
+              name: "Add an Audio File",
+              text: "Choose an MP3, WAV, FLAC or M4A file from your computer or phone.",
             },
             {
-              name: "Choose Compression Preset",
-              text: "Select your desired compression level (Light, Medium, or Heavy compression).",
+              name: "Choose a Preset",
+              text: "Pick a preset from High compression (64 kbps) to Mild compression (160 kbps), and an output format.",
             },
             {
               name: "Compress & Save",
-              text: "Click Compress to process the audio in local memory and download your lightweight audio file.",
+              text: "Click Compress audio file, check the before and after sizes, and download the result.",
             },
           ],
         }}
@@ -88,14 +88,14 @@ export default function AudioCompressorPage() {
           Free Online Audio Compressor
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Reduce audio file sizes for easy emailing, messaging, and web publishing.
-          Select target compression levels and preview exact size savings.
+          Make audio files small enough to email, send in a chat or put on the web.
+          Pick a preset, compress, and see the before and after sizes.
         </p>
       </div>
 
       <DirectAnswer
-        question="How can I reduce the file size of an audio file without losing quality?"
-        answer="To compress an audio file without noticeable quality degradation, upload it to BrowserConvert's Audio Compressor. Choose a balanced compression preset (such as 128 kbps or 192 kbps) which discards inaudible frequencies while keeping voices and instruments crisp. An uncompressed WAV file shrinks by up to 85% into a lightweight MP3, all processed locally in your browser."
+        question="How can I make an audio file smaller without it sounding bad?"
+        answer="Open the file in the Audio Compressor and choose the 128 or 160 kbps preset. These lower the bitrate while keeping voices and instruments clear on most speakers and headphones. Some quality is always lost, but a WAV file typically ends up around 85 to 90% smaller. Everything is processed in your browser."
       />
 
       <AudioCompressorTool />
@@ -109,16 +109,16 @@ export default function AudioCompressorPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-slate-600">
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">1. Upload Track</h3>
-            <p>Select any MP3, WAV, FLAC, or M4A file from your device.</p>
+            <h3 className="font-bold text-slate-900">1. Add a file</h3>
+            <p>Choose an MP3, WAV, FLAC or M4A file from your device.</p>
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">2. Select Quality Preset</h3>
-            <p>Choose from Light (192 kbps), Medium (128 kbps), or Maximum compression (96 kbps).</p>
+            <h3 className="font-bold text-slate-900">2. Pick a preset</h3>
+            <p>Choose 160 kbps (mild), 128 kbps (balanced), 96 kbps (medium) or 64 kbps (high compression).</p>
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">3. Compress & Save</h3>
-            <p>Click &ldquo;Compress Audio&rdquo; to process locally and download your compact audio file.</p>
+            <h3 className="font-bold text-slate-900">3. Compress and save</h3>
+            <p>Click &ldquo;Compress audio file&rdquo;, then download the smaller file.</p>
           </div>
         </div>
 

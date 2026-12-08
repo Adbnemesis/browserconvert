@@ -250,3 +250,12 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Page experience: the floating Ko-fi button covered the converter on small
+   screens. Hide it on phones; the footer still links to Ko-fi. */
+@media (max-width: 639px) {
+  .floatingchat-container-wrap,
+  .floatingchat-container-wrap-mobi {
+    display: none !important;
+  }
+}

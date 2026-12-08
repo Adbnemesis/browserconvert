@@ -5,6 +5,7 @@ import { conversionEngine } from "@/lib/conversion/engine";
 import { formatBytes, getFileExtension } from "@/lib/utils/formatters";
 import { ArrowUp, ArrowDown, Trash2, Download, AlertCircle, Loader2, Plus, Music, CheckCircle2 } from "lucide-react";
 import { triggerSmartlink } from "@/lib/ads/smartlink";
+import { SponsorNote } from "@/components/common/SponsorNote";
 import { trackEvent, getFileSizeBucket } from "@/lib/utils/analytics";
 
 export function AudioMergerTool() {
@@ -221,22 +222,25 @@ export function AudioMergerTool() {
                 {outputResult.name} · {formatBytes(outputResult.blob.size)}
               </div>
             </div>
-            <a
-              href={outputResult.url}
-              download={outputResult.name}
-              onClick={() => {
-                triggerSmartlink();
-                trackEvent("file_downloaded", {
-                  tool: "audio_merger",
-                  outputFormat: getFileExtension(outputResult.name) || "mp3",
-                  fileSizeBucket: getFileSizeBucket(outputResult.blob.size),
-                });
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 transition-colors"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Download</span>
-            </a>
+            <div className="flex flex-col items-end gap-1 text-right">
+              <a
+                href={outputResult.url}
+                download={outputResult.name}
+                onClick={() => {
+                  triggerSmartlink();
+                  trackEvent("file_downloaded", {
+                    tool: "audio_merger",
+                    outputFormat: getFileExtension(outputResult.name) || "mp3",
+                    fileSizeBucket: getFileSizeBucket(outputResult.blob.size),
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 transition-colors"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download</span>
+              </a>
+              <SponsorNote className="max-w-[16rem] justify-end" />
+            </div>
           </div>
         )}
 

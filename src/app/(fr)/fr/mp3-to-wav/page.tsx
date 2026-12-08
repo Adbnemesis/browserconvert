@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertir MP3 en WAV Gratuit en Ligne",
-  description: "Convertir MP3 en WAV en ligne gratuitement. Décompressez vos MP3 en fichiers WAV PCM 16 bits non compressés pour le montage audio. 100% privé.",
+  description: "Convertissez vos fichiers MP3 en WAV PCM 16 bits non compressés gratuitement dans votre navigateur pour le montage audio. Traitement local, jamais téléversé.",
   alternates: {
     canonical: `${siteConfig.url}/fr/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
     title: "Convertir MP3 en WAV Gratuit en Ligne",
-    description: "Convertir MP3 en WAV en ligne gratuitement. Décompressez vos MP3 en fichiers WAV PCM 16 bits non compressés pour le montage audio. 100% privé.",
+    description: "Convertissez vos fichiers MP3 en WAV PCM 16 bits non compressés gratuitement dans votre navigateur pour le montage audio. Traitement local, jamais téléversé.",
     url: `${siteConfig.url}/fr/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertir MP3 en WAV Gratuit en Ligne",
-    description: "Convertir MP3 en WAV en ligne gratuitement. Décompressez vos MP3 en fichiers WAV PCM 16 bits non compressés pour le montage audio. 100% privé.",
+    description: "Convertissez vos fichiers MP3 en WAV PCM 16 bits non compressés gratuitement dans votre navigateur pour le montage audio. Traitement local, jamais téléversé.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,33 +36,33 @@ export default function FR_mp3_to_wav_Page() {
   const faqs = [
     {
         "q": "La conversion restaure-t-elle la qualité perdue du MP3 ?",
-        "a": "Non, les fréquences supprimées lors de la création du MP3 ne peuvent être recréées, mais le WAV évite d'ajouter de nouvelles dégradations."
+        "a": "Non. Le MP3 est un format avec perte : les données supprimées à l'encodage ne peuvent pas être restaurées. Le WAV sonne exactement comme le MP3, mais dans un fichier bien plus volumineux (un WAV stéréo 16 bits à 44,1 kHz pèse environ 10,6 Mo/min : un MP3 de 5 Mo à 128 kbps devient environ 55 Mo en WAV), ce qui évite d'ajouter de nouvelles pertes lors du montage."
     },
     {
         "q": "Quel est le format WAV en sortie ?",
-        "a": "BrowserConvert génère du WAV PCM 16 bits à 44,1 kHz universellement reconnu par les platines DJ et logiciels de mixage."
+        "a": "BrowserConvert génère du WAV PCM 16 bits non compressé en conservant la fréquence d'échantillonnage d'origine, sauf si vous la modifiez dans les paramètres avancés (par exemple 44,1 kHz ou 48 kHz). Ce format est reconnu par presque tous les logiciels de montage (DAW) et platines DJ."
     },
     {
         "q": "Mes morceaux sont-ils envoyés sur internet ?",
-        "a": "Non, l'opération s'effectue à 100% dans la mémoire locale de votre navigateur."
+        "a": "Non. Vos fichiers (jusqu'à 1 Go chacun) sont traités localement dans la mémoire de votre navigateur via WebAssembly et ne sont jamais téléversés."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Format de compression",
-        "sourceValue": "Compressé avec perte",
-        "targetValue": "PCM linéaire non compressé"
+        "sourceValue": "MP3 (compressé avec perte)",
+        "targetValue": "PCM 16 bits non compressé"
     },
     {
-        "feature": "Utilisation",
-        "sourceValue": "Écoute nomade",
-        "targetValue": "Production, mixage et montage"
+        "feature": "Taille typique",
+        "sourceValue": "Env. 1 à 2,4 Mo/min (ex. 5 Mo à 128 kbps)",
+        "targetValue": "Env. 10,6 Mo/min à 44,1 kHz stéréo (~55 Mo)"
     },
     {
-        "feature": "Charge CPU en montage",
-        "sourceValue": "Décompression à chaque lecture",
-        "targetValue": "Affichage immédiat de la forme d'onde"
+        "feature": "Utilisation en montage",
+        "sourceValue": "Décodage à la volée, perte à chaque réexport",
+        "targetValue": "Sans décodage, aucune perte supplémentaire en édition"
     }
 ];
 
@@ -70,8 +70,8 @@ export default function FR_mp3_to_wav_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="fr"
-        title="Convertir MP3 en WAV Gratuit en Ligne - Décompresser Audio MP3 pour DAW"
-        description="Convertir MP3 en WAV en ligne gratuitement. Décompressez vos MP3 en fichiers WAV PCM 16 bits non compressés pour le montage audio. 100% privé."
+        title="Convertir MP3 en WAV Gratuit en Ligne - Décoder MP3 en WAV PCM 16 bits"
+        description="Convertissez vos fichiers MP3 en WAV PCM 16 bits non compressés gratuitement dans votre navigateur pour le montage audio. Traitement local, jamais téléversé."
         url="/fr/mp3-to-wav"
         breadcrumbs={[
           { label: "Convertisseur", href: "/fr" },
@@ -96,13 +96,13 @@ export default function FR_mp3_to_wav_Page() {
           Convertir MP3 en WAV Gratuit en Ligne
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Décompressez vos MP3 en audio WAV PCM 16 bits non compressé. Idéal pour les logiciels de production musicale (DAW) et de montage vidéo.
+          Décodez vos MP3 en WAV PCM 16 bits non compressé (fréquence d'origine conservée par défaut, jusqu'à 1 Go par fichier) pour vos logiciels de montage et DAW. Traitement local dans votre navigateur.
         </p>
       </div>
 
       <DirectAnswer
         question="Pourquoi convertir un MP3 en WAV pour la production audio ?"
-        answer="Les logiciels comme Logic Pro, FL Studio ou DaVinci Resolve manipulent le WAV PCM sans latence de décodage CPU et sans dégradation répétée lors des réencodages."
+        answer="La conversion en WAV ne restaure pas la qualité perdue lors de la création du MP3, mais elle décode le fichier en PCM 16 bits non compressé (à la fréquence d'origine sauf réglage contraire). Les logiciels comme Logic Pro, FL Studio ou DaVinci Resolve le lisent sans décodage à la volée et sans ajouter de nouvelles pertes lors des exports. Traitement local dans votre navigateur, sans téléversement."
       />
 
       <div className="relative">

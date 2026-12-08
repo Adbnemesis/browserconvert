@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertir MOV a MP3 Online Gratis",
-  description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac directamente en tu navegador. 100% privado.",
+  description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac de hasta 1 GB localmente en tu navegador, sin subir archivos.",
   alternates: {
     canonical: `${siteConfig.url}/es/mov-to-mp3`,
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
     title: "Convertir MOV a MP3 Online Gratis",
-    description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac directamente en tu navegador. 100% privado.",
+    description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac de hasta 1 GB localmente en tu navegador, sin subir archivos.",
     url: `${siteConfig.url}/es/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertir MOV a MP3 Online Gratis",
-    description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac directamente en tu navegador. 100% privado.",
+    description: "Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac de hasta 1 GB localmente en tu navegador, sin subir archivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,11 +36,11 @@ export default function ES_mov_to_mp3_Page() {
   const faqs = [
     {
         "q": "¿Puedo convertir videos 4K grabados con iPhone?",
-        "a": "Sí. BrowserConvert procesa únicamente el flujo de sonido y omite la pesada señal de video, convirtiendo videos grandes en segundos."
+        "a": "Sí, siempre que el archivo no supere el límite de 1 GB. BrowserConvert descarta la pista de video y codifica únicamente el audio en tu navegador."
     },
     {
         "q": "¿Por qué convertir MOV a MP3?",
-        "a": "Los videos MOV ocupan gigabytes. Si solo necesitas una entrevista, clase o canción, extraer el MP3 reduce el archivo a unos pocos megabytes."
+        "a": "Los archivos MOV suelen ocupar cientos de megabytes. Si solo necesitas el audio de una entrevista, clase o ensayo, extraerlo en MP3 reduce mucho el tamaño (ten en cuenta que MP3 es un formato con pérdida, aunque a 192–320 kbps la mayoría no nota diferencia)."
     },
     {
         "q": "¿Se suben mis videos privados a servidores?",
@@ -52,17 +52,17 @@ export default function ES_mov_to_mp3_Page() {
     {
         "feature": "Contenido",
         "sourceValue": "Video ProRes/H.264 + Audio",
-        "targetValue": "Pista de audio MP3 pura"
+        "targetValue": "Solo audio MP3 (con pérdida)"
     },
     {
         "feature": "Tamaño (5 min)",
-        "sourceValue": "500 MB – 2 GB+",
-        "targetValue": "5 MB – 10 MB (~98% ahorro)"
+        "sourceValue": "200 MB – 1 GB (límite: 1 GB por archivo)",
+        "targetValue": "5 MB – 12 MB (según bitrate)"
     },
     {
         "feature": "Procesamiento",
-        "sourceValue": "Sin enviar a internet",
-        "targetValue": "Extracción local en tu equipo"
+        "sourceValue": "Sin subir a servidores",
+        "targetValue": "Conversión local en tu navegador"
     }
 ];
 
@@ -71,7 +71,7 @@ export default function ES_mov_to_mp3_Page() {
       <SeoSchema
         locale="es"
         title="Convertir MOV a MP3 Online Gratis - Extraer Audio de Videos MOV"
-        description="Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac directamente en tu navegador. 100% privado."
+        description="Convierte QuickTime MOV a MP3 online gratis. Extrae audio de grabaciones de iPhone y Mac de hasta 1 GB localmente en tu navegador, sin subir archivos."
         url="/es/mov-to-mp3"
         breadcrumbs={[
           { label: "Convertidor", href: "/es" },
@@ -96,13 +96,13 @@ export default function ES_mov_to_mp3_Page() {
           Convertir MOV a MP3 Online Gratis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Extrae audio de alta calidad de videos QuickTime MOV de iPhone y Mac. Reduce el tamaño en un 98% con total confidencialidad.
+          Extrae la pista de audio de videos QuickTime MOV de iPhone y Mac (hasta 1 GB por archivo) en MP3. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         question="¿Cómo extraer el audio de un video MOV de iPhone sin subirlo a la nube?"
-        answer="Usa BrowserConvert. El motor en el navegador extrae directamente la pista de sonido del contenedor MOV y la convierte a MP3 a 192k o 320 kbps de forma 100% local en tu dispositivo."
+        answer="Arrastra tu archivo MOV (hasta 1 GB) a BrowserConvert. El navegador extrae la pista de audio localmente sin subir el video y la codifica en MP3 (192 kbps por defecto, o hasta 320 kbps en ajustes). MP3 es un formato con pérdida, pero a 192–320 kbps la mayoría de los oyentes no nota la diferencia."
       />
 
       <div className="relative">

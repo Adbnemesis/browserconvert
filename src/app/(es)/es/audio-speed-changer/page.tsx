@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Cambiar Velocidad de Audio Online",
   description:
-    "Acelera o ralentiza canciones y grabaciones de audio online. Modifica el tempo desde 0.5x hasta 2.0x sin distorsión de tono. 100% privado en tu navegador.",
+    "Cambia la velocidad de tus audios online gratis con ajustes de 0.5x a 2.0x usando FFmpeg atempo. Procesa archivos de hasta 1 GB localmente en tu navegador.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-speed-changer`,
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
     title: "Cambiar Velocidad de Audio Online",
-    description: "Modifica la velocidad de reproducción de audio sin alterar el tono directamente en tu navegador.",
+    description: "Acelera o ralentiza audios eligiendo entre 0.5x, 0.75x, 1.0x, 1.25x, 1.5x o 2.0x localmente en tu navegador, sin subir archivos.",
     url: `${siteConfig.url}/es/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cambiador de Velocidad de Audio",
-    description: "Acelera o ralentiza audios sin distorsión de tono con 100% de privacidad.",
+    description: "Acelera o ralentiza archivos de audio (0.5x a 2.0x) localmente en tu navegador, sin subir archivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function SpanishAudioSpeedPage() {
   const faqs = [
     {
       q: "¿Cambiar la velocidad distorsionará el tono de la voz?",
-      a: "No. Utilizamos filtros de compensación de tempo avanzados (atempo) en WebAssembly que conservan el tono natural sin que la voz suene como ardilla o monstruo.",
+      a: "La herramienta utiliza el filtro atempo de FFmpeg para cambiar la velocidad conservando el tono original. En velocidades moderadas (0.75x, 1.25x, 1.5x) suele sonar natural, aunque en extremos como 0.5x o 2.0x pueden aparecer ligeros artefactos.",
     },
     {
       q: "¿Qué velocidades están disponibles?",
-      a: "Puedes ajustar la velocidad a 0.5x, 0.75x (más lento) o a 1.25x, 1.5x y 2.0x (más rápido).",
+      a: "Incluye seis ajustes predefinidos: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x y 2.0x. No dispone de un deslizador continuo, sino de estos valores fijos.",
     },
     {
       q: "¿Se sube mi archivo a algún servidor?",
-      a: "No. La conversión se procesa 100% de forma local en la memoria de tu navegador.",
+      a: "No. El procesamiento se realiza localmente en tu navegador mediante WebAssembly (hasta 1 GB por archivo) y tus archivos nunca se suben a servidores.",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function SpanishAudioSpeedPage() {
       <SeoSchema
         locale="es"
         title="Cambiar Velocidad de Audio Online Gratis"
-        description="Acelera o ralentiza pistas de audio de 0.5x a 2.0x sin distorsión de tono con procesamiento local."
+        description="Acelera o ralentiza pistas de audio con ajustes predefinidos de 0.5x a 2.0x mediante FFmpeg atempo, localmente en tu navegador."
         url="/es/audio-speed-changer"
         breadcrumbs={[{ label: "Herramientas", href: "/es" }, { label: "Cambiar Velocidad", href: "/es/audio-speed-changer" }]}
         faqs={faqs}
@@ -63,7 +63,7 @@ export default function SpanishAudioSpeedPage() {
           description: "Acelera o desacelera cualquier pista de audio en tres pasos.",
           steps: [
             { name: "Selecciona el Archivo", text: "Elige tu archivo de audio desde tu dispositivo." },
-            { name: "Elige la Velocidad", text: "Selecciona entre 0.5x y 2.0x de velocidad." },
+            { name: "Elige la Velocidad", text: "Selecciona uno de los ajustes predefinidos: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x o 2.0x." },
             { name: "Exporta y Descarga", text: "Haz clic en Aplicar Velocidad y descarga tu pista acelerada o ralentizada." },
           ],
         }}
@@ -85,14 +85,14 @@ export default function SpanishAudioSpeedPage() {
           Cambiar Velocidad de Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Acelera o ralentiza canciones y grabaciones de audio de 0.5x a 2.0x sin alterar el tono. 100% privado en tu navegador.
+          Acelera o ralentiza archivos de audio (hasta 1 GB) eligiendo entre los ajustes 0.5x, 0.75x, 1.0x, 1.25x, 1.5x y 2.0x con FFmpeg atempo. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         title="Cómo Cambiar la Velocidad de Reproducción en el Navegador"
-        lead="BrowserConvert estira o comprime la señal de audio manteniendo el tono original constante."
-        body="A diferencia de convertidores lentos que suben archivos a la nube, nuestro procesador de tempo opera directamente en la memoria de tu dispositivo. Máxima velocidad y privacidad."
+        lead="BrowserConvert ajusta la velocidad de reproducción mediante el filtro atempo de FFmpeg directamente en tu navegador."
+        body="Elige uno de los seis ajustes predefinidos (de 0.5x a 2.0x) para mantener el tono aproximado —en los extremos 0.5x y 2.0x pueden notarse ligeros artefactos—. Todo se procesa localmente en tu dispositivo (hasta 1 GB) sin subir archivos."
         icon="sliders"
       />
 

@@ -14,14 +14,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Converter MP4 para MP3 Online Grátis",
   description:
-    "Converta MP4 para MP3 online grátis. Extraia áudio de vídeos MP4 diretamente no seu navegador com alta qualidade de até 320kbps. 100% privado, sem uploads.",
+    "Converta MP4 para MP3 online grátis no navegador. Extraia áudio de vídeos de até 1 GB em até 320 kbps, processado localmente e sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/mp4-to-mp3`,
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
     title: "Converter MP4 para MP3 Online Grátis",
-    description: "Converta vídeos MP4 para MP3 em alta qualidade diretamente no seu navegador.",
+    description: "Converta vídeos MP4 de até 1 GB para MP3 diretamente no navegador, com processamento local e sem enviar arquivos.",
     url: `${siteConfig.url}/pt/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Conversor MP4 para MP3",
-    description: "Extraia áudio MP3 de vídeos MP4 diretamente no navegador sem enviar arquivos para a internet.",
+    description: "Extraia áudio MP3 de vídeos MP4 de até 1 GB diretamente no navegador, sem enviar arquivos para servidores.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,7 +38,7 @@ export default function PortugueseMp4ToMp3Page() {
   const faqs = [
     {
       q: "A conversão de MP4 para MP3 diminui a qualidade do som?",
-      a: "O BrowserConvert extrai o fluxo de áudio original e o codifica com o libmp3lame em até 320 kbps. O som resultante é praticamente idêntico ao áudio original contido no vídeo MP4.",
+      a: "Sim. O MP3 é um formato com perdas e a faixa de áudio dentro de vídeos MP4 geralmente já usa AAC (às vezes MP3 ou AC-3), então a recodificação envolve alguma perda. Em 192 a 320 kbps, porém, a maioria das pessoas não percebe diferença.",
     },
     {
       q: "Meu vídeo MP4 é enviado para algum servidor?",
@@ -46,7 +46,7 @@ export default function PortugueseMp4ToMp3Page() {
     },
     {
       q: "Consigo extrair áudio de vídeos 4K ou arquivos pesados?",
-      a: "Sim. Como as imagens do vídeo são descartadas e apenas a trilha sonora é processada, mesmo vídeos em 4K são convertidos de forma rápida.",
+      a: "Sim, desde que o arquivo tenha até 1 GB. Como o vídeo é descartado e apenas a faixa de áudio é codificada, arquivos grandes dentro desse limite são processados diretamente no navegador.",
     },
     {
       q: "Funciona em celulares Android e iPhone?",
@@ -55,9 +55,9 @@ export default function PortugueseMp4ToMp3Page() {
   ];
 
   const comparisonRows = [
-    { feature: "Tipo de Conteúdo", sourceValue: "Vídeo + Áudio (Arquivo multimídia)", targetValue: "Apenas Áudio (Trilha sonora comprimida)" },
+    { feature: "Tipo de Conteúdo", sourceValue: "Vídeo + Áudio (geralmente AAC, às vezes MP3 ou AC-3)", targetValue: "Apenas Áudio (MP3 comprimido com perdas)" },
     { feature: "Tamanho Médio (Vídeo 5 min)", sourceValue: "50 MB – 200 MB (conforme resolução)", targetValue: "5 MB – 12 MB (~90% de economia de espaço)" },
-    { feature: "Compatibilidade", sourceValue: "Players de vídeo, TVs, navegadores", targetValue: "Universal (100% dos aparelhos de som)" },
+    { feature: "Compatibilidade", sourceValue: "Players de vídeo, TVs, navegadores", targetValue: "Quase todos os players e aparelhos de som" },
     { feature: "Uso Principal", sourceValue: "Assistir filmes, clipes e aulas", targetValue: "Ouvir músicas, podcasts e palestras" },
   ];
 
@@ -66,17 +66,17 @@ export default function PortugueseMp4ToMp3Page() {
       <SeoSchema
         locale="pt"
         title="Converter MP4 para MP3 Online Grátis"
-        description="Extraia áudio de vídeos MP4 no seu navegador a 320kbps com processamento 100% local."
+        description="Extraia áudio de vídeos MP4 de até 1 GB para MP3 (até 320 kbps) com processamento local no navegador."
         url="/pt/mp4-to-mp3"
         breadcrumbs={[{ label: "Conversor", href: "/pt" }, { label: "MP4 para MP3", href: "/pt/mp4-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "Como Converter MP4 para MP3 Online",
-          description: "Extraia o áudio de qualquer vídeo MP4 em três passos fáceis.",
+          description: "Extraia o áudio de vídeos MP4 de até 1 GB em três passos simples.",
           steps: [
-            { name: "Selecione o Vídeo MP4", text: "Arraste seu vídeo MP4 para o conversor. O arquivo não sai do seu aparelho." },
-            { name: "Escolha a Qualidade MP3", text: "Escolha entre 128, 192 ou 320 kbps para o áudio de saída." },
-            { name: "Baixe o MP3", text: "Clique em Converter e baixe sua faixa de áudio MP3 na hora." },
+            { name: "Selecione o Vídeo MP4", text: "Arraste seu vídeo MP4 (até 1 GB) para o conversor. O arquivo não sai do seu aparelho." },
+            { name: "Escolha a Qualidade MP3", text: "Escolha a taxa de bits desejada (padrão de 192 kbps, até 320 kbps)." },
+            { name: "Baixe o MP3", text: "Clique em Converter e baixe seu arquivo MP3 quando terminar." },
           ],
         }}
       />
@@ -97,14 +97,14 @@ export default function PortugueseMp4ToMp3Page() {
           Converter MP4 para MP3 Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Extraia áudio de vídeos MP4 em alta qualidade (até 320 kbps). Processamento 100% privado no seu navegador.
+          Extraia áudio de vídeos MP4 de até 1 GB em até 320 kbps. Processado localmente no seu navegador, sem enviar arquivos.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Extrair Áudio de um Vídeo MP4 Sem Fazer Upload"
         lead="O BrowserConvert separa a faixa sonora do seu vídeo MP4 diretamente no seu navegador."
-        body="Usando WebAssembly, o conversor extrai a trilha de áudio sem que você precise gastar sua internet enviando gigabytes de vídeo para servidores na nuvem. Muito mais rápido e 100% seguro."
+        body="Usando WebAssembly, o conversor extrai a faixa de áudio (geralmente AAC, ou às vezes MP3 e AC-3) de arquivos de até 1 GB sem precisar enviá-los para servidores na nuvem. Tudo roda localmente no seu navegador."
         icon="film"
       />
 

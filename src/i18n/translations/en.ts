@@ -62,8 +62,8 @@ export const enTranslations: TranslationSchema = {
         desc: "No 50 MB caps, daily quotas, or paywalls. Files up to 1 GB each. Convert full-length podcasts, concerts, and long audiobooks effortlessly.",
       },
       highSpeed: {
-        title: "Hardware-Accelerated",
-        desc: "Multi-threaded Web Workers harness your device CPU cores for rapid, lag-free audio transcoding.",
+        title: "Fast, No Upload Wait",
+        desc: "Conversion starts the moment you click, with no upload. It runs in a background Web Worker so the page stays responsive.",
       },
       batchSupport: {
         title: "Batch Conversion & ZIP",
@@ -100,7 +100,7 @@ export const enTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Audio Cutter & Trimmer",
-      subtitle: "Trim audio clips with millisecond precision directly in your browser. No server uploads.",
+      subtitle: "Trim audio clips to the half-second directly in your browser. No server uploads.",
       selectPrompt: "Select an audio file to trim",
       startLabel: "Start time",
       endLabel: "End time",
@@ -152,7 +152,7 @@ export const enTranslations: TranslationSchema = {
   kofi: {
     overlayButton: "Support me",
     bannerTitle: "Files ready! Enjoying BrowserConvert?",
-    bannerSubtitle: "Support us on Ko-fi to help keep this tool 100% private and ad-free.",
+    bannerSubtitle: "Support us on Ko-fi to keep this tool free, private and maintained.",
     bannerButton: "Support on Ko-fi",
   },
 };

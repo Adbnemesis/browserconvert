@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Aumentar Volumen de Audio Online",
   description:
-    "Ajusta el volumen de tus audios online gratis. Amplifica grabaciones de voz bajas o reduce audios fuertes hasta el 200%. 100% privado en tu navegador.",
+    "Ajusta el volumen de tus archivos de audio online gratis entre 10% y 200% mediante ganancia lineal. Procesa audios de hasta 1 GB localmente en tu navegador.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-volume-adjuster`,
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
     title: "Aumentar Volumen de Audio Online",
-    description: "Sube el volumen de tus pistas de audio hasta un 200% directamente en tu navegador.",
+    description: "Sube o baja el volumen de tus audios entre 10% y 200% con ganancia lineal, localmente en tu navegador sin subir archivos.",
     url: `${siteConfig.url}/es/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ajustador de Volumen de Audio",
-    description: "Amplifica grabaciones de voz bajas directamente en tu navegador.",
+    description: "Ajusta el volumen de tus pistas de audio entre 10% y 200% localmente en tu navegador, sin subir archivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function SpanishAudioVolumePage() {
   const faqs = [
     {
       q: "¿Cómo amplifica el volumen BrowserConvert?",
-      a: "El ajustador de volumen aplica una ganancia lineal directamente a las muestras de audio PCM en la memoria de tu navegador, garantizando un sonido limpio sin saturación excesiva.",
+      a: "Aplica una ganancia lineal directa entre el 10% y el 200% en tu navegador. No nivela automáticamente los picos ni incluye limitador contra recorte (clipping), por lo que subir demasiado un audio ya fuerte puede provocar saturación o distorsión.",
     },
     {
       q: "¿Se sube mi archivo a algún servidor?",
-      a: "No. El procesamiento de ganancia se realiza 100% en la memoria RAM de tu propio dispositivo vía WebAssembly.",
+      a: "No. El ajuste de volumen se ejecuta localmente en tu navegador mediante WebAssembly (hasta 1 GB por archivo) y tus archivos nunca se suben a servidores.",
     },
     {
       q: "¿Puedo bajar el volumen si el audio está muy fuerte?",
-      a: "Sí. Puedes reducir el volumen desde el 100% hasta niveles más suaves (como 25% o 50%) para normalizar grabaciones con volumen excesivo.",
+      a: "Sí. El control deslizante permite bajar el volumen hasta el 10% (además de botones rápidos como 50% y 75%) para atenuar grabaciones con un nivel demasiado alto.",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function SpanishAudioVolumePage() {
       <SeoSchema
         locale="es"
         title="Aumentar Volumen de Audio Online Gratis"
-        description="Ajusta el volumen de tus canciones y grabaciones de audio hasta el 200% con procesamiento local."
+        description="Ajusta el volumen de canciones y grabaciones de audio entre 10% y 200% mediante ganancia lineal, localmente en tu navegador."
         url="/es/audio-volume-adjuster"
         breadcrumbs={[{ label: "Herramientas", href: "/es" }, { label: "Ajustar Volumen", href: "/es/audio-volume-adjuster" }]}
         faqs={faqs}
@@ -63,8 +63,8 @@ export default function SpanishAudioVolumePage() {
           description: "Amplifica o suaviza el volumen de cualquier archivo de audio en tres pasos.",
           steps: [
             { name: "Selecciona el Archivo", text: "Elige tu archivo de audio desde tu dispositivo." },
-            { name: "Ajusta el Nivel", text: "Usa el deslizador para elegir entre 25% y 200% de volumen." },
-            { name: "Aplica y Descarga", text: "Haz clic en Aplicar Volumen y descarga tu pista de audio amplificada." },
+            { name: "Ajusta el Nivel", text: "Usa los botones rápidos o el deslizador para elegir entre 10% y 200% de volumen." },
+            { name: "Aplica y Descarga", text: "Haz clic en Aplicar volumen y descarga tu pista de audio ajustada." },
           ],
         }}
       />
@@ -85,14 +85,14 @@ export default function SpanishAudioVolumePage() {
           Aumentar y Ajustar Volumen de Audio Online
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Amplifica grabaciones de voz bajas o reduce audios fuertes hasta el 200%. 100% privado en tu navegador.
+          Sube o baja el volumen de archivos de audio (hasta 1 GB) entre 10% y 200% con ganancia lineal. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         title="Cómo Aumentar el Volumen de un Audio en el Navegador"
-        lead="BrowserConvert ajusta la amplitud de las muestras de sonido de forma nativa en tu dispositivo."
-        body="Sin necesidad de instalar software pesado ni subir archivos privados a servidores externos, nuestro amplificador opera en segundos en la memoria de tu dispositivo."
+        lead="BrowserConvert aplica ganancia lineal entre 10% y 200% directamente en tu navegador."
+        body="El ajuste se procesa localmente en tu dispositivo (hasta 1 GB por archivo) sin subir tus grabaciones a servidores. Solo aplica ganancia lineal sin nivelación automática ni limitador de picos, así que conviene subir el volumen con moderación en pistas ya fuertes para evitar distorsión."
         icon="sliders"
       />
 

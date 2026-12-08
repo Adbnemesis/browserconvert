@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { Dropzone } from "./Dropzone";
 import { SettingsPanel } from "./SettingsPanel";
 import { QueueList } from "./QueueList";
@@ -53,6 +53,8 @@ export function Converter({
     speed: 1.0,
   });
   const [isConverting, setIsConverting] = useState(false);
+  const cancelRequestedRef = useRef(false);
+  const activeBlobUrlsRef = useRef<Set<string>>(new Set());
 
   // Sync defaultOutputFormat if prop changes
   useEffect(() => {
@@ -63,16 +65,14 @@ export function Converter({
     }));
   }, [defaultOutputFormat]);
 
-  // Clean up blob URLs when component unmounts to prevent memory leaks
+  // Revoke remaining blob URLs only on unmount (not on every items state update, which broke batch downloads)
   useEffect(() => {
+    const urls = activeBlobUrlsRef.current;
     return () => {
-      items.forEach((item) => {
-        if (item.outputUrl) {
-          URL.revokeObjectURL(item.outputUrl);
-        }
-      });
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.clear();
     };
-  }, [items]);
+  }, []);
 
   const handleFilesSelected = useCallback(
     (files: File[]) => {
@@ -125,6 +125,7 @@ export function Converter({
       const item = prev.find((i) => i.id === id);
       if (item?.outputUrl) {
         URL.revokeObjectURL(item.outputUrl);
+        activeBlobUrlsRef.current.delete(item.outputUrl);
       }
       return prev.filter((i) => i.id !== id);
     });
@@ -134,6 +135,7 @@ export function Converter({
     items.forEach((item) => {
       if (item.outputUrl) {
         URL.revokeObjectURL(item.outputUrl);
+        activeBlobUrlsRef.current.delete(item.outputUrl);
       }
     });
     setItems([]);
@@ -182,6 +184,7 @@ export function Converter({
   };
 
   const handleCancel = () => {
+    cancelRequestedRef.current = true;
     conversionEngine.cancelCurrent();
     setIsConverting(false);
     setItems((prev) =>
@@ -196,6 +199,7 @@ export function Converter({
 
   const handleConvertAll = async () => {
     if (isConverting) return;
+    cancelRequestedRef.current = false;
     setIsConverting(true);
 
     trackEvent("conversion_started", {
@@ -204,6 +208,8 @@ export function Converter({
 
     // Process pending items sequentially to manage browser memory
     for (let i = 0; i < items.length; i++) {
+      if (cancelRequestedRef.current) break;
+
       const item = items[i];
       if (item.status === "completed" || item.status === "error") continue;
 
@@ -223,8 +229,9 @@ export function Converter({
           }
         );
 
-        const durationMs = Date.now() - startedAt;
+        const durationMs = result.processMs ?? (Date.now() - startedAt);
         const outputUrl = URL.createObjectURL(result.blob);
+        activeBlobUrlsRef.current.add(outputUrl);
 
         setItems((prev) =>
           prev.map((it) =>
@@ -254,7 +261,10 @@ export function Converter({
         const errorMessage = err?.message || "Failed to process audio stream with this codec.";
         const normalizedError = typeof errorMessage === "string" ? errorMessage.toLowerCase() : "";
         const wasCancelled =
-          normalizedError.includes("cancelled") || normalizedError.includes("ffmpeg.terminate");
+          cancelRequestedRef.current ||
+          normalizedError.includes("cancelled") ||
+          normalizedError.includes("canceled") ||
+          normalizedError.includes("ffmpeg.terminate");
 
         if (wasCancelled) {
           setItems((prev) =>
@@ -268,6 +278,7 @@ export function Converter({
             inputFormat: item.inputFormat,
             outputFormat: item.settings.outputFormat,
           });
+          break;
         } else {
           console.error("Conversion failed for file:", item.name, err);
           setItems((prev) =>

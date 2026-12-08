@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "AAC in MP3 umwandeln",
-  description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
+  description: "AAC in MP3 kostenlos online umwandeln. AAC-Audiodateien bis 1 GB lokal im Browser in weit verbreitetes MP3 konvertieren – ganz ohne Server-Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/aac-to-mp3`,
     languages: getHreflangAlternates("/aac-to-mp3"),
   },
   openGraph: {
     title: "AAC in MP3 umwandeln",
-    description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
+    description: "AAC in MP3 kostenlos online umwandeln. AAC-Audiodateien bis 1 GB lokal im Browser in weit verbreitetes MP3 konvertieren – ganz ohne Server-Upload.",
     url: `${siteConfig.url}/de/aac-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AAC in MP3 umwandeln",
-    description: "AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser.",
+    description: "AAC in MP3 kostenlos online umwandeln. AAC-Audiodateien bis 1 GB lokal im Browser in weit verbreitetes MP3 konvertieren – ganz ohne Server-Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,28 +36,28 @@ export default function DE_aac_to_mp3_Page() {
   const faqs = [
     {
         "q": "Worin liegt der Unterschied zwischen AAC und MP3?",
-        "a": "AAC ist moderner und komprimiert effizienter, während MP3 der weltweit am weitesten verbreitete Standard mit 100% Geräteunterstützung ist."
+        "a": "AAC ist neuer und komprimiert bei gleicher Bitrate meist effizienter, während MP3 auf nahezu jedem Gerät und Player läuft. Beide Formate sind verlustbehaftet."
     },
     {
-        "q": "Welche Bitrate empfiehlt sich?",
-        "a": "Wir empfehlen 192 oder 320 kbps für optimale Klarheit."
+        "q": "Geht bei der Umwandlung von AAC in MP3 Qualität verloren?",
+        "a": "Ja, da sowohl AAC als auch MP3 verlustbehaftet sind, führt das Neukodieren zu leichtem Qualitätsverlust. Bei 192 kbps (Standard) oder 320 kbps hören die meisten Menschen im Alltag jedoch keinen Unterschied."
     },
     {
         "q": "Werden Dateien auf einen Server hochgeladen?",
-        "a": "Nein, alles läuft lokal im Browser über WebAssembly."
+        "a": "Nein. Dateien bis zu 1 GB pro Datei werden lokal im Browser über WebAssembly verarbeitet und nie hochgeladen."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Codec-Effizienz",
-        "sourceValue": "Sehr hoch bei kleiner Bitrate",
-        "targetValue": "Hervorragend bei 192k–320 kbps"
+        "sourceValue": "Hoch, auch bei niedriger Bitrate",
+        "targetValue": "Verlustbehaftet; bei 192–320 kbps meist kein Unterschied hörbar"
     },
     {
         "feature": "Gerätekompatibilität",
-        "sourceValue": "Moderne Smartphones/PCs",
-        "targetValue": "100% aller Player, Autoradios und PCs"
+        "sourceValue": "Moderne Smartphones und PCs",
+        "targetValue": "Nahezu jeder Player, PC und jedes Autoradio"
     }
 ];
 
@@ -65,8 +65,8 @@ export default function DE_aac_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="de"
-        title="AAC in MP3 umwandeln - Kostenlos AAC in universelles MP3 konvertieren"
-        description="AAC in MP3 kostenlos online umwandeln. Wandeln Sie reine AAC-Audiodateien in universell abspielbare MP3s um. 100% lokal im Browser."
+        title="AAC in MP3 umwandeln – Kostenlos AAC in MP3 konvertieren"
+        description="AAC in MP3 kostenlos online umwandeln. AAC-Audiodateien bis 1 GB lokal im Browser in weit verbreitetes MP3 konvertieren – ganz ohne Server-Upload."
         url="/de/aac-to-mp3"
         breadcrumbs={[
           { label: "Konverter", href: "/de" },
@@ -91,13 +91,13 @@ export default function DE_aac_to_mp3_Page() {
           AAC in MP3 kostenlos online umwandeln
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Wandeln Sie AAC-Audiodateien in universelles MP3 um. Hören Sie Ihre Musik auf allen MP3-Playern, Autoradios und Computern.
+          Wandeln Sie AAC-Audiodateien bis 1 GB lokal im Browser in MP3 um – für nahezu jeden MP3-Player, Computer und nahezu jedes Autoradio. Kein Server-Upload.
         </p>
       </div>
 
       <DirectAnswer
         question="Warum sollte man AAC in MP3 umwandeln?"
-        answer="Obwohl AAC eine hohe Effizienz bietet, können ältere Autoradios, USB-Player und portable Audiogeräte reine .aac-Dateien oft nicht lesen. Die Konvertierung in MP3 garantiert 100% Kompatibilität."
+        answer="Obwohl AAC effizient komprimiert, können ältere Autoradios, USB-Player und manche Audiogeräte reine .aac-Dateien nicht abspielen. MP3 läuft auf nahezu jedem Gerät und wird direkt im Browser erzeugt, ohne Dateien hochzuladen."
       />
 
       <div className="relative">

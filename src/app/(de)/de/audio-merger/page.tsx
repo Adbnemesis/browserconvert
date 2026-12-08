@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Audio zusammenfügen online",
   description:
-    "Audiodateien kostenlos online zusammenfügen. Verbinden Sie mehrere MP3-, WAV- und M4A-Titel zu einem einzigen nahtlosen Audiofile. 100% Datenschutz im Browser.",
+    "Audiodateien kostenlos online zusammenfügen. Verbinden Sie MP3, WAV und M4A (bis 1 GB/Datei) lokal im Browser als MP3, WAV oder M4A – ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Audio zusammenfügen online",
-    description: "Mehrere Audiospuren zu einer nahtlosen Datei kombinieren direkt im Browser ohne Server-Upload.",
+    description: "Mehrere Audiospuren ohne zusätzliche Pause als MP3 (192 kbps), WAV (16 Bit) oder M4A (AAC 192 kbps) lokal im Browser verbinden.",
     url: `${siteConfig.url}/de/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Audio Merger Online",
-    description: "Audiodateien kostenlos zusammenfügen direkt im Browser.",
+    description: "Audiodateien lokal im Browser zu einer MP3-, WAV- oder M4A-Datei zusammenfügen – ohne Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 export default function GermanAudioMergerPage() {
   const faqs = [
     {
-      q: "Wie viele Dateien kann ich zusammenfügen?",
-      a: "Es gibt kein künstliches Limit. Sie können 2, 5 oder mehr Audiospuren nahtlos zu einem einzigen Musikstück oder Podcast verbinden.",
+      q: "Wie werden Audiospuren verbunden – entstehen Pausen dazwischen?",
+      a: "BrowserConvert hängt die Spuren in der gewählten Reihenfolge ohne zusätzliche Pause aneinander. Stille, die bereits am Anfang oder Ende einzelner Dateien vorhanden ist, bleibt dabei erhalten. Einzeldateien dürfen bis zu 1 GB groß sein (begrenzt durch den Arbeitsspeicher Ihres Browsers).",
     },
     {
-      q: "Können Spuren mit unterschiedlichen Formaten kombiniert werden?",
-      a: "Ja. Sie können beispielsweise eine MP3- und eine WAV-Datei zusammenfügen. Unser Tool konvertiert alles in ein einheitliches Zielformat.",
+      q: "Welche Formate lassen sich kombinieren und ausgeben?",
+      a: "Sie können unterschiedliche Eingabeformate wie MP3, WAV, M4A, AAC, FLAC und OGG mischen. Die zusammengefügte Datei wird als MP3 (192 kbps), unkomprimiertes WAV (16 Bit) oder M4A (AAC, 192 kbps) ausgegeben.",
     },
     {
       q: "Werden meine privaten Aufnahmen hochgeladen?",
-      a: "Nein. Alle Dateien werden direkt im Arbeitsspeicher Ihres Browsers verarbeitet. Kein Server erhält Einblick in Ihre Daten.",
+      a: "Nein. Alle Dateien werden lokal im Browser über WebAssembly zusammengefügt und nie auf einen Server hochgeladen.",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function GermanAudioMergerPage() {
       <SeoSchema
         locale="de"
         title="Audio zusammenfügen online kostenlos"
-        description="Verbinden Sie mehrere MP3- und WAV-Titel nahtlos direkt in Ihrem Browser."
+        description="Verbinden Sie mehrere Audiodateien ohne zusätzliche Pause als MP3 (192 kbps), WAV (16 Bit) oder M4A (AAC 192 kbps) lokal im Browser."
         url="/de/audio-merger"
         breadcrumbs={[{ label: "Tools", href: "/de" }, { label: "Audio Zusammenfügen", href: "/de/audio-merger" }]}
         faqs={faqs}
@@ -61,9 +61,9 @@ export default function GermanAudioMergerPage() {
           name: "So verbinden Sie Audiodateien online",
           description: "Kombinieren Sie mehrere Audiospuren in drei einfachen Schritten.",
           steps: [
-            { name: "Dateien hinzufügen", text: "Fügen Sie zwei oder mehr Audiodateien per Drag & Drop hinzu." },
-            { name: "Reihenfolge anordnen", text: "Ordnen Sie die Spuren in der gewünschten Abspielreihenfolge an." },
-            { name: "Zusammenfügen & Download", text: "Klicken Sie auf Spuren verbinden und laden Sie die fertige Datei herunter." },
+            { name: "Dateien hinzufügen", text: "Fügen Sie zwei oder mehr Audiodateien (jeweils bis zu 1 GB) hinzu." },
+            { name: "Reihenfolge und Format wählen", text: "Ordnen Sie die Spuren an und wählen Sie MP3 (192k), WAV (16 Bit) oder M4A (AAC 192k)." },
+            { name: "Zusammenfügen & Download", text: "Klicken Sie auf Zusammenfügen und laden Sie die fertige Datei herunter." },
           ],
         }}
       />
@@ -84,14 +84,14 @@ export default function GermanAudioMergerPage() {
           Audio zusammenfügen online kostenlos
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Kombinieren Sie mehrere MP3-, WAV- und M4A-Audiospuren zu einer einzigen Datei. 100% Datenschutz im Browser.
+          Verbinden Sie mehrere Audiospuren (bis 1 GB pro Datei) ohne zusätzliche Pause zu MP3 (192 kbps), WAV (16 Bit) oder M4A (AAC 192 kbps). Lokal im Browser verarbeitet, nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
         title="Audiodateien online verbinden ohne Upload"
-        lead="BrowserConvert fügt Musikspuren lokal mithilfe von WebAssembly zusammen."
-        body="Erstellen Sie Non-Stop-Playlists, Podcasts oder verbinden Sie Sprachaufnahmen direkt auf Ihrem Computer oder Smartphone ohne Qualitätsverlust."
+        lead="BrowserConvert hängt Audiospuren direkt im Browser ohne zusätzliche Lücke aneinander."
+        body="Kombinieren Sie Podcasts, Sprachaufnahmen oder Musikstücke als MP3 (192 kbps), 16-Bit-WAV oder M4A (AAC 192 kbps). Bereits vorhandene Stille an Dateienden bleibt unverändert, und Ihre Dateien werden nie hochgeladen."
         icon="sliders"
       />
 

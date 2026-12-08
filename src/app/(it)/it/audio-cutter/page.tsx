@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Tagliare Audio Online",
   description:
-    "Taglia audio online gratis. Ritaglia tracce MP3, WAV, M4A e FLAC con precisione al millisecondo. 100% privato nel tuo browser, nessun upload su server.",
+    "Taglia audio gratis nel browser. Ritaglia MP3, WAV, M4A e FLAC a scatti di 0,5 secondi con anteprima di riproduzione. Elaborazione locale, nessun upload.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-cutter`,
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
     title: "Tagliare Audio Online",
-    description: "Ritaglia file audio direttamente nel tuo browser con anteprima in tempo reale senza server remoti.",
+    description: "Ritaglia file audio a scatti di mezzo secondo nel browser con anteprima di riproduzione, senza caricamenti su server.",
     url: `${siteConfig.url}/it/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tagliare Audio Online",
-    description: "Ritaglia tracce audio direttamente nel tuo browser.",
+    description: "Ritaglia tracce audio a scatti di 0,5 s con anteprima di riproduzione. Elaborazione locale nel browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,15 +36,15 @@ export default function ItalianAudioCutterPage() {
   const faqs = [
     {
       q: "Come funziona il taglio audio senza caricare file su un server?",
-      a: "BrowserConvert ritaglia l'audio direttamente nella memoria del tuo browser. Quando selezioni un file, il browser decodifica la traccia ed estrae l'intervallo esatto localmente senza alcun invio al cloud.",
+      a: "Tutto avviene nel tuo browser: il player nativo riproduce l'anteprima della selezione, mentre FFmpeg in WebAssembly ritaglia e ricodifica l'intervallo scelto (a scatti di 0,5 secondi) nella memoria del tuo dispositivo, senza caricare il file su alcun server.",
     },
     {
       q: "Posso tagliare file musicali da smartphone?",
-      a: "Sì. L'interfaccia è pienamente ottimizzata per touchscreen ed è compatibile con iPhone, iPad e dispositivi Android.",
+      a: "Sì. L'interfaccia funziona su Safari per iOS e Chrome per Android con cursori e campi numerici adatti al touch; file molto lunghi possono richiedere più tempo sui dispositivi datati.",
     },
     {
       q: "Quali formati audio posso tagliare?",
-      a: "Puoi ritagliare qualsiasi file MP3, WAV, M4A, FLAC, OGG o AAC con esportazione rapida e senza perdita di qualità.",
+      a: "Puoi ritagliare file MP3, WAV, M4A, FLAC, OGG e AAC. Lo strumento ricodifica il brano tagliato (non è un taglio lossless): i file WAV restano WAV non compressi, gli M4A restano M4A e gli altri formati vengono salvati in MP3.",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function ItalianAudioCutterPage() {
       <SeoSchema
         locale="it"
         title="Tagliare Audio Online Gratis"
-        description="Ritaglia file MP3, WAV e M4A con precisione millimetrica direttamente nel tuo browser."
+        description="Ritaglia file MP3, WAV, M4A e FLAC a scatti di 0,5 secondi con anteprima di riproduzione nel browser, senza caricamenti."
         url="/it/audio-cutter"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Taglia Audio", href: "/it/audio-cutter" }]}
         faqs={faqs}
@@ -61,9 +61,9 @@ export default function ItalianAudioCutterPage() {
           name: "Come tagliare un file audio online",
           description: "Ritaglia il tuo audio in tre semplici passaggi.",
           steps: [
-            { name: "Seleziona il file", text: "Trascina il tuo file audio MP3, WAV o M4A nello strumento." },
-            { name: "Imposta inizio e fine", text: "Regola i cursori o inserisci i secondi esatti." },
-            { name: "Ritaglia e Scarica", text: "Fai clic su Ritaglia e scarica il brano modificato." },
+            { name: "Seleziona il file", text: "Trascina il tuo file audio MP3, WAV, M4A, FLAC o OGG nello strumento." },
+            { name: "Imposta inizio e fine", text: "Regola i cursori o inserisci inizio e fine in scatti di mezzo secondo (0,5 s) e ascolta l'anteprima." },
+            { name: "Ritaglia e Scarica", text: "Fai clic su Ritaglia e scarica il frammento ricodificato." },
           ],
         }}
       />
@@ -84,14 +84,14 @@ export default function ItalianAudioCutterPage() {
           Tagliare Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Ritaglia tracce MP3, WAV, M4A e FLAC con precisione al millisecondo. 100% privato sul tuo dispositivo.
+          Ritaglia tracce MP3, WAV, M4A e FLAC a scatti di mezzo secondo (0,5 s) con anteprima di riproduzione. Elaborazione locale nel browser, nessun caricamento.
         </p>
       </div>
 
       <DirectAnswer
         title="Tagliare file audio nel browser senza caricamenti"
-        lead="BrowserConvert ritaglia le tracce audio localmente utilizzando le API audio native del browser."
-        body="A differenza di altri software online che richiedono di caricare file su server remoti, questo strumento lavora al 100% nella memoria del tuo dispositivo. Le tue registrazioni private rimangono rigorosamente protette."
+        lead="BrowserConvert offre l'anteprima di riproduzione nel browser e ritaglia l'audio localmente con FFmpeg in WebAssembly."
+        body="Imposta inizio e fine in scatti di 0,5 secondi, verifica la selezione con l'anteprima audio e salva il frammento ricodificato. Il file resta sul tuo dispositivo e non viene mai caricato su server esterni."
         icon="sliders"
       />
 

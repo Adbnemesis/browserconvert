@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Unire File Audio Online",
   description:
-    "Unisci file audio online gratis. Combina più tracce MP3, WAV e M4A in un unico file continuo. 100% privato nel tuo browser, nessun upload.",
+    "Unisci file audio gratis nel browser. Combina più tracce in sequenza e salva in MP3 (192 kbps), WAV 16 bit o M4A AAC (192 kbps). Nessun upload su server.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Unire File Audio Online",
-    description: "Combina più tracce audio in un unico brano direttamente nel tuo browser.",
+    description: "Unisci più tracce audio in sequenza e salva in MP3 (192 kbps), WAV 16 bit o M4A AAC (192 kbps) nel browser.",
     url: `${siteConfig.url}/it/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Unire File Audio Online",
-    description: "Unisci file audio gratis direttamente nel tuo browser.",
+    description: "Unisci file audio in MP3, WAV o M4A direttamente nel browser, senza caricamenti.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 export default function ItalianAudioMergerPage() {
   const faqs = [
     {
-      q: "Quanti file audio posso unire insieme?",
-      a: "Non ci sono limiti prestabiliti. Puoi combinare 2, 5 o più tracce per creare un podcast unico o un mix musicale continuo.",
+      q: "Quanti file audio posso unire e vengono aggiunte pause tra le tracce?",
+      a: "Non c'è un limite fisso al numero di tracce, ma il totale dipende dalla memoria del browser (fino a 1 GB per file). Le tracce vengono unite una dopo l'altra senza aggiungere pause, mantenendo però l'eventuale silenzio già presente all'inizio o alla fine dei file originali.",
     },
     {
       q: "Posso combinare formati differenti (es. MP3 e WAV)?",
-      a: "Sì. Puoi aggiungere simultaneamente file MP3, WAV e M4A. Il nostro strumento li ricodifica in un unico formato uniforme.",
+      a: "Sì. Puoi mescolare formati diversi come MP3, WAV, M4A, FLAC o OGG. FFmpeg li decodifica, li unisce in sequenza e salva il risultato in MP3 (192 kbps), WAV PCM a 16 bit oppure M4A AAC (192 kbps).",
     },
     {
       q: "I miei file audio vengono caricati su qualche server?",
-      a: "No. Tutto il processo si svolge localmente nella memoria del tuo browser senza server esterni.",
+      a: "No. Tutto il processo si svolge localmente nel tuo browser tramite WebAssembly, senza caricare file su server esterni.",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function ItalianAudioMergerPage() {
       <SeoSchema
         locale="it"
         title="Unire File Audio Online Gratis"
-        description="Combina più tracce MP3 e WAV in un unico brano direttamente nel tuo browser."
+        description="Unisci più tracce audio in un unico file MP3 (192 kbps), WAV 16 bit o M4A AAC (192 kbps) nel browser, senza caricamenti."
         url="/it/audio-merger"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Unisci Audio", href: "/it/audio-merger" }]}
         faqs={faqs}
@@ -62,7 +62,7 @@ export default function ItalianAudioMergerPage() {
           description: "Unisci i tuoi brani in tre semplici passaggi.",
           steps: [
             { name: "Aggiungi i file", text: "Trascina due o più file audio nello strumento." },
-            { name: "Ordina le tracce", text: "Disponi i brani nell'ordine di riproduzione desiderato." },
+            { name: "Ordina e scegli il formato", text: "Disponi i brani nell'ordine desiderato e scegli MP3 (192 kbps), WAV 16 bit o M4A AAC (192 kbps)." },
             { name: "Unisci e Scarica", text: "Fai clic su Unisci Tracce e scarica il file completo." },
           ],
         }}
@@ -84,14 +84,14 @@ export default function ItalianAudioMergerPage() {
           Unire File Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Combina più tracce MP3, WAV e M4A in un unico file sonoro continuo. 100% privato nel browser.
+          Combina più tracce audio in sequenza senza aggiungere pause e salva in MP3 (192 kbps), WAV 16 bit o M4A AAC (192 kbps). Elaborazione locale nel browser.
         </p>
       </div>
 
       <DirectAnswer
         title="Unire file audio online senza caricamenti su server"
-        lead="BrowserConvert fonde i tuoi brani musicali localmente grazie a WebAssembly."
-        body="Crea playlist senza pause, mix o unisci registrazioni vocali direttamente sul tuo computer senza perdite di qualità sonora."
+        lead="BrowserConvert unisce i tuoi file audio in sequenza localmente grazie a WebAssembly."
+        body="Ogni traccia inizia subito dopo la precedente senza pause aggiunte, mantenendo eventuali silenzi già presenti nei file originali. L'uscita viene salvata in MP3 192 kbps, WAV 16 bit o M4A AAC 192 kbps senza caricare file su server esterni."
         icon="sliders"
       />
 

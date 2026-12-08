@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Unir Audio Online Gratis",
   description:
-    "Une varios archivos de audio online gratis. Combina pistas de MP3, WAV y M4A en un solo archivo continuo. 100% privado en tu navegador, sin subir archivos.",
+    "Une varios archivos de audio online gratis sin añadir pausas y exporta en MP3 (192k), WAV (16 bits) o M4A (192k). Procesamiento local en tu navegador.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Unir Audio Online Gratis",
-    description: "Combina varios archivos de audio en una sola pista sin interrupciones. 100% privado en el navegador.",
+    description: "Combina varias pistas de audio en MP3 (192k), WAV (16 bits) o M4A (AAC 192k) localmente en tu navegador, sin subir archivos.",
     url: `${siteConfig.url}/es/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Unir Audio Online",
-    description: "Combina múltiples pistas de audio directamente en tu navegador.",
+    description: "Une múltiples pistas de audio en MP3, WAV o M4A localmente en tu navegador, sin subir archivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,7 +37,7 @@ export default function SpanishAudioMergerPage() {
   const faqs = [
     {
       q: "¿Cómo une los audios BrowserConvert sin subirlos a internet?",
-      a: "El combinador decodifica cada archivo localmente en la memoria de tu navegador y concatena las muestras de audio en un único flujo de audio exportado sin enviar ningún dato a la nube.",
+      a: "El combinador decodifica tus archivos localmente en tu navegador (hasta 1 GB por archivo) y los une en orden sin añadir pausas adicionales, conservando cualquier silencio que ya tengan al principio o al final. No se sube nada a servidores.",
     },
     {
       q: "¿Puedo cambiar el orden en que se unen las canciones?",
@@ -45,7 +45,7 @@ export default function SpanishAudioMergerPage() {
     },
     {
       q: "¿Puedo unir archivos con formatos diferentes (por ejemplo, MP3 y WAV)?",
-      a: "Sí. Nuestro motor WebAssembly normaliza automáticamente las frecuencias de muestreo y combina formatos mixtos en un archivo final limpio.",
+      a: "Sí. El motor en WebAssembly decodifica y unifica pistas de distintos formatos para exportar un único archivo en MP3 (192 kbps), WAV PCM de 16 bits o M4A (AAC a 192 kbps).",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function SpanishAudioMergerPage() {
       <SeoSchema
         locale="es"
         title="Unir Audio Online Gratis"
-        description="Combina múltiples pistas de audio MP3, WAV y M4A en un único archivo continuo con total privacidad."
+        description="Combina múltiples pistas de audio sin añadir pausas en MP3 (192k), WAV (16 bits) o M4A (AAC 192k) localmente en tu navegador."
         url="/es/audio-merger"
         breadcrumbs={[{ label: "Herramientas", href: "/es" }, { label: "Unir Audio", href: "/es/audio-merger" }]}
         faqs={faqs}
@@ -64,7 +64,7 @@ export default function SpanishAudioMergerPage() {
           steps: [
             { name: "Añade las Pistas", text: "Arrastra dos o más archivos de audio a la lista." },
             { name: "Organiza el Orden", text: "Reordena las pistas en la secuencia deseada." },
-            { name: "Une y Descarga", text: "Haz clic en Unir Pistas y descarga el archivo resultante." },
+            { name: "Une y Descarga", text: "Elige MP3 (192k), WAV (16 bits) o M4A (AAC 192k), haz clic en Unir y descarga el resultado." },
           ],
         }}
       />
@@ -85,14 +85,14 @@ export default function SpanishAudioMergerPage() {
           Unir Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Combina múltiples canciones y notas de voz en una sola pista sin pausas. Procesamiento 100% privado en tu navegador.
+          Combina varias pistas de audio sin añadir pausas extra (conservando los silencios originales de cada archivo) y exporta en MP3 192k, WAV 16 bits o M4A AAC 192k. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         title="Cómo Unir Canciones y Pistas de Audio en el Navegador"
         lead="BrowserConvert combina pistas de audio localmente usando WebAssembly."
-        body="A diferencia de los editores lentos basados en la nube, la unión de pistas se realiza directamente en la memoria de tu dispositivo. Tus canciones y grabaciones nunca se transfieren a servidores externos."
+        body="La unión de pistas se realiza localmente en tu navegador sin subir archivos a servidores (hasta 1 GB por archivo). Las pistas se enlazan seguidas sin añadir huecos extra, conservando cualquier silencio existente al inicio o final de cada archivo."
         icon="sliders"
       />
 

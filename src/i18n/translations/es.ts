@@ -62,8 +62,8 @@ export const esTranslations: TranslationSchema = {
         desc: "Sin límites artificiales de 50MB ni muros de pago. Convierte podcasts largos, conciertos y audiolibros completos con total facilidad.",
       },
       highSpeed: {
-        title: "Aceleración por Hardware",
-        desc: "Los Web Workers aprovechan los núcleos de tu procesador para una conversión de audio ultra rápida y fluida.",
+        title: "Rápido, sin esperar subidas",
+        desc: "La conversión empieza en cuanto haces clic, sin subir nada. Se ejecuta en un Web Worker en segundo plano para que la página siga respondiendo.",
       },
       batchSupport: {
         title: "Conversión por Lotes y ZIP",
@@ -100,7 +100,7 @@ export const esTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Cortador y Recortador de Audio",
-      subtitle: "Recorta pistas de audio con precisión de milisegundos directamente en tu navegador. Sin subir archivos.",
+      subtitle: "Recorta pistas de audio con precisión de medio segundo directamente en tu navegador. Sin subir archivos.",
       selectPrompt: "Selecciona un archivo de audio para recortar",
       startLabel: "Tiempo inicial",
       endLabel: "Tiempo final",

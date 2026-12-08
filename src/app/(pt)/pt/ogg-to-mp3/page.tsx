@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Converter OGG para MP3 Online Grátis",
-  description: "Converta OGG para MP3 online grátis. Transforme áudios OGG Vorbis em MP3 compatível com iPhone e som de carro. 100% privado no navegador.",
+  description: "Converta OGG para MP3 online grátis no navegador. Transforme áudios OGG (Vorbis ou Opus do WhatsApp) de até 1 GB em MP3, localmente e sem enviar arquivos.",
   alternates: {
     canonical: `${siteConfig.url}/pt/ogg-to-mp3`,
     languages: getHreflangAlternates("/ogg-to-mp3"),
   },
   openGraph: {
     title: "Converter OGG para MP3 Online Grátis",
-    description: "Converta OGG para MP3 online grátis. Transforme áudios OGG Vorbis em MP3 compatível com iPhone e som de carro. 100% privado no navegador.",
+    description: "Converta OGG para MP3 online grátis no navegador. Transforme áudios OGG (Vorbis ou Opus do WhatsApp) de até 1 GB em MP3, localmente e sem enviar arquivos.",
     url: `${siteConfig.url}/pt/ogg-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_PT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Converter OGG para MP3 Online Grátis",
-    description: "Converta OGG para MP3 online grátis. Transforme áudios OGG Vorbis em MP3 compatível com iPhone e som de carro. 100% privado no navegador.",
+    description: "Converta OGG para MP3 online grátis no navegador. Transforme áudios OGG (Vorbis ou Opus do WhatsApp) de até 1 GB em MP3, localmente e sem enviar arquivos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,28 +36,28 @@ export default function PT_ogg_to_mp3_Page() {
   const faqs = [
     {
         "q": "Por que o iPhone não toca arquivos OGG?",
-        "a": "O iOS não suporta nativamente o codec Vorbis. A conversão para MP3 resolve a incompatibilidade."
+        "a": "O iOS e o app Música não reproduzem contêineres .ogg nativamente, seja com áudio Vorbis ou com Opus (como nas mensagens de voz do WhatsApp, que geralmente usam Opus dentro de .ogg). Converter para MP3 resolve a incompatibilidade."
     },
     {
         "q": "Há perda de qualidade sonora?",
-        "a": "Com taxas de 192 kbps ou 320 kbps, o áudio mantém clareza excepcional."
+        "a": "Sim. O MP3 usa compressão com perdas, então recodificar um arquivo OGG envolve alguma perda. Em 192 a 320 kbps, porém, a maioria das pessoas não percebe diferença."
     },
     {
         "q": "Os arquivos de áudio saem do aparelho?",
-        "a": "Não, tudo é processado no próprio navegador."
+        "a": "Não. Arquivos de até 1 GB são processados localmente no seu navegador e nunca são enviados para servidores."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Compatibilidade",
-        "sourceValue": "Limitada a jogos e Linux",
-        "targetValue": "100% universal em celulares e autos"
+        "sourceValue": "Jogos, Linux e áudios do WhatsApp (Opus em .ogg)",
+        "targetValue": "Quase todos os celulares, players e sons automotivos"
     },
     {
         "feature": "Suporte Apple",
         "sourceValue": "Não suportado no app Música",
-        "targetValue": "Totalmente nativo no iOS e CarPlay"
+        "targetValue": "Nativo no iOS, Mac e CarPlay"
     }
 ];
 
@@ -65,8 +65,8 @@ export default function PT_ogg_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="pt"
-        title="Converter OGG para MP3 Online Grátis - Vorbis OGG para MP3 Universal"
-        description="Converta OGG para MP3 online grátis. Transforme áudios OGG Vorbis em MP3 compatível com iPhone e som de carro. 100% privado no navegador."
+        title="Converter OGG para MP3 Online Grátis"
+        description="Converta OGG para MP3 online grátis no navegador. Transforme áudios OGG (Vorbis ou Opus do WhatsApp) de até 1 GB em MP3, localmente e sem enviar arquivos."
         url="/pt/ogg-to-mp3"
         breadcrumbs={[
           { label: "Conversor", href: "/pt" },
@@ -85,19 +85,19 @@ export default function PT_ogg_to_mp3_Page() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-white/5 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-white/10 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>Vorbis para MP3</span>
+          <span>OGG para MP3</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Converter OGG para MP3 Online Grátis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Converta arquivos OGG Vorbis para MP3 universal. Reproduza seus áudios em qualquer aparelho sem precisar de aplicativos adicionais.
+          Converta arquivos OGG (Vorbis ou notas de voz Opus do WhatsApp) de até 1 GB para MP3 compatível com quase todos os aparelhos. Processado localmente no navegador.
         </p>
       </div>
 
       <DirectAnswer
         question="Como tocar áudio OGG no iPhone e no som do carro?"
-        answer="Converta seu arquivo OGG para MP3 no BrowserConvert. O formato MP3 garante compatibilidade em 100% dos aparelhos com processamento local seguro."
+        answer="Selecione ou arraste seu arquivo .ogg (Vorbis ou Opus, como áudios do WhatsApp) para o BrowserConvert. A conversão para MP3 acontece localmente no navegador, sem uploads, gerando um arquivo compatível com quase todos os aparelhos."
       />
 
       <div className="relative">
@@ -110,8 +110,8 @@ export default function PT_ogg_to_mp3_Page() {
       <AdSlot position="headerBanner" />
 
       <ComparisonTable
-        sourceName="OGG Vorbis"
-        targetName="MP3 Universal"
+        sourceName="OGG (Vorbis / Opus)"
+        targetName="MP3"
         rows={comparisonRows}
       />
 

@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "OGG in MP3 umwandeln",
-  description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
+  description: "OGG in MP3 kostenlos online umwandeln. OGG-Audiodateien (Vorbis oder Opus) bis 1 GB lokal im Browser in MP3 konvertieren – ganz ohne Server-Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/ogg-to-mp3`,
     languages: getHreflangAlternates("/ogg-to-mp3"),
   },
   openGraph: {
     title: "OGG in MP3 umwandeln",
-    description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
+    description: "OGG in MP3 kostenlos online umwandeln. OGG-Audiodateien (Vorbis oder Opus) bis 1 GB lokal im Browser in MP3 konvertieren – ganz ohne Server-Upload.",
     url: `${siteConfig.url}/de/ogg-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "OGG in MP3 umwandeln",
-    description: "OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser.",
+    description: "OGG in MP3 kostenlos online umwandeln. OGG-Audiodateien (Vorbis oder Opus) bis 1 GB lokal im Browser in MP3 konvertieren – ganz ohne Server-Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,29 +35,29 @@ export const metadata: Metadata = {
 export default function DE_ogg_to_mp3_Page() {
   const faqs = [
     {
-        "q": "Warum werden OGG-Dateien auf dem iPhone nicht abgespielt?",
-        "a": "Apple unterstützt OGG Vorbis nicht im Standard-Player. Die Umwandlung in MP3 löst das Problem dauerhaft."
+        "q": "Warum werden OGG-Dateien auf dem iPhone oft nicht abgespielt?",
+        "a": "Apple unterstützt den OGG-Container im Standard-Player nicht – unabhängig davon, ob darin Vorbis-Audio oder (wie bei WhatsApp-Sprachnachrichten üblich) Opus im .ogg-Container steckt. Die Umwandlung in MP3 sorgt für breite Kompatibilität."
     },
     {
-        "q": "Geht bei der Umwandlung Qualität verloren?",
-        "a": "Bei 192 oder 320 kbps MP3 bleibt der Ton für das menschliche Ohr absolut klar und originalgetreu."
+        "q": "Geht bei der Umwandlung von OGG in MP3 Qualität verloren?",
+        "a": "Ja, MP3 ist wie OGG Vorbis und Opus ein verlustbehaftetes Format, sodass beim Neukodieren etwas Qualität verloren geht. Bei 192 oder 320 kbps hören die meisten Menschen im Alltag jedoch keinen Unterschied."
     },
     {
         "q": "Werden OGG-Dateien auf Server übertragen?",
-        "a": "Nein, alles läuft lokal im Webbrowser."
+        "a": "Nein. Dateien bis zu 1 GB pro Datei werden lokal im Browser über WebAssembly verarbeitet und nie hochgeladen."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Kompatibilität",
-        "sourceValue": "Eingeschränkt auf Linux/Games",
-        "targetValue": "100% auf allen Geräten und Betriebssystemen"
+        "sourceValue": "Vor allem Linux, Web, Spiele und Messenger",
+        "targetValue": "Nahezu jedes Gerät und Betriebssystem"
     },
     {
         "feature": "Apple-Unterstützung",
-        "sourceValue": "Wird von iOS Music abgelehnt",
-        "targetValue": "Vollständig nativ unterstützt"
+        "sourceValue": "Vom iOS-Standardplayer nicht direkt unterstützt",
+        "targetValue": "Nativ auf iOS, macOS und nahezu allen Playern"
     }
 ];
 
@@ -65,8 +65,8 @@ export default function DE_ogg_to_mp3_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="de"
-        title="OGG in MP3 umwandeln - Kostenlos Vorbis OGG in MP3 konvertieren"
-        description="OGG in MP3 kostenlos online umwandeln. Wandeln Sie OGG Vorbis Audiodateien in universelles MP3 für iPhone und Autoradios um. 100% lokal im Browser."
+        title="OGG in MP3 umwandeln – OGG (Vorbis & Opus) in MP3 konvertieren"
+        description="OGG in MP3 kostenlos online umwandeln. OGG-Audiodateien (Vorbis oder Opus) bis 1 GB lokal im Browser in MP3 konvertieren – ganz ohne Server-Upload."
         url="/de/ogg-to-mp3"
         breadcrumbs={[
           { label: "Konverter", href: "/de" },
@@ -85,19 +85,19 @@ export default function DE_ogg_to_mp3_Page() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-white/5 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-white/10 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>Vorbis zu MP3</span>
+          <span>OGG zu MP3</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           OGG in MP3 kostenlos online umwandeln
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Konvertieren Sie OGG Vorbis-Spieleaudios und Sprachaufnahmen in universelles MP3. Funktioniert auf allen Geräten ohne Zusatz-Player.
+          Konvertieren Sie OGG-Audiodateien (Vorbis sowie Opus im .ogg-Container, z. B. WhatsApp-Sprachnachrichten) bis 1 GB lokal im Browser in MP3 – ohne Upload.
         </p>
       </div>
 
       <DirectAnswer
-        question="Wie spielt man OGG-Dateien auf iPhone und im Auto ab?"
-        answer="Wandeln Sie OGG auf BrowserConvert in MP3 um. Da iOS und Autoradios OGG nicht nativ unterstützen, sorgt MP3 für sofortige Kompatibilität bei 100% lokalem Datenschutz."
+        question="Wie spielt man OGG-Dateien auf iPhone und im Autoradio ab?"
+        answer="Wandeln Sie Ihre .ogg-Datei (Vorbis oder Opus, wie bei WhatsApp-Sprachnachrichten üblich) lokal im Browser in MP3 um. MP3 läuft auf nahezu jedem Smartphone und Autoradio, ohne dass Ihre Datei hochgeladen wird."
       />
 
       <div className="relative">
@@ -110,8 +110,8 @@ export default function DE_ogg_to_mp3_Page() {
       <AdSlot position="headerBanner" />
 
       <ComparisonTable
-        sourceName="OGG Vorbis"
-        targetName="MP3 Universal"
+        sourceName="OGG (Vorbis / Opus)"
+        targetName="MP3 (Audio)"
         rows={comparisonRows}
       />
 

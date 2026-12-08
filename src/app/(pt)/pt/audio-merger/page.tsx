@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Juntar Áudio Online Grátis",
   description:
-    "Junte vários arquivos de áudio online grátis. Combine faixas de MP3, WAV e M4A em uma única música contínua. 100% privado no navegador, sem uploads.",
+    "Junte vários arquivos de áudio online grátis em MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps), sem pausas extras. Processado localmente, sem uploads.",
   alternates: {
     canonical: `${siteConfig.url}/pt/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Juntar Áudio Online Grátis",
-    description: "Combine vários arquivos de áudio em uma única faixa contínua diretamente no navegador.",
+    description: "Combine vários arquivos de áudio em MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps) diretamente no navegador.",
     url: `${siteConfig.url}/pt/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "pt_BR",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Juntar Áudio Online",
-    description: "Combine faixas de áudio sem enviar arquivos para a internet.",
+    description: "Junte faixas de áudio em MP3, WAV ou M4A localmente no navegador, sem enviar arquivos para servidores.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function PortugueseAudioMergerPage() {
   const faqs = [
     {
       q: "Como o BrowserConvert junta os áudios sem enviar arquivos para a internet?",
-      a: "O combinador decodifica cada arquivo diretamente na memória do seu navegador e une as amostras em uma trilha de áudio contínua sem que nenhum dado seja enviado para servidores.",
+      a: "O combinador decodifica cada arquivo (até 1 GB cada) localmente no seu navegador via WebAssembly, sem enviar dados para servidores. As faixas são unidas em sequência sem adicionar pausas extras, mantendo eventual silêncio já presente no início ou fim dos arquivos.",
     },
     {
       q: "Posso mudar a ordem em que as músicas são juntadas?",
-      a: "Sim. Use as setas de subir e descer ao lado de cada arquivo para definir a sequência exata antes de exportar.",
+      a: "Sim. Use as setas de subir e descer ao lado de cada arquivo para definir a sequência exata antes de exportar em MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps).",
     },
     {
       q: "Consigo juntar formatos diferentes (por exemplo, MP3 com WAV)?",
-      a: "Sim. O motor WebAssembly converte e normaliza as taxas de áudio automaticamente em uma saída limpa e contínua.",
+      a: "Sim. Você pode combinar formatos como MP3, WAV, M4A, FLAC, AAC e OGG. O motor WebAssembly decodifica todas as faixas e gera um único arquivo em MP3 192 kbps, WAV 16 bits ou M4A AAC 192 kbps.",
     },
   ];
 
@@ -54,17 +54,17 @@ export default function PortugueseAudioMergerPage() {
       <SeoSchema
         locale="pt"
         title="Juntar Áudio Online Grátis"
-        description="Combine múltiplas faixas de áudio MP3, WAV e M4A em uma única música com total privacidade."
+        description="Junte várias faixas de áudio em MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps) com processamento local no navegador."
         url="/pt/audio-merger"
         breadcrumbs={[{ label: "Ferramentas", href: "/pt" }, { label: "Juntar Áudio", href: "/pt/audio-merger" }]}
         faqs={faqs}
         howTo={{
           name: "Como Juntar Músicas e Áudios Online",
-          description: "Combine várias faixas em três passos simples.",
+          description: "Combine várias faixas em um único arquivo de áudio em três passos simples.",
           steps: [
-            { name: "Adicione as Faixas", text: "Arraste dois ou mais arquivos de áudio para a lista." },
+            { name: "Adicione as Faixas", text: "Arraste dois ou mais arquivos de áudio (até 1 GB cada) para a lista." },
             { name: "Ajuste a Ordem", text: "Reordene as faixas conforme desejar." },
-            { name: "Junte e Baixe", text: "Clique em Juntar Faixas e baixe seu arquivo combinado." },
+            { name: "Junte e Baixe", text: "Escolha MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps), clique em Juntar e baixe." },
           ],
         }}
       />
@@ -85,14 +85,14 @@ export default function PortugueseAudioMergerPage() {
           Juntar Áudio Online Grátis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Combine várias músicas e áudios em um único arquivo contínuo. Processamento 100% privado no seu navegador.
+          Combine várias faixas em um único arquivo MP3 (192 kbps), WAV (16 bits) ou M4A (AAC 192 kbps), sem pausas adicionadas. Processado localmente no navegador.
         </p>
       </div>
 
       <DirectAnswer
         title="Como Unir Músicas no Navegador Sem Fazer Upload"
-        lead="O BrowserConvert junta suas faixas sonoras diretamente na memória do seu aparelho."
-        body="Ao contrário de outros serviços lentos na nuvem, a junção de faixas é feita em tempo recorde no seu dispositivo. Suas músicas nunca são enviadas para a internet."
+        lead="O BrowserConvert junta suas faixas em sequência diretamente no navegador, sem adicionar intervalos."
+        body="As faixas são unidas na ordem escolhida, mantendo qualquer silêncio já existente no início ou no fim de cada arquivo. O processamento roda localmente via WebAssembly, sem enviar arquivos para servidores."
         icon="sliders"
       />
 

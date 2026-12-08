@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Audio Geschwindigkeit ändern",
   description:
-    "Audiodateien kostenlos online schneller oder langsamer abspielen. Ändern Sie das Tempo von MP3s ohne Tonhöhenverzerrung. 100% Datenschutz im Browser.",
+    "Audiogeschwindigkeit kostenlos online ändern. Wählen Sie 0,5x bis 2,0x für Audiodateien bis 1 GB lokal im Browser mit FFmpeg atempo – ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/audio-speed-changer`,
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
     title: "Audio Geschwindigkeit ändern",
-    description: "Ändern Sie die Abspielgeschwindigkeit von Audiodateien direkt im Browser.",
+    description: "Abspielgeschwindigkeit von Audiodateien mit festen Stufen (0,5x, 0,75x, 1,0x, 1,25x, 1,5x, 2,0x) lokal im Browser ändern.",
     url: `${siteConfig.url}/de/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Audio Geschwindigkeit ändern",
-    description: "Audiodateien beschleunigen oder verlangsamen ohne Server-Upload.",
+    description: "Audiodateien bis 1 GB mit festen Stufen (0,5x bis 2,0x) lokal im Browser beschleunigen oder verlangsamen.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function GermanAudioSpeedChangerPage() {
   const faqs = [
     {
-      q: "Verändert sich die Tonhöhe (Pitch) beim Beschleunigen?",
-      a: "Nein. Unser Algorithmus passt die Abspielgeschwindigkeit an, ohne die Tonhöhe zu verzerren (kein Micky-Maus-Effekt).",
+      q: "Welche Geschwindigkeiten sind verfügbar und ändert sich die Tonhöhe?",
+      a: "Sie können aus sechs festen Stufen wählen: 0,5x, 0,75x, 1,0x, 1,25x, 1,5x und 2,0x (kein stufenloser Tempo-Regler). BrowserConvert nutzt den FFmpeg-Filter atempo, der die Tonhöhe weitgehend erhält; bei extremen Stufen wie 0,5x oder 2,0x können jedoch leichte Artefakte auftreten.",
     },
     {
       q: "Werden meine Dateien auf einen Server hochgeladen?",
-      a: "Nein. Alle Berechnungen erfolgen lokal im Arbeitsspeicher Ihres Browsers.",
+      a: "Nein. Dateien bis zu 1 GB pro Datei werden lokal per WebAssembly in Ihrem Browser verarbeitet und nie hochgeladen.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function GermanAudioSpeedChangerPage() {
       <SeoSchema
         locale="de"
         title="Audio Geschwindigkeit ändern online"
-        description="Beschleunigen oder verlangsamen Sie MP3-Audiodateien direkt im Browser bei 100% lokalem Datenschutz."
+        description="Ändern Sie das Tempo von Audiodateien bis 1 GB mit festen Stufen (0,5x bis 2,0x) per FFmpeg atempo lokal im Browser – ohne Upload."
         url="/de/audio-speed-changer"
         breadcrumbs={[{ label: "Tools", href: "/de" }, { label: "Geschwindigkeit Ändern", href: "/de/audio-speed-changer" }]}
         faqs={faqs}
@@ -57,9 +57,9 @@ export default function GermanAudioSpeedChangerPage() {
           name: "So ändern Sie die Audiogeschwindigkeit online",
           description: "Passen Sie das Tempo in drei einfachen Schritten an.",
           steps: [
-            { name: "Audiodatei auswählen", text: "Ziehen Sie Ihre Audiodatei in das Tool." },
-            { name: "Tempo wählen", text: "Stellen Sie die Geschwindigkeit ein (z.B. 0.8x oder 1.25x)." },
-            { name: "Herunterladen", text: "Klicken Sie auf Anwenden und laden Sie das Ergebnis herunter." },
+            { name: "Audiodatei auswählen", text: "Wählen Sie Ihre Audiodatei (bis 1 GB) von Ihrem Gerät aus." },
+            { name: "Tempo-Stufe wählen", text: "Wählen Sie eine der festen Stufen: 0,5x, 0,75x, 1,0x, 1,25x, 1,5x oder 2,0x." },
+            { name: "Herunterladen", text: "Klicken Sie auf Anwenden und laden Sie die angepasste Datei herunter." },
           ],
         }}
       />
@@ -80,14 +80,14 @@ export default function GermanAudioSpeedChangerPage() {
           Audio Geschwindigkeit ändern online
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Audio beschleunigen oder verlangsamen ohne Tonhöhenverzerrung. 100% Datenschutz im Browser.
+          Beschleunigen oder verlangsamen Sie Audiodateien bis 1 GB über feste Stufen (0,5x bis 2,0x) mit FFmpeg atempo. Lokal im Browser verarbeitet, nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
         title="Audiotempo online anpassen ohne Server-Upload"
-        lead="BrowserConvert ändert die Geschwindigkeit direkt im Arbeitsspeicher Ihres Endgeräts."
-        body="Ideal zum Beschleunigen von Sprachmemos, Vorlesungen oder zum Verlangsamen von Musik zum Heraushören von Instrumenten."
+        lead="BrowserConvert ändert die Abspielgeschwindigkeit lokal im Browser über feste Stufen."
+        body="Wählen Sie 0,5x, 0,75x, 1,0x, 1,25x, 1,5x oder 2,0x – praktisch für Sprachmemos, Vorlesungen oder Übungsspuren. Der FFmpeg-atempo-Filter hält die Tonhöhe weitgehend stabil, kann bei 0,5x oder 2,0x jedoch leichte Artefakte erzeugen. Dateien werden nie hochgeladen."
         icon="sliders"
       />
 

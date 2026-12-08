@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "MP4 in MP3 umwandeln",
   description:
-    "MP4 in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus MP4-Videos direkt in Ihrem Browser mit bis zu 320 kbps. 100% Datenschutz, kein Server-Upload.",
+    "MP4 in MP3 kostenlos online umwandeln. Extrahieren Sie Audio aus MP4-Videos bis 1 GB lokal im Browser mit 192 oder 320 kbps – ganz ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/mp4-to-mp3`,
     languages: getHreflangAlternates("/mp4-to-mp3"),
   },
   openGraph: {
     title: "MP4 in MP3 umwandeln",
-    description: "Extrahieren Sie hochwertige MP3-Tonspuren aus MP4-Videos direkt im Browser.",
+    description: "Audio aus MP4-Videos bis 1 GB lokal im Browser als MP3 extrahieren – ohne Server-Upload.",
     url: `${siteConfig.url}/de/mp4-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MP4 in MP3 umwandeln",
-    description: "Extrahieren Sie Audio aus MP4-Videos direkt im Browser mit 100% lokaler Privatsphäre.",
+    description: "Extrahieren Sie Audio aus MP4-Videos bis 1 GB lokal im Browser – Dateien werden nie hochgeladen.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,26 +37,26 @@ export default function GermanMp4ToMp3Page() {
   const faqs = [
     {
       q: "Verschlechtert die Umwandlung von MP4 in MP3 die Tonqualität?",
-      a: "BrowserConvert extrahiert die Audiospur und kodiert sie mit libmp3lame. Bei 192 oder 320 kbps entspricht die Audioqualität praktisch dem Originalton des Videos.",
+      a: "MP4-Videos enthalten meist eine AAC-Tonspur (seltener MP3 oder AC-3). MP3 ist ein verlustbehaftetes Format, sodass beim Neukodieren mit libmp3lame stets etwas Qualität verloren geht. Bei 192 oder 320 kbps hören die meisten Menschen im Alltag jedoch keinen Unterschied.",
     },
     {
       q: "Wird mein MP4-Video auf einen Server hochgeladen?",
-      a: "Nein. Der gesamte Vorgang läuft lokal in Ihrem Browser via WebAssembly. Ihre Videodatei bleibt auf Ihrem Gerät und wird nie über das Internet übertragen.",
+      a: "Nein. Die Verarbeitung läuft lokal in Ihrem Browser über WebAssembly. Ihre Videodatei bleibt auf Ihrem Gerät und wird nie hochgeladen.",
     },
     {
-      q: "Kann ich Ton aus großen oder 4K-Videos extrahieren?",
-      a: "Ja. Da nur die Audiospur verarbeitet und die Videobilder übersprungen werden, erfolgt die Umwandlung auch bei hochauflösenden Dateien extrem schnell.",
+      q: "Wie groß darf ein MP4-Video sein?",
+      a: "Sie können MP4-Dateien bis zu 1 GB pro Datei verarbeiten, einschließlich HD- und 4K-Clips innerhalb dieses Limits. Da nur die Audiospur dekodiert und das Videobild übersprungen wird, bleibt der Rechenaufwand überschaubar.",
     },
     {
       q: "Funktioniert das auch auf Smartphones?",
-      a: "Ja. Sie können mit dem Smartphone aufgenommene MP4-Videos direkt in Safari auf dem iPhone oder Chrome auf Android in MP3 umwandeln.",
+      a: "Ja. Sie können mit dem Smartphone aufgenommene MP4-Videos bis 1 GB direkt in Safari auf dem iPhone oder Chrome auf Android in MP3 umwandeln.",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Inhaltstyp", sourceValue: "Video + Audio (Multimediadatei)", targetValue: "Reines Audio (Komprimierte Tonspur)" },
-    { feature: "Typische Dateigröße (5 Min.)", sourceValue: "50 MB – 200 MB (je nach Auflösung)", targetValue: "5 MB – 12 MB (~90% Speicherersparnis)" },
-    { feature: "Kompatibilität", sourceValue: "Videoplayer, Browser, Fernseher", targetValue: "Universell (100% aller Audiogeräte)" },
+    { feature: "Inhaltstyp", sourceValue: "Video + Audio (meist AAC, teils MP3 oder AC-3)", targetValue: "Reines Audio (verlustbehaftet komprimiert)" },
+    { feature: "Typische Dateigröße (5 Min.)", sourceValue: "50 MB – 200 MB (max. 1 GB pro Datei)", targetValue: "ca. 5 MB – 12 MB (deutlich kleiner)" },
+    { feature: "Kompatibilität", sourceValue: "Videoplayer, Browser, Fernseher", targetValue: "Nahezu jedes Audiogerät und jeder Player" },
     { feature: "Idealer Verwendungszweck", sourceValue: "Filme, Videoclips ansehen", targetValue: "Musik, Podcasts, Sprachnotizen hören" },
   ];
 
@@ -65,16 +65,16 @@ export default function GermanMp4ToMp3Page() {
       <SeoSchema
         locale="de"
         title="MP4 in MP3 umwandeln kostenlos"
-        description="Extrahieren Sie Audio aus MP4-Videos im Browser mit bis zu 320 kbps und 100% lokaler Verarbeitung."
+        description="Extrahieren Sie Audio aus MP4-Videos bis 1 GB lokal im Browser mit bis zu 320 kbps – ohne Upload."
         url="/de/mp4-to-mp3"
         breadcrumbs={[{ label: "Konverter", href: "/de" }, { label: "MP4 in MP3", href: "/de/mp4-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "So wandeln Sie MP4 in MP3 um",
-          description: "Extrahieren Sie Audio aus jedem MP4-Video in drei Schritten.",
+          description: "Extrahieren Sie Audio aus MP4-Videos in drei Schritten.",
           steps: [
-            { name: "MP4-Video auswählen", text: "Ziehen Sie Ihr MP4-Video in den Konverter. Die Datei bleibt auf Ihrem Gerät." },
-            { name: "Qualität wählen", text: "Wählen Sie 128, 192 oder 320 kbps als Bitrate." },
+            { name: "MP4-Video auswählen", text: "Ziehen Sie Ihr MP4-Video (bis 1 GB) in den Konverter. Die Datei bleibt auf Ihrem Gerät." },
+            { name: "Qualität wählen", text: "Nutzen Sie den Standard von 192 kbps oder wählen Sie eine andere Bitrate bis 320 kbps." },
             { name: "MP3 herunterladen", text: "Klicken Sie auf Konvertieren und laden Sie Ihre MP3-Datei herunter." },
           ],
         }}
@@ -96,14 +96,14 @@ export default function GermanMp4ToMp3Page() {
           MP4 in MP3 umwandeln kostenlos
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Extrahieren Sie Tonspuren aus MP4-Videos in hoher Qualität (bis zu 320 kbps). 100% Datenschutz in Ihrem Browser.
+          Extrahieren Sie Tonspuren aus MP4-Videos bis 1 GB als MP3 (Standard 192 kbps, bis 320 kbps). Lokal im Browser verarbeitet, nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
-        title="Audio aus MP4 extrahieren ohne Upload ins Internet"
-        lead="BrowserConvert trennt die Tonspur von Ihrem MP4-Video direkt in Ihrem Browser."
-        body="Mithilfe von WebAssembly wird der Audiostream extrahiert, ohne dass Sie Gigabytes an Videodaten hochladen müssen. Sie sparen Zeit, Datenvolumen und wahren die Privatsphäre Ihrer Aufnahmen."
+        title="Audio aus MP4 extrahieren ohne Server-Upload"
+        lead="BrowserConvert trennt die Tonspur von Ihrem MP4-Video lokal direkt im Browser."
+        body="Mithilfe von WebAssembly wird der Audiostream (meist AAC, manchmal MP3 oder AC-3) aus Videos bis 1 GB direkt auf Ihrem Gerät in MP3 umgewandelt. Ihre Aufnahmen werden nie auf einen Server hochgeladen."
         icon="film"
       />
 

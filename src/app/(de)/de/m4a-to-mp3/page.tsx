@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "M4A in MP3 umwandeln",
   description:
-    "M4A in MP3 kostenlos online umwandeln. iPhone-Sprachmemos und iTunes-M4A-Dateien in universelles MP3 umwandeln. Direkt im Browser, ohne Upload.",
+    "M4A in MP3 kostenlos online umwandeln. iPhone-Sprachmemos und M4A-Dateien bis 1 GB lokal im Browser in MP3 konvertieren – ohne Server-Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/m4a-to-mp3`,
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
     title: "M4A in MP3 umwandeln",
-    description: "Wandeln Sie Apple Sprachmemos und M4A-Dateien direkt im Browser in universelles MP3 um.",
+    description: "Apple Sprachmemos und M4A-Dateien bis 1 GB lokal im Browser in MP3 umwandeln – ohne Upload.",
     url: `${siteConfig.url}/de/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "M4A in MP3 Konverter",
-    description: "iPhone Sprachmemos in MP3 umwandeln mit 100% lokaler Privatsphäre.",
+    description: "iPhone-Sprachmemos und M4A-Dateien lokal im Browser in MP3 umwandeln – Dateien werden nie hochgeladen.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,27 +37,27 @@ export default function GermanM4aToMp3Page() {
   const faqs = [
     {
       q: "Warum speichert das iPhone Sprachmemos im M4A-Format?",
-      a: "Apple nutzt den M4A-Container mit AAC-Kompression, da er bei geringen Bitraten eine hervorragende Sprachverständlichkeit bietet. Viele ältere Audioplayer und Windows-Programme verlangen jedoch MP3.",
+      a: "Apple nutzt den M4A-Container meist mit AAC-Kompression, da er bei geringen Bitraten eine gute Sprachverständlichkeit bietet. Viele ältere Audioplayer, Autoradios und Windows-Programme verlangen jedoch MP3.",
     },
     {
       q: "Geht bei der Umwandlung von M4A in MP3 Sprachqualität verloren?",
-      a: "Wenn Sie eine Bitrate von 192 oder 320 kbps wählen, bleibt die Tonqualität für das menschliche Gehör absolut glasklar und detailgetreu.",
+      a: "MP3 ist ein verlustbehaftetes Format, sodass beim Neukodieren stets etwas Qualität verloren geht. Bei 192 oder 320 kbps hören die meisten Menschen im Alltag jedoch keinen Unterschied.",
     },
     {
       q: "Werden meine vertraulichen Sprachmemos auf einen Server hochgeladen?",
-      a: "Nein. Die Konvertierung läuft zu 100% lokal im Browser mit WebAssembly. Ihre privaten Sprachaufnahmen und Meetings verlassen niemals Ihr Gerät.",
+      a: "Nein. Die Konvertierung von Dateien bis 1 GB läuft lokal im Browser über WebAssembly. Ihre Sprachaufnahmen und Meetings werden nie hochgeladen.",
     },
     {
       q: "Kann ich mehrere Sprachmemos gleichzeitig umwandeln?",
-      a: "Ja. Sie können beliebig viele M4A-Aufnahmen gleichzeitig in den Konverter ziehen und alle zusammen als ZIP-Datei herunterladen.",
+      a: "Ja. Sie können mehrere M4A-Aufnahmen (jeweils bis zu 1 GB) gleichzeitig in den Konverter ziehen und das Ergebnis einzeln oder zusammen als ZIP-Datei herunterladen.",
     },
   ];
 
   const comparisonRows = [
     { feature: "Standard-Codec", sourceValue: "AAC (Advanced Audio Coding)", targetValue: "MPEG-1 Audio Layer III (MP3)" },
-    { feature: "Ökosystem", sourceValue: "Optimiert für Apple iOS, macOS, iTunes", targetValue: "Universell auf allen Geräten und Betriebssystemen" },
-    { feature: "Kompatibilität", sourceValue: "Moderne Geräte, Apple Hardware", targetValue: "100% aller Autoradios, PCs, TVs und Player" },
-    { feature: "Sprachqualität", sourceValue: "Sehr hohe Effizienz bei kleinen Dateien", targetValue: "Hervorragende Qualität bei 192k–320 kbps" },
+    { feature: "Ökosystem", sourceValue: "Verbreitet auf Apple iOS, macOS, iTunes", targetValue: "Nahezu alle Geräte und Betriebssysteme" },
+    { feature: "Kompatibilität", sourceValue: "Moderne Geräte, Apple-Hardware", targetValue: "Nahezu jedes Autoradio, jeder PC, Fernseher und Player" },
+    { feature: "Sprachqualität", sourceValue: "Hohe Effizienz bei kleinen Dateien", targetValue: "Verlustbehaftet; bei 192–320 kbps meist kein Unterschied hörbar" },
   ];
 
   return (
@@ -65,7 +65,7 @@ export default function GermanM4aToMp3Page() {
       <SeoSchema
         locale="de"
         title="M4A in MP3 umwandeln kostenlos"
-        description="Wandeln Sie iPhone Sprachmemos und Apple M4A-Audiodateien direkt im Browser in universelles MP3 um."
+        description="Wandeln Sie iPhone-Sprachmemos und M4A-Dateien bis 1 GB lokal im Browser in MP3 um – ohne Upload."
         url="/de/m4a-to-mp3"
         breadcrumbs={[{ label: "Konverter", href: "/de" }, { label: "M4A in MP3", href: "/de/m4a-to-mp3" }]}
         faqs={faqs}
@@ -73,8 +73,8 @@ export default function GermanM4aToMp3Page() {
           name: "So wandeln Sie M4A in MP3 um",
           description: "Konvertieren Sie Apple M4A Sprachmemos in drei einfachen Schritten.",
           steps: [
-            { name: "M4A-Dateien auswählen", text: "Ziehen Sie Ihre M4A-Dateien in den Konverter." },
-            { name: "Bitrate einstellen", text: "Wählen Sie 192 oder 320 kbps für optimale Sprachqualität." },
+            { name: "M4A-Dateien auswählen", text: "Ziehen Sie Ihre M4A-Dateien (bis 1 GB pro Datei) in den Konverter." },
+            { name: "Bitrate einstellen", text: "Nutzen Sie 192 kbps (Standard) oder wählen Sie bis zu 320 kbps." },
             { name: "MP3 herunterladen", text: "Klicken Sie auf Konvertieren und laden Sie Ihre MP3-Dateien herunter." },
           ],
         }}
@@ -96,14 +96,14 @@ export default function GermanM4aToMp3Page() {
           M4A in MP3 umwandeln kostenlos
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Wandeln Sie iPhone Sprachmemos und iTunes M4A-Dateien in MP3 um. 100% Datenschutz in Ihrem Browser ohne Server-Upload.
+          Wandeln Sie iPhone-Sprachmemos und M4A-Dateien bis 1 GB lokal im Browser in MP3 um. Dateien werden nie hochgeladen.
         </p>
       </div>
 
       <DirectAnswer
-        title="Apple Sprachmemos in MP3 umwandeln ohne Cloud-Upload"
-        lead="BrowserConvert wandelt vertrauliche M4A-Sprachnotizen direkt im Arbeitsspeicher Ihres Geräts um."
-        body="Weil die Konvertierung mit WebAssembly lokal auf Ihrem Gerät erfolgt, gelangen Ihre persönlichen Sprachnotizen und geschäftlichen Memos niemals auf fremde Server. Schnell, diskret und sicher."
+        title="Apple Sprachmemos in MP3 umwandeln ohne Upload"
+        lead="BrowserConvert verarbeitet M4A-Sprachnotizen bis 1 GB lokal direkt in Ihrem Browser."
+        body="Weil die Konvertierung mit WebAssembly lokal auf Ihrem Gerät erfolgt, werden Ihre persönlichen Sprachnotizen und geschäftlichen Memos nie auf fremde Server hochgeladen."
         icon="music"
       />
 

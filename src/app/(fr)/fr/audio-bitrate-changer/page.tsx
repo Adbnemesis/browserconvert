@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Modifier le Débit Audio",
   description:
-    "Changer le débit binaire d'un fichier audio en ligne gratuitement. Réencodez vos pistes audio en 128k, 192k, 256k ou 320 kbps. 100% privé dans le navigateur.",
+    "Modifiez le débit audio gratuitement (64 à 320 kbps) en sortie MP3, M4A, AAC ou OGG. Traitement local dans votre navigateur, jamais téléversé.",
   alternates: {
     canonical: `${siteConfig.url}/fr/audio-bitrate-changer`,
     languages: getHreflangAlternates("/audio-bitrate-changer"),
   },
   openGraph: {
     title: "Modifier le Débit Audio",
-    description: "Réencodez vos fichiers audio aux débits standards directement dans votre navigateur.",
+    description: "Réencodez vos fichiers audio de 64 à 320 kbps en MP3, M4A, AAC ou OGG localement dans votre navigateur, sans téléversement.",
     url: `${siteConfig.url}/fr/audio-bitrate-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Modifier le Débit Audio",
-    description: "Réglez le débit binaire (kbps) de vos fichiers audio dans votre navigateur.",
+    description: "Ajustez le débit binaire (64 à 320 kbps) de vos fichiers audio en MP3, M4A, AAC ou OGG dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function FrenchAudioBitrateChangerPage() {
   const faqs = [
     {
-      q: "Quel débit binaire dois-je choisir pour mes fichiers MP3 ?",
-      a: "192 kbps offre le compromis optimal entre faible poids et haute qualité. Pour les morceaux exigeants, préférez 320 kbps.",
+      q: "Quel débit binaire dois-je choisir pour mes fichiers audio ?",
+      a: "L'outil propose 64, 96, 128, 160, 192, 256 et 320 kbps en sortie MP3, M4A, AAC ou OGG. Choisissez 64 à 128 kbps pour la voix, 160 ou 192 kbps pour un bon compromis en musique et 256 à 320 kbps depuis une source non compressée. Augmenter le débit d'un fichier déjà compressé ne restaure toutefois pas la qualité perdue.",
     },
     {
       q: "Mes fichiers sont-ils envoyés sur un serveur ?",
-      a: "Non. Le réencodage s'effectue intégralement en local avec WebAssembly dans votre navigateur.",
+      a: "Non. Le réencodage s'effectue localement dans votre navigateur via WebAssembly et vos fichiers ne sont jamais téléversés.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function FrenchAudioBitrateChangerPage() {
       <SeoSchema
         locale="fr"
         title="Modifier le Débit Audio en Ligne"
-        description="Ajustez le débit binaire de fichiers audio en 128k, 192k ou 320 kbps directement dans votre navigateur."
+        description="Ajustez le débit binaire de vos fichiers audio (64, 96, 128, 160, 192, 256 ou 320 kbps) en MP3, M4A, AAC ou OGG, localement dans votre navigateur."
         url="/fr/audio-bitrate-changer"
         breadcrumbs={[{ label: "Outils", href: "/fr" }, { label: "Modifier le Débit", href: "/fr/audio-bitrate-changer" }]}
         faqs={faqs}
@@ -58,7 +58,7 @@ export default function FrenchAudioBitrateChangerPage() {
           description: "Réglez le débit en trois étapes simples.",
           steps: [
             { name: "Sélectionnez le fichier", text: "Déposez votre fichier audio dans l'outil." },
-            { name: "Choisissez le débit", text: "Sélectionnez 128k, 192k, 256k ou 320 kbps." },
+            { name: "Choisissez le débit", text: "Sélectionnez 64, 96, 128, 160, 192, 256 ou 320 kbps et le format (MP3, M4A, AAC ou OGG)." },
             { name: "Téléchargez", text: "Cliquez sur Modifier et téléchargez votre fichier réencodé." },
           ],
         }}
@@ -80,14 +80,14 @@ export default function FrenchAudioBitrateChangerPage() {
           Modifier le Débit Audio en Ligne
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Réencodez vos fichiers audio aux débits standards (128k, 192k, 256k, 320k). 100% privé dans le navigateur.
+          Réencodez vos fichiers audio en 64, 96, 128, 160, 192, 256 ou 320 kbps (sortie MP3, M4A, AAC ou OGG). Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
         title="Régler le débit audio dans le navigateur sans téléversement"
         lead="BrowserConvert réencode les fichiers audio localement dans la mémoire vive de votre appareil."
-        body="Allégez vos fichiers pour les partager facilement ou maximisez la fidélité pour une restitution sonore sur chaîne hi-fi."
+        body="Réduisez le débit (64 à 160 kbps) pour alléger vos fichiers ou choisissez 192 à 320 kbps depuis une source sans perte en MP3, M4A, AAC ou OGG, sans envoyer vos fichiers sur un serveur."
         icon="sliders"
       />
 

@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Ajuster le Volume Audio",
   description:
-    "Augmenter ou baisser le volume de fichiers audio en ligne gratuitement. Amplifiez les enregistrements trop faibles. Dans le navigateur, sans envoi.",
+    "Augmentez ou baissez le volume audio de 10 % à 200 % gratuitement dans votre navigateur. Traitement local sur votre appareil, fichiers jamais téléversés.",
   alternates: {
     canonical: `${siteConfig.url}/fr/audio-volume-adjuster`,
     languages: getHreflangAlternates("/audio-volume-adjuster"),
   },
   openGraph: {
     title: "Ajuster le Volume Audio",
-    description: "Amplifiez le son de vos fichiers audio directement dans votre navigateur sans téléversement.",
+    description: "Ajustez le volume de vos fichiers audio de 10 % à 200 % directement dans votre navigateur, sans téléversement.",
     url: `${siteConfig.url}/fr/audio-volume-adjuster`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ajuster le Volume Audio",
-    description: "Augmentez le volume MP3 directement dans votre navigateur.",
+    description: "Augmentez ou réduisez le volume de vos fichiers audio (10 % à 200 %) localement dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,11 +36,11 @@ export default function FrenchAudioVolumeAdjusterPage() {
   const faqs = [
     {
       q: "Comment rendre un fichier audio plus fort ?",
-      a: "Sélectionnez votre fichier et réglez le curseur de volume au-dessus de 100% (ex. 150% ou 200%). Notre outil amplifie le signal de façon propre et sans saturation excessive.",
+      a: "Sélectionnez votre fichier puis choisissez un préréglage ou réglez le curseur (de 10 % à 200 %). L'outil applique un gain linéaire fixe, sans réglage automatique de niveau ni limiteur de crêtes : pousser trop haut un enregistrement déjà fort peut provoquer de l'écrêtage (saturation). Sur un audio modéré, essayez 125 % ou 150 % et vérifiez le résultat à l'écoute.",
     },
     {
       q: "Mes fichiers sont-ils envoyés sur un serveur ?",
-      a: "Non. L'ajustement du volume s'effectue intégralement dans votre navigateur via WebAssembly.",
+      a: "Non. L'ajustement du volume s'effectue localement dans votre navigateur via WebAssembly ; vos fichiers restent sur votre appareil et ne sont jamais téléversés.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function FrenchAudioVolumeAdjusterPage() {
       <SeoSchema
         locale="fr"
         title="Ajuster le Volume Audio en Ligne"
-        description="Amplifiez le son de vos fichiers audio directement dans votre navigateur en toute confidentialité."
+        description="Ajustez le volume de vos fichiers audio de 10 % à 200 % par gain linéaire localement dans votre navigateur, sans téléversement."
         url="/fr/audio-volume-adjuster"
         breadcrumbs={[{ label: "Outils", href: "/fr" }, { label: "Ajuster le Volume", href: "/fr/audio-volume-adjuster" }]}
         faqs={faqs}
@@ -58,8 +58,8 @@ export default function FrenchAudioVolumeAdjusterPage() {
           description: "Augmentez ou baissez le son en trois étapes simples.",
           steps: [
             { name: "Sélectionnez le fichier", text: "Déposez votre fichier audio dans l'outil." },
-            { name: "Réglez le volume", text: "Choisissez le niveau d'amplification souhaité." },
-            { name: "Sauvegardez", text: "Cliquez sur Appliquer et téléchargez votre fichier amplifié." },
+            { name: "Réglez le volume", text: "Choisissez un préréglage ou déplacez le curseur entre 10 % et 200 %." },
+            { name: "Sauvegardez", text: "Cliquez sur Appliquer et téléchargez votre fichier audio ajusté." },
           ],
         }}
       />
@@ -80,14 +80,14 @@ export default function FrenchAudioVolumeAdjusterPage() {
           Ajuster le Volume Audio en Ligne
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Amplifiez les enregistrements faibles ou atténuez les pistes trop fortes. 100% privé dans votre navigateur.
+          Augmentez les enregistrements faibles jusqu'à 200 % ou réduisez les pistes trop fortes jusqu'à 10 %. Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
-        title="Augmenter le volume audio en ligne sans perte de clarté"
-        lead="BrowserConvert normalise le signal audio localement dans la mémoire de votre appareil."
-        body="Rendez intelligibles des cours enregistrés, des réunions ou des messages vocaux trop faibles sans téléverser vos fichiers vers des tiers."
+        title="Augmenter ou baisser le volume audio dans le navigateur sans téléversement"
+        lead="BrowserConvert applique un gain linéaire (de 10 % à 200 %) localement dans la mémoire de votre appareil."
+        body="Rendez plus audibles des cours enregistrés, réunions ou messages vocaux trop faibles, ou baissez une piste trop forte sans envoyer vos fichiers sur un serveur. Comme aucun limiteur de crêtes n'est appliqué, un gain élevé sur un signal déjà fort peut saturer."
         icon="sliders"
       />
 

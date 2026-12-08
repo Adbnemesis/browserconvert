@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Couper Audio en Ligne",
   description:
-    "Couper et rogner des fichiers audio en ligne gratuitement. Découpez MP3, WAV, M4A et FLAC avec précision à la milliseconde. Dans votre navigateur, sans envoi.",
+    "Coupez et rognez des fichiers MP3, WAV, M4A et FLAC par pas de 0,5 s avec aperçu audio. Traitement local dans votre navigateur, jamais téléversé.",
   alternates: {
     canonical: `${siteConfig.url}/fr/audio-cutter`,
     languages: getHreflangAlternates("/audio-cutter"),
   },
   openGraph: {
     title: "Couper Audio en Ligne",
-    description: "Découpez vos pistes audio directement dans votre navigateur avec aperçu en temps réel sans serveur distant.",
+    description: "Découpez vos pistes audio par pas de 0,5 s avec aperçu de lecture directement dans votre navigateur, sans téléversement.",
     url: `${siteConfig.url}/fr/audio-cutter`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Couper Audio en Ligne",
-    description: "Découpez vos fichiers audio directement dans votre navigateur.",
+    description: "Découpez vos fichiers audio par pas de 0,5 s avec aperçu de lecture dans votre navigateur.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,15 +36,15 @@ export default function FrenchAudioCutterPage() {
   const faqs = [
     {
       q: "Comment fonctionne le découpage audio sans serveur distant ?",
-      a: "BrowserConvert découpe vos pistes directement dans la mémoire de votre navigateur. Lors de la sélection d'un fichier, le navigateur décode le flux audio et extrait les repères exacts localement sans aucun envoi vers le cloud.",
+      a: "Votre navigateur lit le fichier pour l'aperçu audio, et FFmpeg exécuté en WebAssembly découpe l'extrait par pas de 0,5 seconde directement dans la mémoire de votre appareil. Aucun fichier n'est envoyé sur un serveur.",
     },
     {
       q: "Puis-je découper de la musique depuis mon smartphone ?",
-      a: "Oui. L'interface tactile est entièrement optimisée pour iPhone, iPad et tous les téléphones Android.",
+      a: "Oui. L'outil fonctionne dans les navigateurs mobiles (Safari sur iOS, Chrome sur Android) avec des curseurs et champs numériques. Les fichiers longs peuvent toutefois prendre plus de temps sur un téléphone ancien.",
     },
     {
       q: "Quels formats audio peuvent être découpés ?",
-      a: "Vous pouvez rogner tous les formats courants tels que MP3, WAV, M4A, FLAC, OGG et AAC.",
+      a: "Vous pouvez rogner des fichiers MP3, WAV, M4A, FLAC, OGG et AAC. Les fichiers WAV et M4A sont enregistrés dans le même format, et les autres en MP3. L'extrait est réencodé : ce n'est pas une coupe sans perte pour les formats compressés comme le MP3 ou le M4A (seul le WAV reste non compressé).",
     },
   ];
 
@@ -53,7 +53,7 @@ export default function FrenchAudioCutterPage() {
       <SeoSchema
         locale="fr"
         title="Couper Audio en Ligne Gratuit"
-        description="Découpez des fichiers audio MP3, WAV et M4A avec une précision absolue directement dans votre navigateur."
+        description="Découpez des fichiers audio MP3, WAV, M4A et FLAC par pas de 0,5 s avec aperçu de lecture dans votre navigateur, sans téléversement."
         url="/fr/audio-cutter"
         breadcrumbs={[{ label: "Outils", href: "/fr" }, { label: "Couper Audio", href: "/fr/audio-cutter" }]}
         faqs={faqs}
@@ -61,9 +61,9 @@ export default function FrenchAudioCutterPage() {
           name: "Comment couper un fichier audio en ligne",
           description: "Découpez votre audio en trois étapes simples.",
           steps: [
-            { name: "Sélectionnez le fichier", text: "Déposez votre fichier audio MP3, WAV ou M4A." },
-            { name: "Définissez début et fin", text: "Ajustez les curseurs ou indiquez les secondes précises." },
-            { name: "Découpez & Téléchargez", text: "Cliquez sur Rogner et téléchargez votre extrait instantanément." },
+            { name: "Sélectionnez le fichier", text: "Déposez votre fichier audio MP3, WAV, M4A, FLAC ou OGG." },
+            { name: "Définissez début et fin", text: "Réglez le début et la fin par pas de 0,5 seconde et écoutez l'aperçu de lecture." },
+            { name: "Découpez & Téléchargez", text: "Cliquez sur Rogner pour réencoder l'extrait localement, puis téléchargez-le." },
           ],
         }}
       />
@@ -84,14 +84,14 @@ export default function FrenchAudioCutterPage() {
           Couper Audio en Ligne Gratuit
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Découpez vos pistes MP3, WAV, M4A et FLAC avec une précision à la milliseconde. 100% privé sur votre appareil.
+          Découpez vos pistes MP3, WAV, M4A et FLAC par pas de 0,5 seconde avec aperçu de lecture. Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
         title="Découper des fichiers audio dans le navigateur sans téléversement"
-        lead="BrowserConvert rogne les pistes audio localement via les API audio natives de votre navigateur."
-        body="Contrairement aux éditeurs classiques qui imposent de téléverser vos fichiers sur des serveurs lents, cet outil fonctionne intégralement dans la mémoire vive de votre appareil. Vos enregistrements privés restent strictement protégés."
+        lead="BrowserConvert découpe et réencode votre extrait audio par pas de 0,5 seconde avec FFmpeg dans votre navigateur."
+        body="Écoutez l'aperçu de lecture pour vérifier votre sélection avant d'exporter l'extrait. Tout le traitement se fait localement dans la mémoire de votre appareil, sans envoyer votre fichier sur un serveur."
         icon="sliders"
       />
 

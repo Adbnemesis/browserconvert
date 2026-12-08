@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: page.keywords,
     alternates: { canonical: url },
     openGraph: {
       title: `${page.metaTitle} | ${siteConfig.name}`,

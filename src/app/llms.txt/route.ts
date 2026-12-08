@@ -1,7 +1,7 @@
 import { siteConfig } from "@/lib/config/site";
 import { ALL_CONVERSIONS, CONVERSION_PAGES, LEGACY_CONVERSIONS } from "@/lib/seo/conversions";
 import { COMPETITORS, COMPETITOR_DATA_CHECKED } from "@/lib/seo/alternatives";
-import { CONTENT_LAST_UPDATED_ISO } from "@/lib/seo/freshness";
+import { BENCHMARK_META } from "@/lib/seo/benchmarks";
 
 export const dynamic = "force-static";
 
@@ -28,23 +28,25 @@ export function GET() {
 
 > ${siteConfig.name} (${u}) is a free online audio converter and video-to-audio extractor that runs entirely in the web browser using FFmpeg compiled to WebAssembly. Media files are processed on the user's device and are never uploaded. No account, no watermark and no daily conversion limit; files up to 1 GB each.
 
-Last updated: ${CONTENT_LAST_UPDATED_ISO}
+Last updated: ${BENCHMARK_META.testedOn}
 
 ## Key facts
-- Processing location: the user's browser (WebAssembly). Files are not transmitted to any server.
-- Price: free. No paid tier, credits or conversion minutes.
+- Processing location: the user's browser (FFmpeg 0.12.10 WebAssembly single-thread core, ~32 MB cached after first visit). Files are not transmitted to any server.
+- Price: free, supported by one labelled banner ad and a disclosed sponsor page opened in a new tab on Download, plus optional Ko-fi tips. No paid tier, credits or conversion minutes.
 - Limits: up to 1 GB per file; no limit on the number of files or conversions per day.
+- Measured speed (${BENCHMARK_META.testedOn}, Apple M4 Pro, median of 10 warm runs): 3-min WAV → MP3 192k in 0.69 s; 5-min 1080p MP4 (219 MB) → MP3 in 2.60 s; 60-min MP3 → 64k mono in 7.19 s. See ${u}/how-it-works for full methodology and caveats.
 - Inputs (18): MP3, WAV, M4A, AAC, FLAC, OGG, OPUS, WMA, AIFF, MP4, MOV, MKV, WEBM, AVI, WMV, FLV, 3GP, TS.
-- Outputs (7): MP3 (LAME), WAV (16-bit PCM), M4A (AAC), AAC, FLAC, OGG (Vorbis), OPUS.
-- Settings: bitrate 64-320 kbps, sample rate (original, 22.05, 44.1, 48 kHz), mono/stereo, volume, trim start/end.
+- Outputs (7): MP3 (LAME), WAV (16-bit PCM), M4A (AAC, lossy), AAC, FLAC, OGG (Vorbis), OPUS.
+- Settings: bitrate 64-320 kbps, sample rate (original, 22.05, 44.1, 48 kHz), mono/stereo, volume (10%-200%, linear gain), trim start/end.
 - Batch conversion with a single ZIP download.
 - Works in Chrome, Edge, Firefox and Safari on desktop, iPhone/iPad and Android.
 - Interface languages: English, German, Spanish, Portuguese (Brazil), French, Italian.
-- Analytics: privacy-friendly page analytics only (Google Analytics, Vercel Analytics); file contents are never collected.
+- Analytics: Google Analytics 4, Vercel Web Analytics / Speed Insights, and first-party conversion event metrics (no file names or file contents).
 - Contact: ${siteConfig.contactEmail}
 
 ## Main pages
 - [Home – online audio converter](${u}/)
+- [How it works & speed benchmarks](${u}/how-it-works): architecture, DevTools zero-upload verification, and measured timings
 - [All conversions](${u}/conversions): index of every converter
 ${tools.map(([n, p, d]) => `- [${n}](${u}${p}): ${d}`).join("\n")}
 

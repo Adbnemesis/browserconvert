@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertire MOV in MP3 Online Gratis",
-  description: "Converti QuickTime MOV in MP3 online gratis. Estrai l'audio da video iPhone e registrazioni Mac direttamente nel browser. 100% privato.",
+  description: "Converti QuickTime MOV in MP3 gratis nel browser. Estrai l'audio da video iPhone e registrazioni Mac (fino a 1 GB per file). Nessun caricamento.",
   alternates: {
     canonical: `${siteConfig.url}/it/mov-to-mp3`,
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
     title: "Convertire MOV in MP3 Online Gratis",
-    description: "Converti QuickTime MOV in MP3 online gratis. Estrai l'audio da video iPhone e registrazioni Mac direttamente nel browser. 100% privato.",
+    description: "Converti QuickTime MOV in MP3 gratis nel browser. Estrai l'audio da video iPhone e registrazioni Mac (fino a 1 GB per file). Nessun caricamento.",
     url: `${siteConfig.url}/it/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertire MOV in MP3 Online Gratis",
-    description: "Converti QuickTime MOV in MP3 online gratis. Estrai l'audio da video iPhone e registrazioni Mac direttamente nel browser. 100% privato.",
+    description: "Converti QuickTime MOV in MP3 gratis nel browser. Estrai l'audio da video iPhone e registrazioni Mac (fino a 1 GB per file). Nessun caricamento.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,33 +36,33 @@ export default function IT_mov_to_mp3_Page() {
   const faqs = [
     {
         "q": "Posso estrarre l'audio da video pesanti in 4K?",
-        "a": "Sì. BrowserConvert estrae solo il flusso audio e ignora i dati video, elaborando file di grandi dimensioni in pochi secondi."
+        "a": "Sì, fino al limite di 1 GB per file. BrowserConvert salta il flusso video ed elabora solo l'audio, risultando molto più veloce di una conversione video completa. Tieni presente che i video 4K o ProRes raggiungono rapidamente 1 GB, quindi le clip molto lunghe potrebbero dover essere tagliate prima."
     },
     {
         "q": "Perché convertire MOV in MP3?",
-        "a": "I video MOV possono pesare svariati gigabyte. Se ti serve solo l'audio, il formato MP3 riduce il peso a pochi megabyte."
+        "a": "I video MOV di iPhone e Mac occupano molto spazio e non sono sempre leggibili da autoradio o lettori non Apple. Se ti serve solo l'audio, l'MP3 è un formato lossy che occupa circa 1,4 MB al minuto a 192 kbps (dove la maggior parte delle persone non nota differenze all'ascolto) e funziona su quasi ogni dispositivo."
     },
     {
         "q": "I miei video privati vengono caricati online?",
-        "a": "No, i file video non lasciano mai il tuo browser e vengono elaborati localmente con WebAssembly."
+        "a": "No, i file video vengono elaborati localmente nel tuo browser tramite WebAssembly e non vengono mai caricati su alcun server."
     }
 ];
 
   const comparisonRows = [
     {
         "feature": "Contenuto",
-        "sourceValue": "Video 4K/HD + Flusso audio",
-        "targetValue": "Pura traccia audio MP3"
+        "sourceValue": "Video QuickTime + Audio (in genere AAC o PCM)",
+        "targetValue": "Solo traccia audio MP3 (lossy)"
     },
     {
-        "feature": "Dimensioni (5 min)",
-        "sourceValue": "500 MB – 2 GB+",
-        "targetValue": "5 MB – 10 MB (98% risparmio)"
+        "feature": "Dimensioni tipiche",
+        "sourceValue": "Centinaia di MB (soprattutto video; limite 1 GB)",
+        "targetValue": "Circa 1–2,4 MB/min (128–320 kbps)"
     },
     {
-        "feature": "Sicurezza",
-        "sourceValue": "Zero upload verso server",
-        "targetValue": "Elaborazione locale nel browser"
+        "feature": "Compatibilità",
+        "sourceValue": "Spesso non supportato su vecchie autoradio",
+        "targetValue": "Quasi tutti i dispositivi e lettori audio"
     }
 ];
 
@@ -71,7 +71,7 @@ export default function IT_mov_to_mp3_Page() {
       <SeoSchema
         locale="it"
         title="Convertire MOV in MP3 Online Gratis - Estrarre Audio da Video MOV"
-        description="Converti QuickTime MOV in MP3 online gratis. Estrai l'audio da video iPhone e registrazioni Mac direttamente nel browser. 100% privato."
+        description="Converti QuickTime MOV in MP3 gratis nel browser. Estrai l'audio da video iPhone e registrazioni Mac (fino a 1 GB per file). Nessun caricamento."
         url="/it/mov-to-mp3"
         breadcrumbs={[
           { label: "Convertitore", href: "/it" },
@@ -96,13 +96,13 @@ export default function IT_mov_to_mp3_Page() {
           Convertire MOV in MP3 Online Gratis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Estrai tracce audio MP3 ad alta fedeltà dai tuoi video iPhone QuickTime MOV. Riduci le dimensioni del 98% con massima riservatezza.
+          Estrai la traccia audio in MP3 dai tuoi video QuickTime MOV di iPhone e Mac (fino a 1 GB per file). Elaborazione locale nel browser, senza caricamenti.
         </p>
       </div>
 
       <DirectAnswer
         question="Come estrarre l'audio da un video QuickTime MOV su iPhone o Mac?"
-        answer="Trascina il video MOV su BrowserConvert. Il motore locale estrae la traccia sonora e la converte in MP3 a 320 kbps istantaneamente sul tuo dispositivo."
+        answer="Trascina il file MOV (fino a 1 GB) su BrowserConvert. FFmpeg in WebAssembly estrae solo la traccia audio e la converte in MP3 (192 kbps predefinito, fino a 320 kbps) direttamente sul tuo dispositivo, senza caricare il video su alcun server."
       />
 
       <div className="relative">

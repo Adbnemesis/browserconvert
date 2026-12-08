@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "MP3 in WAV umwandeln",
-  description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
+  description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Dateien bis 1 GB lokal im Browser in 16-Bit-PCM-WAV für DAWs und Schnitt – ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
     title: "MP3 in WAV umwandeln",
-    description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
+    description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Dateien bis 1 GB lokal im Browser in 16-Bit-PCM-WAV für DAWs und Schnitt – ohne Upload.",
     url: `${siteConfig.url}/de/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MP3 in WAV umwandeln",
-    description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser.",
+    description: "MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Dateien bis 1 GB lokal im Browser in 16-Bit-PCM-WAV für DAWs und Schnitt – ohne Upload.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,15 +36,15 @@ export default function DE_mp3_to_wav_Page() {
   const faqs = [
     {
         "q": "Verbessert die Umwandlung von MP3 in WAV die Tonqualität?",
-        "a": "Nein, verloren gegangene Frequenzen der MP3 können nicht wiederhergestellt werden. WAV bietet jedoch die ideale Arbeitsgrundlage für DAWs und Schnittsoftware."
+        "a": "Nein. Durch MP3-Kompression verlorene Informationen können nicht wiederhergestellt werden. Zudem wächst die Dateigröße stark: Unkomprimiertes Stereo-WAV (44,1 kHz, 16 Bit) belegt rund 10,6 MB pro Minute – eine 5 MB große 128-kbps-MP3 wird zu etwa 55 MB WAV."
     },
     {
         "q": "Welche Spezifikationen hat die erzeugte WAV-Datei?",
-        "a": "BrowserConvert erzeugt standardmäßige 16-Bit PCM WAV-Audiodateien mit 44.1 kHz Samplerate."
+        "a": "BrowserConvert erzeugt unkomprimierte 16-Bit-PCM-WAV-Dateien und behält dabei die ursprüngliche Abtastrate (Sample Rate) bei, sofern Sie in den Einstellungen keinen anderen Wert wählen."
     },
     {
         "q": "Verlassen meine Audiodateien das Gerät?",
-        "a": "Nein. Alles wird zu 100% lokal im Webbrowser dekodiert."
+        "a": "Nein. Dateien bis zu 1 GB pro Datei werden lokal im Webbrowser über WebAssembly dekodiert und nie auf einen Server hochgeladen."
     }
 ];
 
@@ -52,17 +52,17 @@ export default function DE_mp3_to_wav_Page() {
     {
         "feature": "Audiokomprimierung",
         "sourceValue": "Verlustbehaftet (MPEG-1 Layer III)",
-        "targetValue": "Unkomprimiertes Linear PCM"
+        "targetValue": "Unkomprimiertes 16-Bit-Linear-PCM"
+    },
+    {
+        "feature": "Dateigröße (Beispiel)",
+        "sourceValue": "ca. 5 MB (128 kbps MP3)",
+        "targetValue": "ca. 55 MB (~10,6 MB/Min. bei 44,1 kHz Stereo)"
     },
     {
         "feature": "Einsatzgebiet",
-        "sourceValue": "Wiedergabe auf Handys und Web",
+        "sourceValue": "Wiedergabe auf Handys und im Web",
         "targetValue": "DAWs, Sampler, Schnittprogramme"
-    },
-    {
-        "feature": "CPU-Last beim Schnitt",
-        "sourceValue": "Muss ständig dekodiert werden",
-        "targetValue": "Sofortige Wellenformanzeige"
     }
 ];
 
@@ -70,8 +70,8 @@ export default function DE_mp3_to_wav_Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="de"
-        title="MP3 in WAV umwandeln - Kostenlos MP3 in unkomprimiertes WAV konvertieren"
-        description="MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Audiodateien in 16-Bit PCM WAV für DAWs und Schnittprogramme. 100% lokal im Browser."
+        title="MP3 in WAV umwandeln – MP3 in unkomprimiertes 16-Bit-WAV konvertieren"
+        description="MP3 in WAV kostenlos online umwandeln. Dekomprimieren Sie MP3-Dateien bis 1 GB lokal im Browser in 16-Bit-PCM-WAV für DAWs und Schnitt – ohne Upload."
         url="/de/mp3-to-wav"
         breadcrumbs={[
           { label: "Konverter", href: "/de" },
@@ -96,13 +96,13 @@ export default function DE_mp3_to_wav_Page() {
           MP3 in WAV kostenlos online umwandeln
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Dekomprimieren Sie MP3-Dateien in unkomprimiertes 16-Bit PCM WAV. Perfekt für Audio-Editoren, Musikproduktion und DJ-Equipment.
+          Dekomprimieren Sie MP3-Dateien bis 1 GB lokal im Browser in unkomprimiertes 16-Bit-PCM-WAV mit ursprünglicher Abtastrate – ohne Server-Upload.
         </p>
       </div>
 
       <DirectAnswer
         question="Warum sollte man MP3 in WAV umwandeln?"
-        answer="DAWs, DJ-Pulte und Videoschnittprogramme verarbeiten unkomprimiertes WAV ohne CPU-Dekodierlast. Die Umwandlung in WAV verhindert zudem wiederholte Qualitätsverluste bei mehrmaligem Bearbeiten."
+        answer="WAV kann verlorene MP3-Qualität nicht wiederherstellen, bietet aber unkomprimiertes 16-Bit-PCM für DAWs, DJ-Software und Videoschnitt – so vermeiden Sie weitere verlustbehaftete Neukodierungen bei der Bearbeitung."
       />
 
       <div className="relative">

@@ -10,16 +10,16 @@ import { FileAudio, HelpCircle } from "lucide-react";
 import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Kostenloser Online Audio Konverter",
+  title: "Kostenloser Online-Audio-Konverter",
   description:
-    "Kostenloser Online-Audio-Konverter. Konvertieren Sie zwischen MP3, WAV, M4A, FLAC, AAC, OGG und OPUS mit anpassbaren Bitraten. 100% Datenschutz in Ihrem Browser.",
+    "Kostenloser Online-Audio-Konverter für Dateien bis 1 GB. Wandeln Sie MP3, WAV, M4A, FLAC, AAC, OGG und OPUS lokal im Browser um – ganz ohne Upload.",
   alternates: {
     canonical: `${siteConfig.url}/de/audio-converter`,
     languages: getHreflangAlternates("/audio-converter"),
   },
   openGraph: {
-    title: "Kostenloser Online Audio Konverter",
-    description: "Konvertieren Sie alle gängigen Audioformate direkt in Ihrem Browser mit maximalem Datenschutz.",
+    title: "Kostenloser Online-Audio-Konverter",
+    description: "MP3, WAV, M4A, FLAC, AAC, OGG und OPUS bis 1 GB lokal im Browser umwandeln – ohne Server-Upload.",
     url: `${siteConfig.url}/de/audio-converter`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "de_DE",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Audio Konverter Online",
-    description: "Audiodateien direkt im Browser umwandeln ohne Server-Upload.",
+    description: "Audiodateien bis 1 GB lokal im Browser umwandeln – Dateien werden nie hochgeladen.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,19 +36,19 @@ export default function GermanAudioConverterPage() {
   const faqs = [
     {
       q: "Welche Audioformate kann ich umwandeln?",
-      a: "BrowserConvert unterstützt Konvertierungen zwischen MP3, WAV, M4A, AAC, FLAC, OGG und OPUS. Zudem können AIFF, WMA und viele weitere Formate importiert werden.",
+      a: "BrowserConvert unterstützt als Ausgabe MP3, WAV, M4A, AAC, FLAC, OGG und OPUS. Als Eingabe werden außerdem AIFF, WMA und gängige Videodateien (bis 1 GB pro Datei) akzeptiert.",
     },
     {
       q: "Wie wähle ich das beste Audioformat aus?",
-      a: "Wählen Sie MP3 für universelle Kompatibilität mit allen Geräten, WAV für unkomprimierte Musikproduktion, M4A für Apple-Geräte und FLAC für verlustfreie Archivierung bei geringerer Dateigröße.",
+      a: "Wählen Sie MP3 für Kompatibilität mit nahezu jedem Gerät, WAV für unkomprimierte Audiobearbeitung, M4A für Apple-Geräte und FLAC für verlustfreie Archivierung bei geringerer Dateigröße.",
     },
     {
       q: "Geht bei der Konvertierung Audioqualität verloren?",
-      a: "Die Konvertierung von verlustfreien Formaten (wie WAV oder FLAC) in eine hochwertige MP3 (320 kbps) bewahrt eine Klangqualität, die vom Original kaum zu unterscheiden ist.",
+      a: "Beim Konvertieren in verlustbehaftete Formate wie MP3, AAC, OGG oder OPUS gehen stets Daten verloren; bei 192–320 kbps hören die meisten Menschen jedoch keinen Unterschied. Für verlustfreie Ergebnisse wählen Sie WAV oder FLAC.",
     },
     {
       q: "Kann ich mehrere Dateien gleichzeitig konvertieren?",
-      a: "Ja. Sie können beliebig viele Dateien hinzufügen. Der Konverter verarbeitet sie nacheinander und ermöglicht den Download einzeln oder gebündelt als ZIP-Datei.",
+      a: "Ja. Sie können mehrere Dateien (jeweils bis zu 1 GB) hinzufügen. Der Konverter verarbeitet sie nacheinander lokal im Browser und bietet den Download einzeln oder als ZIP-Datei an.",
     },
   ];
 
@@ -56,8 +56,8 @@ export default function GermanAudioConverterPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         locale="de"
-        title="Kostenloser Online Audio Konverter"
-        description="Konvertieren Sie zwischen MP3, WAV, M4A, FLAC, AAC und OGG mit 100% lokaler Verarbeitung."
+        title="Kostenloser Online-Audio-Konverter"
+        description="Konvertieren Sie MP3, WAV, M4A, FLAC, AAC, OGG und OPUS bis 1 GB lokal im Browser – ohne Upload."
         url="/de/audio-converter"
         breadcrumbs={[{ label: "Startseite", href: "/de" }, { label: "Audio Konverter", href: "/de/audio-converter" }]}
         faqs={faqs}
@@ -65,8 +65,8 @@ export default function GermanAudioConverterPage() {
           name: "So konvertieren Sie Audiodateien online",
           description: "Konvertieren Sie jede Audiodatei in drei einfachen Schritten.",
           steps: [
-            { name: "Audiodateien auswählen", text: "Ziehen Sie Ihre Musik oder Audiodateien in den Konverter." },
-            { name: "Format wählen", text: "Wählen Sie MP3, WAV, M4A, FLAC, AAC oder OGG als Zielformat." },
+            { name: "Audiodateien auswählen", text: "Ziehen Sie Ihre Audiodateien (bis 1 GB pro Datei) in den Konverter." },
+            { name: "Format wählen", text: "Wählen Sie MP3, WAV, M4A, FLAC, AAC, OGG oder OPUS als Zielformat." },
             { name: "Herunterladen", text: "Klicken Sie auf Konvertieren und laden Sie das Ergebnis herunter." },
           ],
         }}
@@ -85,17 +85,17 @@ export default function GermanAudioConverterPage() {
           <span>Universelle Audiokonvertierung</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
-          Kostenloser Online Audio Konverter
+          Kostenloser Online-Audio-Konverter
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Konvertieren Sie MP3, WAV, M4A, FLAC, AAC, OGG und OPUS direkt im Browser. 100% vertraulich, schnell und ohne Registrierung.
+          Konvertieren Sie MP3, WAV, M4A, FLAC, AAC, OGG und OPUS (bis 1 GB pro Datei) lokal im Browser. Dateien werden nie hochgeladen, keine Anmeldung nötig.
         </p>
       </div>
 
       <DirectAnswer
-        title="100% vertrauliche Audiokonvertierung in Ihrem Browser"
-        lead="BrowserConvert verarbeitet alle Audiospuren lokal im Arbeitsspeicher Ihres Geräts."
-        body="Im Gegensatz zu klassischen Cloud-Diensten, die Ihre Musik oder Sprachaufnahmen auf Server hochladen, garantiert unsere WebAssembly-Engine, dass keine Daten Ihr Gerät verlassen."
+        title="Lokale Audiokonvertierung direkt in Ihrem Browser"
+        lead="BrowserConvert verarbeitet alle Audiospuren bis 1 GB lokal direkt auf Ihrem Gerät."
+        body="Anders als Cloud-Dienste, die Musik oder Sprachaufnahmen auf fremde Server hochladen, arbeitet unsere WebAssembly-Engine direkt in Ihrem Browser – Ihre Dateien werden nie hochgeladen."
         icon="shield"
       />
 

@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Compresor de Audio Online",
   description:
-    "Comprime archivos de audio online gratis. Reduce el tamaño de MP3, WAV, FLAC y M4A hasta un 85% sin perder claridad. 100% privado en tu navegador.",
+    "Comprime archivos de audio online gratis a MP3, OPUS o M4A en 64, 96, 128 o 160 kbps. Procesa audios de hasta 1 GB localmente en tu navegador, sin subirlos.",
   alternates: {
     canonical: `${siteConfig.url}/es/audio-compressor`,
     languages: getHreflangAlternates("/audio-compressor"),
   },
   openGraph: {
     title: "Compresor de Audio Online",
-    description: "Comprime archivos MP3, WAV y FLAC directamente en tu navegador con total privacidad.",
+    description: "Reduce el peso de archivos MP3, WAV, FLAC y M4A en 64, 96, 128 o 160 kbps (MP3, OPUS o M4A) localmente en tu navegador.",
     url: `${siteConfig.url}/es/audio-compressor`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Compresor de Audio Online",
-    description: "Reduce el tamaño de tus archivos de audio sin subir datos a servidores.",
+    description: "Comprime archivos de audio a MP3, OPUS o M4A localmente en tu navegador, sin subir datos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,11 +37,11 @@ export default function SpanishAudioCompressorPage() {
   const faqs = [
     {
       q: "¿Cómo funciona la compresión de audio en BrowserConvert?",
-      a: "El compresor recodifica archivos pesados o sin compresión a códecs eficientes como MP3 o AAC con bitrates optimizados (como 128 kbps o 96 kbps), reduciendo el peso entre 50% y 85%.",
+      a: "El compresor vuelve a codificar tu audio (hasta 1 GB por archivo) en MP3, OPUS o M4A usando cuatro niveles predefinidos: 64, 96, 128 o 160 kbps. Conserva los canales originales (no mezcla a mono) y procesa todo localmente en tu navegador.",
     },
     {
-      q: "¿La compresión hará que el audio suene mal o robótico?",
-      a: "No. Al usar algoritmos psicoacústicos modernos, la voz y la música retienen excelente claridad eliminando únicamente frecuencias redundantes inaudibles.",
+      q: "¿La compresión afectará a la calidad del audio?",
+      a: "Sí, comprimir implica recodificar con pérdida para reducir tamaño. Para música, 128 o 160 kbps suele mantener buena calidad, mientras que a 64 kbps la música puede sonar más apagada o con menos detalle. Los ajustes de 64 y 96 kbps resultan más adecuados para voz y podcasts.",
     },
     {
       q: "¿Puedo comprimir audio para enviarlo por correo o WhatsApp?",
@@ -54,7 +54,7 @@ export default function SpanishAudioCompressorPage() {
       <SeoSchema
         locale="es"
         title="Compresor de Audio Online Gratis"
-        description="Reduce el tamaño de archivos MP3, WAV y FLAC hasta un 85% con compresión local en el navegador."
+        description="Comprime archivos MP3, WAV, FLAC y M4A a 64, 96, 128 o 160 kbps en MP3, OPUS o M4A localmente en tu navegador."
         url="/es/audio-compressor"
         breadcrumbs={[{ label: "Herramientas", href: "/es" }, { label: "Compresor de Audio", href: "/es/audio-compressor" }]}
         faqs={faqs}
@@ -63,7 +63,7 @@ export default function SpanishAudioCompressorPage() {
           description: "Reduce el peso de cualquier audio en tres simples pasos.",
           steps: [
             { name: "Selecciona el Archivo", text: "Elige o arrastra un archivo de audio pesado." },
-            { name: "Selecciona el Nivel de Compresión", text: "Elige entre calidad Alta, Media o Ligera." },
+            { name: "Selecciona el Nivel de Compresión", text: "Elige entre 64, 96, 128 o 160 kbps y el formato de salida (MP3, OPUS o M4A)." },
             { name: "Descarga el Audio", text: "Haz clic en Comprimir y descarga tu archivo ligero." },
           ],
         }}
@@ -85,14 +85,14 @@ export default function SpanishAudioCompressorPage() {
           Compresor de Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Comprime archivos MP3, WAV, FLAC y M4A hasta un 85% más ligeros. 100% privado en tu navegador.
+          Reduce el tamaño de archivos WAV, FLAC, MP3 y M4A (hasta 1 GB) con niveles de 64, 96, 128 o 160 kbps en MP3, OPUS o M4A. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
-        title="Cómo Reducir el Tamaño de Archivos de Audio Sin Perder Calidad"
-        lead="BrowserConvert optimiza la tasa de bits y el muestreo directamente en tu navegador."
-        body="A diferencia de otros servicios que suben archivos a la nube, nuestro compresor ejecuta libmp3lame en WebAssembly dentro de tu computadora. Máxima velocidad y privacidad garantizada."
+        title="Cómo Reducir el Tamaño de Archivos de Audio en el Navegador"
+        lead="BrowserConvert recodifica tu audio a un bitrate más bajo (64, 96, 128 o 160 kbps) directamente en tu navegador."
+        body="El compresor opera localmente mediante WebAssembly y exporta en MP3, OPUS o M4A sin convertir los canales a mono. Tus archivos (hasta 1 GB) nunca se suben a servidores externos."
         icon="sliders"
       />
 

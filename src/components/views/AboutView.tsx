@@ -99,6 +99,32 @@ export function AboutView({ locale = "en" }: AboutViewProps) {
         </ul>
       </section>
 
+      {/* Who runs it, how it is funded, how it is tested (transparency: who / how / why) */}
+      <section className="space-y-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121215] p-6 sm:p-8 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-100">{content.whoTitle}</h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">{content.whoP1}</p>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">{content.whoP2}</p>
+      </section>
+
+      <section className="space-y-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121215] p-6 sm:p-8 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-100">{content.moneyTitle}</h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">{content.moneyP1}</p>
+        <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400">
+          <li>{content.moneyLi1}</li>
+          <li>{content.moneyLi2}</li>
+          <li>{content.moneyLi3}</li>
+        </ul>
+      </section>
+
+      <section className="space-y-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121215] p-6 sm:p-8 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-100">{content.testTitle}</h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">{content.testP1}</p>
+        <Link href="/how-it-works" className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700">
+          <span>{content.testLink}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </section>
+
       {/* Navigation Links */}
       <div className="pt-4 flex flex-wrap gap-4 text-xs font-semibold text-brand-600 dark:text-brand-400">
         <Link href={getLocalizedPath(locale, "/audio-converter")} className="inline-flex items-center gap-1 hover:text-brand-700">
@@ -142,12 +168,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "Unsere Grundsätze",
         p1Title: "Keine Registrierung:",
         p1Desc: "Wir fordern niemals E-Mail-Adressen, Passwörter oder Zahlungsdaten, um Audiodateien zu konvertieren.",
-        p2Title: "Keine irreführende Werbung:",
-        p2Desc: "Keine Fake-Download-Buttons, keine Pop-ups und keine aggressiven Weiterleitungen.",
+        p2Title: "Ehrliche Werbung:",
+        p2Desc: "Ein gekennzeichnetes Werbebanner sowie eine Sponsorenseite, die sich beim Klick auf „Herunterladen“ in einem neuen Tab öffnet – darauf weisen wir direkt neben dem Button hin. Keine Fake-Download-Buttons, keine falschen Virenwarnungen und keine blockierten Downloads.",
         p3Title: "Ethisches Werkzeug:",
         p3Desc: "Fokus auf die Konvertierung eigener Mediendateien unter Wahrung von Urheberrechten.",
         linkConverter: "Audio-Konverter entdecken",
         linkGuide: "Format-Ratgeber lesen",
+        whoTitle: "Wer hinter BrowserConvert steht",
+        whoP1: "BrowserConvert wird von einem einzelnen unabhängigen Entwickler gebaut und betreut, der unter dem Namen BrowserConvert statt unter seinem eigenen Namen veröffentlicht. Dahinter stehen weder ein Unternehmen noch Investoren oder ein Geschäft mit Daten. Sie erreichen den Entwickler direkt unter contact@browserconvert.net – jede Nachricht wird gelesen.",
+        whoP2: "Die Seite entstand als persönliches Werkzeug, um Sprachmemos und Bildschirmaufnahmen umzuwandeln, ohne sie irgendwo hochzuladen. Manche Seitentexte werden mithilfe von KI-Schreibwerkzeugen entworfen; jede Einstellung, jedes Limit und jede Aussage wird anschließend mit dem tatsächlichen Verhalten des Konverters abgeglichen, und der Konverter selbst wird vor jedem Release mit echten Dateien getestet.",
+        moneyTitle: "Wie sich BrowserConvert finanziert",
+        moneyP1: "Der Betrieb der Seite kostet Geld (Domain, Hosting und Bandbreite für die 32 MB große Konvertierungs-Engine). Kostenlos bleibt sie durch:",
+        moneyLi1: "Ein Werbebanner unter dem Konverter, deutlich als „Sponsored“ gekennzeichnet.",
+        moneyLi2: "Eine Sponsorenseite, die sich beim Klick auf „Herunterladen“ in einem neuen Tab öffnet. Darauf weisen wir neben jedem Download-Button hin, und Ihre Datei wird trotzdem ganz normal heruntergeladen.",
+        moneyLi3: "Freiwillige Spenden über Ko-fi. Es gibt kein Bezahlmodell und keine gesperrten Funktionen.",
+        testTitle: "Wie wir testen",
+        testP1: "Jedes Release wird mit einer automatisierten Testsuite geprüft, die echte Audio- und Videodateien in Chrome konvertiert – inklusive eines Tests, der bestätigt, dass keine Dateidaten den Browser verlassen. Außerdem veröffentlichen wir gemessene Konvertierungszeiten, damit Sie wissen, was Sie auf einem typischen Laptop erwarten können.",
+        testLink: "Funktionsweise und Benchmark-Ergebnisse ansehen",
         linkPrivacy: "Datenschutzerklärung lesen",
       };
     case "es":
@@ -172,12 +209,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "Nuestros Principios Fundamentales",
         p1Title: "Sin Registro:",
         p1Desc: "Nunca te pediremos correo electrónico, contraseñas ni datos bancarios para convertir tus archivos.",
-        p2Title: "Sin Trampas ni Botones Falsos:",
-        p2Desc: "No colocamos publicidad engañosa, botones falsos de descarga ni ventanas emergentes intrusivas.",
+        p2Title: "Publicidad honesta:",
+        p2Desc: "Un banner identificado como anuncio y una página de patrocinador que se abre en una pestaña nueva al pulsar Descargar, algo que indicamos junto al botón. Sin botones de descarga falsos, sin falsas alertas de virus y sin descargas bloqueadas.",
         p3Title: "Herramienta Ética:",
         p3Desc: "Nos enfocamos estrictamente en la conversión de archivos de propiedad del usuario con total respeto a la privacidad.",
         linkConverter: "Explorar Convertidor de Audio",
         linkGuide: "Leer Guía de Formatos",
+        whoTitle: "Quién está detrás de BrowserConvert",
+        whoP1: "BrowserConvert lo desarrolla y mantiene un único desarrollador independiente que publica bajo el nombre BrowserConvert en lugar de su nombre personal. No hay ninguna empresa, inversor ni negocio de datos detrás. Puedes escribir directamente al desarrollador a contact@browserconvert.net; todos los mensajes se leen.",
+        whoP2: "El sitio nació como una herramienta personal para convertir notas de voz y grabaciones de pantalla sin subirlas a ningún sitio. Parte de los textos se redactan con ayuda de herramientas de escritura con IA; después, cada ajuste, límite y afirmación se comprueba con el comportamiento real del convertidor, y el propio convertidor se prueba con archivos reales antes de cada versión.",
+        moneyTitle: "Cómo se financia BrowserConvert",
+        moneyP1: "Mantener el sitio cuesta dinero (dominio, alojamiento y el ancho de banda del motor de conversión de 32 MB). Sigue siendo gratuito gracias a:",
+        moneyLi1: "Un banner publicitario debajo del convertidor, claramente marcado como \"Sponsored\" (patrocinado).",
+        moneyLi2: "Una página de patrocinador que se abre en una pestaña nueva al pulsar Descargar. Lo indicamos junto a cada botón de descarga, y tu archivo se descarga siempre con normalidad.",
+        moneyLi3: "Propinas voluntarias a través de Ko-fi. No hay plan de pago ni funciones bloqueadas.",
+        testTitle: "Cómo lo probamos",
+        testP1: "Cada versión se verifica con un conjunto de pruebas automatizadas que convierte archivos reales de audio y video en Chrome, incluida una prueba que confirma que ningún dato del archivo sale del navegador. También publicamos velocidades de conversión medidas para que sepas qué esperar en un portátil típico.",
+        testLink: "Ver cómo funciona y nuestros resultados de rendimiento",
         linkPrivacy: "Leer Política de Privacidad",
       };
     case "pt":
@@ -202,12 +250,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "Nossos Princípios",
         p1Title: "Sem Cadastro:",
         p1Desc: "Nunca pediremos seu e-mail, senha ou cartões de crédito para converter áudios.",
-        p2Title: "Sem Anúncios Enganosos:",
-        p2Desc: "Não usamos botões falsos de download, alertas falsos nem pop-ups invasivos.",
+        p2Title: "Anúncios honestos:",
+        p2Desc: "Um banner identificado como anúncio e uma página de patrocinador que abre em uma nova aba quando você clica em Baixar, informada ao lado do botão. Sem botões de download falsos, sem alertas falsos de vírus e sem downloads bloqueados.",
         p3Title: "Utilidade Ética:",
         p3Desc: "Focado em permitir aos usuários converter seus próprios arquivos com segurança.",
         linkConverter: "Conhecer Conversor de Áudio",
         linkGuide: "Ler Guia de Formatos",
+        whoTitle: "Quem mantém o BrowserConvert",
+        whoP1: "O BrowserConvert é criado e mantido por um único desenvolvedor independente, que publica sob o nome BrowserConvert em vez do nome pessoal. Não há empresa, investidor ou negócio de dados por trás. Você pode falar diretamente com o desenvolvedor em contact@browserconvert.net, e todas as mensagens são lidas.",
+        whoP2: "O site começou como uma ferramenta pessoal para converter áudios de voz e gravações de tela sem enviá-los para lugar nenhum. Parte dos textos é redigida com a ajuda de ferramentas de escrita com IA; depois, cada configuração, limite e afirmação é conferida com o comportamento real do conversor, e o próprio conversor é testado com arquivos reais antes de cada versão.",
+        moneyTitle: "Como o BrowserConvert se mantém",
+        moneyP1: "Manter o site no ar custa dinheiro (domínio, hospedagem e banda para o motor de conversão de 32 MB). Ele continua gratuito graças a:",
+        moneyLi1: "Um banner de anúncio abaixo do conversor, claramente identificado como \"Sponsored\" (patrocinado).",
+        moneyLi2: "Uma página de patrocinador que abre em uma nova aba quando você clica em Baixar. Avisamos isso ao lado de cada botão de download, e seu arquivo sempre é baixado normalmente.",
+        moneyLi3: "Contribuições voluntárias pelo Ko-fi. Não existe plano pago nem recurso bloqueado.",
+        testTitle: "Como testamos",
+        testP1: "Cada versão é verificada com uma bateria de testes automatizados que converte arquivos reais de áudio e vídeo no Chrome, incluindo um teste que confirma que nenhum dado do arquivo sai do navegador. Também publicamos velocidades de conversão medidas para você saber o que esperar em um notebook comum.",
+        testLink: "Veja como funciona e nossos resultados de benchmark",
         linkPrivacy: "Ler Política de Privacidade",
       };
     case "fr":
@@ -232,12 +291,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "Nos principes fondateurs",
         p1Title: "Aucune inscription :",
         p1Desc: "Nous ne vous demanderons jamais votre adresse e-mail, mot de passe ou carte bancaire.",
-        p2Title: "Pas de pièges ni de fausses alertes :",
-        p2Desc: "Aucun faux bouton de téléchargement ni pop-up trompeur.",
+        p2Title: "Publicité honnête :",
+        p2Desc: "Une bannière clairement signalée, ainsi qu'une page sponsor qui s'ouvre dans un nouvel onglet lorsque vous cliquez sur Télécharger, ce que nous indiquons à côté du bouton. Aucun faux bouton de téléchargement, aucune fausse alerte virus et aucun téléchargement bloqué.",
         p3Title: "Outil éthique :",
         p3Desc: "Strictement conçu pour la conversion de vos propres fichiers en respectant les droits d'auteur.",
         linkConverter: "Découvrir le convertisseur audio",
         linkGuide: "Consulter le guide des formats",
+        whoTitle: "Qui est derrière BrowserConvert",
+        whoP1: "BrowserConvert est conçu et maintenu par un seul développeur indépendant, qui publie sous le nom BrowserConvert plutôt que sous son nom personnel. Il n'y a ni entreprise, ni investisseur, ni commerce de données derrière le site. Vous pouvez contacter directement le développeur à contact@browserconvert.net : chaque message est lu.",
+        whoP2: "Le site est né d'un outil personnel pour convertir des mémos vocaux et des enregistrements d'écran sans les envoyer nulle part. Certains textes sont rédigés avec l'aide d'outils d'écriture IA ; chaque réglage, limite et affirmation est ensuite vérifié par rapport au comportement réel du convertisseur, et le convertisseur lui-même est testé avec de vrais fichiers avant chaque version.",
+        moneyTitle: "Comment BrowserConvert se finance",
+        moneyP1: "Faire tourner le site coûte de l'argent (nom de domaine, hébergement et bande passante pour le moteur de conversion de 32 Mo). Il reste gratuit grâce à :",
+        moneyLi1: "Une bannière publicitaire sous le convertisseur, clairement marquée « Sponsored » (sponsorisé).",
+        moneyLi2: "Une page sponsor qui s'ouvre dans un nouvel onglet lorsque vous cliquez sur Télécharger. Nous l'indiquons à côté de chaque bouton de téléchargement, et votre fichier se télécharge toujours normalement.",
+        moneyLi3: "Des pourboires volontaires via Ko-fi. Il n'y a pas d'offre payante et aucune fonctionnalité n'est verrouillée.",
+        testTitle: "Comment nous testons",
+        testP1: "Chaque version est vérifiée par une suite de tests automatisés qui convertit de vrais fichiers audio et vidéo dans Chrome, y compris un test qui confirme qu'aucune donnée de fichier ne quitte le navigateur. Nous publions aussi des vitesses de conversion mesurées pour que vous sachiez à quoi vous attendre sur un ordinateur portable classique.",
+        testLink: "Voir le fonctionnement et nos résultats de benchmark",
         linkPrivacy: "Lire la politique de confidentialité",
       };
     case "it":
@@ -262,12 +332,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "I nostri principi fondamentali",
         p1Title: "Nessuna registrazione:",
         p1Desc: "Non ti chiederemo mai email, password o dati di pagamento per convertire i tuoi file.",
-        p2Title: "Nessun inganno o pubblicità invasiva:",
-        p2Desc: "Niente falsi pulsanti di download, finte notifiche o pop-up forzati.",
+        p2Title: "Pubblicità onesta:",
+        p2Desc: "Un banner chiaramente segnalato, più una pagina sponsor che si apre in una nuova scheda quando clicchi su Scarica, come indicato accanto al pulsante. Niente falsi pulsanti di download, finti avvisi di virus o download bloccati.",
         p3Title: "Strumento etico:",
         p3Desc: "Dedicato alla conversione dei file di proprietà dell'utente nel pieno rispetto delle norme.",
         linkConverter: "Esplora il Convertitore Audio",
         linkGuide: "Leggi la Guida ai Formati",
+        whoTitle: "Chi gestisce BrowserConvert",
+        whoP1: "BrowserConvert è sviluppato e mantenuto da un unico sviluppatore indipendente, che pubblica con il nome BrowserConvert invece che con il proprio nome. Non c'è alcuna azienda, investitore o commercio di dati alle spalle. Puoi contattare direttamente lo sviluppatore all'indirizzo contact@browserconvert.net: ogni messaggio viene letto.",
+        whoP2: "Il sito è nato come strumento personale per convertire note vocali e registrazioni dello schermo senza caricarle da nessuna parte. Alcuni testi vengono redatti con l'aiuto di strumenti di scrittura basati sull'IA; ogni impostazione, limite e affermazione viene poi verificata rispetto al comportamento reale del convertitore, e il convertitore stesso viene testato con file reali prima di ogni rilascio.",
+        moneyTitle: "Come si finanzia BrowserConvert",
+        moneyP1: "Mantenere il sito ha dei costi (dominio, hosting e banda per il motore di conversione da 32 MB). Resta gratuito grazie a:",
+        moneyLi1: "Un banner pubblicitario sotto il convertitore, chiaramente contrassegnato come \"Sponsored\" (sponsorizzato).",
+        moneyLi2: "Una pagina sponsor che si apre in una nuova scheda quando clicchi su Scarica. Lo indichiamo accanto a ogni pulsante di download, e il tuo file viene sempre scaricato normalmente.",
+        moneyLi3: "Donazioni volontarie tramite Ko-fi. Non esiste un piano a pagamento e nessuna funzione è bloccata.",
+        testTitle: "Come testiamo",
+        testP1: "Ogni rilascio viene verificato con una suite di test automatici che converte file audio e video reali in Chrome, incluso un test che conferma che nessun dato dei file lascia il browser. Pubblichiamo anche le velocità di conversione misurate, così sai cosa aspettarti su un normale portatile.",
+        testLink: "Scopri come funziona e i nostri risultati di benchmark",
         linkPrivacy: "Leggi l'Informativa sulla Privacy",
       };
     default:
@@ -292,12 +373,23 @@ function getAboutViewContent(locale: Locale) {
         principlesTitle: "Our Core Principles",
         p1Title: "No Registration:",
         p1Desc: "We will never ask for your email address, passwords, or credit card details to convert audio files.",
-        p2Title: "No Deceptive Dark Patterns:",
-        p2Desc: "We do not place misleading download buttons, fake antivirus alerts, or forced pop-ups.",
+        p2Title: "Honest Ads:",
+        p2Desc: "One labelled banner, plus a sponsor page that opens in a new tab when you click Download, disclosed next to the button. No fake download buttons, fake virus alerts or blocked downloads.",
         p3Title: "Ethical Utility:",
         p3Desc: "We focus strictly on converting user-owned files. We do not support downloading protected streaming media or circumventing platform rights.",
         linkConverter: "Explore Audio Converter",
         linkGuide: "Read Format Guide",
+        whoTitle: "Who runs BrowserConvert",
+        whoP1: "BrowserConvert is built and maintained by one independent developer who publishes under the BrowserConvert name instead of a personal name. There is no company, investor or data business behind it. You can reach the developer directly at contact@browserconvert.net, and every message is read.",
+        whoP2: "The site started as a personal tool for converting voice memos and screen recordings without uploading them anywhere. Some page text is drafted with the help of AI writing tools; every setting, limit and claim is then checked against how the converter actually behaves, and the converter itself is tested with real files before each release.",
+        moneyTitle: "How BrowserConvert makes money",
+        moneyP1: "Running the site costs money (domain, hosting and bandwidth for the 32 MB conversion engine). It stays free through:",
+        moneyLi1: "One banner ad below the converter, clearly labelled \"Sponsored\".",
+        moneyLi2: "A sponsor page that opens in a new tab when you click Download. We tell you this next to every Download button, and your file always downloads normally.",
+        moneyLi3: "Voluntary tips through Ko-fi. There is no paid plan and no feature is locked.",
+        testTitle: "How we test",
+        testP1: "Each release is checked with an automated test suite that converts real audio and video files in Chrome, including a test that confirms no file data leaves the browser. We also publish measured conversion speeds so you can see what to expect on a typical laptop.",
+        testLink: "See how it works and our benchmark results",
         linkPrivacy: "Read Privacy Policy",
       };
   }

@@ -14,14 +14,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Convertir M4A a MP3 Online Gratis",
   description:
-    "Convierte M4A a MP3 online gratis. Transforma notas de voz de iPhone y audios de iTunes en MP3 universal. 100% privado en tu navegador, sin subir archivos.",
+    "Convierte M4A a MP3 online gratis. Transforma notas de voz de iPhone y archivos M4A (hasta 1 GB) en MP3 localmente en tu navegador, sin subir archivos.",
   alternates: {
     canonical: `${siteConfig.url}/es/m4a-to-mp3`,
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
     title: "Convertir M4A a MP3 Online Gratis",
-    description: "Convierte notas de voz de Apple y archivos M4A a formato MP3 universal directamente en tu navegador.",
+    description: "Convierte notas de voz de iPhone y archivos M4A a MP3 localmente en tu navegador, sin subir archivos.",
     url: `${siteConfig.url}/es/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertidor M4A a MP3",
-    description: "Convierte notas de voz de iPhone a MP3 con 100% de privacidad.",
+    description: "Convierte notas de voz de iPhone y archivos M4A a MP3 localmente en tu navegador.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -42,18 +42,18 @@ export default function SpanishM4aToMp3Page() {
     },
     {
       q: "¿Se pierde calidad al convertir de M4A a MP3?",
-      a: "Al elegir 192k o 320 kbps, la diferencia es imperceptible para el oído humano. Tus grabaciones de voz conservarán toda su claridad.",
+      a: "Sí. Tanto M4A (AAC) como MP3 son formatos con pérdida, por lo que recodificar añade algo de compresión adicional. Sin embargo, al elegir 192 kbps o 320 kbps, la mayoría de las personas no nota la diferencia.",
     },
     {
       q: "¿Se suben mis notas de voz privadas a algún servidor?",
-      a: "No. La conversión se ejecuta 100% en la memoria de tu navegador mediante WebAssembly. Tus notas de voz y conversaciones privadas nunca salen de tu dispositivo.",
+      a: "No. La conversión se ejecuta localmente en tu navegador mediante WebAssembly (hasta 1 GB por archivo). Tus notas de voz y grabaciones nunca se suben a servidores.",
     },
   ];
 
   const comparisonRows = [
     { feature: "Desarrollador / Ecosistema", sourceValue: "Apple (Estándar en iOS y macOS)", targetValue: "MPEG (Estándar mundial abierto)" },
     { feature: "Códec Principal", sourceValue: "AAC (Advanced Audio Coding)", targetValue: "MPEG-1 Audio Layer III" },
-    { feature: "Compatibilidad de Dispositivos", sourceValue: "Excelente en Apple; limitada en Android y autos", targetValue: "Universal (100% de reproductores y sistemas)" },
+    { feature: "Compatibilidad de Dispositivos", sourceValue: "Excelente en Apple; limitada en algunos equipos antiguos", targetValue: "Casi todos los reproductores y dispositivos" },
     { feature: "Uso Principal", sourceValue: "Notas de voz de iPhone, compras de iTunes", targetValue: "Compartir por mensajería, podcasts, edición" },
   ];
 
@@ -62,7 +62,7 @@ export default function SpanishM4aToMp3Page() {
       <SeoSchema
         locale="es"
         title="Convertir M4A a MP3 Online Gratis"
-        description="Transforma notas de voz de iPhone y archivos M4A en MP3 universal con procesamiento local en el navegador."
+        description="Convierte notas de voz de iPhone y archivos M4A a MP3 localmente en tu navegador, sin subir archivos."
         url="/es/m4a-to-mp3"
         breadcrumbs={[{ label: "Convertidor", href: "/es" }, { label: "M4A a MP3", href: "/es/m4a-to-mp3" }]}
         faqs={faqs}
@@ -71,7 +71,7 @@ export default function SpanishM4aToMp3Page() {
           description: "Convierte notas de voz M4A a MP3 en tres simples pasos.",
           steps: [
             { name: "Selecciona el Archivo M4A", text: "Arrastra tus notas de voz M4A al convertidor." },
-            { name: "Elige el Bitrate", text: "Selecciona 192 o 320 kbps para el archivo MP3." },
+            { name: "Elige el Bitrate", text: "Usa 192 kbps por defecto o elige hasta 320 kbps para el archivo MP3." },
             { name: "Descarga el MP3", text: "Haz clic en Convertir y descarga tu archivo MP3 compatible." },
           ],
         }}
@@ -93,14 +93,14 @@ export default function SpanishM4aToMp3Page() {
           Convertir M4A a MP3 Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Transforma grabaciones M4A y notas de voz de iPhone en MP3 universal. 100% privado en tu navegador, sin límites ni registros.
+          Convierte grabaciones M4A y notas de voz de iPhone (hasta 1 GB por archivo) a MP3. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         title="Cómo Convertir Notas de Voz de iPhone en MP3 Sin Subirlas a Internet"
         lead="BrowserConvert recodifica archivos M4A de Apple a MP3 directamente en tu navegador."
-        body="Tus grabaciones personales y notas de voz confidenciales nunca se suben a servidores remotos. El proceso se ejecuta en la memoria de tu dispositivo con total privacidad."
+        body="Tus grabaciones y notas de voz (hasta 1 GB por archivo) se procesan localmente en tu navegador mediante WebAssembly y nunca se suben a servidores remotos."
         icon="apple"
       />
 

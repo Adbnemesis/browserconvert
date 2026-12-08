@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Cambiare Velocità Audio",
   description:
-    "Modifica la velocità di riproduzione audio online gratis. Accelera o rallenta brani MP3 senza distorcere la tonalità. 100% privato nel tuo browser.",
+    "Cambia velocità audio gratis nel browser. Scegli tra 6 preset da 0.5x a 2.0x mantenendo la tonalità originale con FFmpeg. Elaborazione locale, nessun upload.",
   alternates: {
     canonical: `${siteConfig.url}/it/audio-speed-changer`,
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
     title: "Cambiare Velocità Audio",
-    description: "Modifica la velocità di riproduzione dei file audio direttamente nel tuo browser.",
+    description: "Accelera o rallenta file audio scegliendo un preset da 0.5x a 2.0x direttamente nel browser, senza caricamenti.",
     url: `${siteConfig.url}/it/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cambiare Velocità Audio",
-    description: "Accelera o rallenta i tuoi file audio senza server remoti.",
+    description: "Accelera o rallenta file audio con preset da 0.5x a 2.0x direttamente nel browser.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
 export default function ItalianAudioSpeedChangerPage() {
   const faqs = [
     {
-      q: "La tonalità (pitch) cambia quando accelero il brano?",
-      a: "No. Il nostro algoritmo modifica la velocità di riproduzione preservando l'esatta intonazione (evitando qualsiasi effetto voce acuta artefatta).",
+      q: "La tonalità (pitch) cambia quando accelero o rallento il brano?",
+      a: "No. Lo strumento usa il filtro atempo di FFmpeg con 6 preset fissi (0.5x, 0.75x, 1.0x, 1.25x, 1.5x e 2.0x), modificando il ritmo senza alterare la tonalità di base. Alle velocità estreme (0.5x e 2.0x) possono comunque comparire leggeri artefatti, soprattutto sulla musica.",
     },
     {
       q: "I miei file audio vengono caricati su qualche server?",
-      a: "No. Tutti i calcoli avvengono localmente nella memoria del tuo browser.",
+      a: "No. L'elaborazione avviene localmente nel tuo browser tramite WebAssembly e i file non vengono mai caricati su alcun server.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function ItalianAudioSpeedChangerPage() {
       <SeoSchema
         locale="it"
         title="Cambiare Velocità Audio Online Gratis"
-        description="Accelera o rallenta file audio MP3 direttamente nel tuo browser con elaborazione locale."
+        description="Accelera o rallenta file audio con preset da 0.5x a 2.0x tramite FFmpeg atempo direttamente nel browser, senza caricamenti."
         url="/it/audio-speed-changer"
         breadcrumbs={[{ label: "Strumenti", href: "/it" }, { label: "Cambia Velocità", href: "/it/audio-speed-changer" }]}
         faqs={faqs}
@@ -58,7 +58,7 @@ export default function ItalianAudioSpeedChangerPage() {
           description: "Regola il tempo di riproduzione in tre semplici passaggi.",
           steps: [
             { name: "Seleziona il file", text: "Trascina il tuo file audio nello strumento." },
-            { name: "Regola la velocità", text: "Imposta la velocità desiderata (es. 0.8x o 1.25x)." },
+            { name: "Scegli un preset di velocità", text: "Seleziona una delle velocità preimpostate: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x o 2.0x." },
             { name: "Scarica", text: "Fai clic su Applica Velocità e scarica il file modificato." },
           ],
         }}
@@ -80,14 +80,14 @@ export default function ItalianAudioSpeedChangerPage() {
           Cambiare Velocità Audio Online Gratis
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Accelera o rallenta la musica senza alterare l'intonazione. 100% privato nel tuo browser.
+          Accelera o rallenta l'audio scegliendo tra 6 preset (0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x) mantenendo la tonalità originale. Elaborazione locale nel browser.
         </p>
       </div>
 
       <DirectAnswer
         title="Regolare il tempo audio online senza upload su server"
         lead="BrowserConvert adatta il tempo di riproduzione direttamente nella memoria del tuo dispositivo."
-        body="Perfetto per velocizzare l'ascolto di lezioni registrate, audiolibri, o rallentare assoli musicali per trascriverne le note."
+        body="Scegli uno dei preset da 0.5x a 2.0x (basati sul filtro atempo di FFmpeg) per velocizzare lezioni e audiolibri o rallentare passaggi musicali, senza inviare file su server esterni. A 0.5x e 2.0x possono comparire leggeri artefatti."
         icon="sliders"
       />
 
@@ -99,7 +99,7 @@ export default function ItalianAudioSpeedChangerPage() {
       <div className="max-w-3xl mx-auto space-y-6 pt-6 border-t border-slate-200/60 dark:border-white/5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-zinc-100 font-semibold text-lg">
           <HelpCircle className="h-5 w-5 text-brand-600 dark:text-brand-400" />
-          <h2>Domande Frecuenti (FAQ)</h2>
+          <h2>Domande Frequenti (FAQ)</h2>
         </div>
         <div className="space-y-4">
           {faqs.map((faq) => (

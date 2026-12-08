@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Changer la Vitesse Audio",
   description:
-    "Modifier la vitesse de lecture audio en ligne gratuitement. Accélérez ou ralentissez des pistes MP3 sans modifier la hauteur tonale. 100% privé dans le navigateur.",
+    "Modifiez la vitesse audio gratuitement (0,5x à 2,0x) en conservant la tonalité d'origine. Traitement local dans votre navigateur, fichiers jamais téléversés.",
   alternates: {
     canonical: `${siteConfig.url}/fr/audio-speed-changer`,
     languages: getHreflangAlternates("/audio-speed-changer"),
   },
   openGraph: {
     title: "Changer la Vitesse Audio",
-    description: "Modifiez la vitesse de lecture de fichiers audio directement dans votre navigateur.",
+    description: "Accélérez ou ralentissez vos fichiers audio avec 6 préréglages (0,5x à 2,0x) sans changer la tonalité, directement dans votre navigateur.",
     url: `${siteConfig.url}/fr/audio-speed-changer`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "fr_FR",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Changer la Vitesse Audio",
-    description: "Accélérez ou ralentissez vos fichiers audio sans serveur distant.",
+    description: "Accélérez ou ralentissez vos fichiers audio (0,5x à 2,0x) localement dans votre navigateur, sans serveur distant.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,11 +36,11 @@ export default function FrenchAudioSpeedChangerPage() {
   const faqs = [
     {
       q: "La tonalité change-t-elle lorsque j'accélère le morceau ?",
-      a: "Non. Notre algorithme modifie le tempo tout en conservant la hauteur tonale exacte (évitant tout effet de voix aiguë artificielle).",
+      a: "Non. L'outil utilise le filtre atempo de FFmpeg pour modifier le tempo tout en conservant la tonalité d'origine, avec 6 préréglages fixes (0,5x, 0,75x, 1,0x, 1,25x, 1,5x et 2,0x). Aux vitesses extrêmes (0,5x et 2,0x), de légers artefacts peuvent toutefois apparaître, en particulier sur la musique.",
     },
     {
       q: "Mes fichiers sont-ils envoyés sur un serveur ?",
-      a: "Non. Tous les calculs s'effectuent localement dans la mémoire vive de votre navigateur.",
+      a: "Non. Tout le traitement s'effectue localement dans la mémoire de votre navigateur via WebAssembly ; vos fichiers restent sur votre appareil et ne sont jamais téléversés.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function FrenchAudioSpeedChangerPage() {
       <SeoSchema
         locale="fr"
         title="Changer la Vitesse Audio en Ligne"
-        description="Accélérez ou ralentissez des fichiers audio MP3 directement dans votre navigateur avec traitement local."
+        description="Accélérez ou ralentissez vos fichiers audio avec 6 préréglages (0,5x à 2,0x) via FFmpeg atempo, localement dans votre navigateur."
         url="/fr/audio-speed-changer"
         breadcrumbs={[{ label: "Outils", href: "/fr" }, { label: "Changer la Vitesse", href: "/fr/audio-speed-changer" }]}
         faqs={faqs}
@@ -58,8 +58,8 @@ export default function FrenchAudioSpeedChangerPage() {
           description: "Ajustez le tempo en trois étapes simples.",
           steps: [
             { name: "Sélectionnez le fichier", text: "Déposez votre fichier audio dans l'outil." },
-            { name: "Réglez la vitesse", text: "Définissez la vitesse de lecture (ex. 0.8x ou 1.25x)." },
-            { name: "Téléchargez", text: "Cliquez sur Appliquer et téléchargez votre extrait adapté." },
+            { name: "Choisissez la vitesse", text: "Sélectionnez l'un des 6 préréglages : 0,5x, 0,75x, 1,0x, 1,25x, 1,5x ou 2,0x." },
+            { name: "Téléchargez", text: "Cliquez sur Appliquer et téléchargez votre fichier adapté." },
           ],
         }}
       />
@@ -80,14 +80,14 @@ export default function FrenchAudioSpeedChangerPage() {
           Changer la Vitesse Audio en Ligne
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Accélérez ou ralentissez la musique sans déformer la tonalité. 100% privé dans votre navigateur.
+          Accélérez ou ralentissez vos pistes audio selon 6 préréglages (0,5x à 2,0x) sans changer la tonalité. Traitement local dans votre navigateur, jamais téléversé.
         </p>
       </div>
 
       <DirectAnswer
         title="Modifier la cadence audio en ligne sans téléversement"
-        lead="BrowserConvert adapte le tempo audio directement dans la mémoire de votre appareil."
-        body="Idéal pour accélérer l'écoute de cours magistraux, mémos ou ralentir un solo de musique pour en transcrire les notes."
+        lead="BrowserConvert utilise le filtre atempo de FFmpeg localement dans votre navigateur (préréglages 0,5x à 2,0x)."
+        body="Pratique pour accélérer un cours ou un podcast (1,25x, 1,5x ou 2,0x) ou ralentir un passage musical (0,5x ou 0,75x) sans changer la tonalité, sans envoyer vos fichiers sur un serveur."
         icon="sliders"
       />
 

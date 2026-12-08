@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "MP3 to WAV Converter",
   description:
-    "Convert MP3 to WAV online for free. Decompress MP3 audio into standard 16-bit PCM WAV for DAWs, music editing, and DJ hardware. 100% private in-browser conversion.",
+    "Convert MP3 to WAV free in your browser. Decode MP3 audio into standard 16-bit PCM WAV for DAWs, editing software and DJ gear. Nothing is uploaded.",
   alternates: {
     canonical: `${siteConfig.url}/mp3-to-wav`,
     languages: getHreflangAlternates("/mp3-to-wav"),
   },
   openGraph: {
     title: "MP3 to WAV Converter",
-    description: "Decompress MP3 audio into uncompressed 16-bit PCM WAV for DAWs and audio editing directly in your browser.",
+    description: "Decode MP3 audio into uncompressed 16-bit PCM WAV for DAWs and audio editing, right in your browser.",
     url: `${siteConfig.url}/mp3-to-wav`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "MP3 to WAV Converter",
-    description: "Decompress MP3 audio into uncompressed 16-bit PCM WAV for DAWs with 100% in-browser privacy.",
+    description: "Decode MP3 audio into uncompressed 16-bit PCM WAV for DAWs. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,69 +38,69 @@ export default function Mp3ToWavPage() {
   const faqs = [
     {
       q: "Does converting MP3 to WAV improve the audio quality?",
-      a: "No. MP3 is a lossy compression format, meaning audio frequencies (usually above 16 kHz or masked sounds) were permanently removed when the MP3 was originally created. Converting to WAV decompresses that audio into uncompressed PCM, but cannot restore data that no longer exists.",
+      a: "No. MP3 is lossy: when the MP3 was made, detail was permanently thrown away (often everything above about 16 kHz, plus sounds masked by louder ones). Converting to WAV decodes what's left into uncompressed PCM, but it can't bring back what's gone.",
     },
     {
       q: "Why should I convert MP3 to WAV if the quality does not improve?",
-      a: "Many professional applications require WAV: Digital Audio Workstations (DAWs) like Pro Tools or FL Studio run with less CPU overhead on uncompressed WAV; DJ CDJs and samplers often reject MP3s with variable bitrates (VBR); and audio editors prevent generation loss by editing in uncompressed PCM.",
+      a: "Some software and hardware works better with WAV. DAWs such as Pro Tools or FL Studio don't have to decode WAV on the fly, some older CDJs and samplers have trouble with variable-bitrate MP3s, and editing in WAV means you don't add a new round of MP3 loss every time you export.",
     },
     {
       q: "Why is the converted WAV file so much larger than my MP3?",
-      a: "A standard 16-bit 44.1 kHz stereo WAV file requires roughly 10 MB per minute of playback. Because WAV stores raw audio samples without compression, a 5 MB MP3 typically expands to around 40-50 MB as a WAV file. This is normal and expected.",
+      a: "A 16-bit, 44.1 kHz stereo WAV takes about 10.6 MB per minute because it stores every sample without compression. A 5 MB MP3 at 128 kbps (about 5 minutes) becomes a WAV of roughly 55 MB. That's normal.",
     },
   ];
 
   const comparisonRows = [
     {
-      feature: "Audio Encoding Format",
-      sourceValue: "MPEG-1 Layer 3 (Lossy Psychoacoustic)",
-      targetValue: "16-bit Linear PCM (Uncompressed Waveform)",
+      feature: "Encoding",
+      sourceValue: "MP3 (lossy)",
+      targetValue: "16-bit PCM (uncompressed)",
     },
     {
-      feature: "Bitrate Rate",
-      sourceValue: "128 kbps to 320 kbps (Compressed)",
-      targetValue: "1,411.2 kbps (Standard CD quality PCM)",
+      feature: "Bitrate",
+      sourceValue: "Usually 128 kbps to 320 kbps",
+      targetValue: "1,411.2 kbps at 44.1 kHz stereo (CD quality)",
     },
     {
-      feature: "File Size Ratio",
-      sourceValue: "Compact (Approx. 1 MB per minute)",
-      targetValue: "Expanded (Approx. 10.5 MB per minute)",
+      feature: "File Size",
+      sourceValue: "About 1–2.4 MB per minute",
+      targetValue: "About 10.6 MB per minute",
     },
     {
-      feature: "DAW & Timeline Performance",
-      sourceValue: "Requires realtime CPU decompression",
-      targetValue: "Instant random access & zero CPU decoding penalty",
+      feature: "In a DAW",
+      sourceValue: "Decoded on the fly during playback",
+      targetValue: "No decoding needed; fast seeking",
     },
     {
-      feature: "Repeated Re-editing Safety",
-      sourceValue: "Suffers generation loss if re-compressed",
-      targetValue: "Lossless editing without cumulative degradation",
+      feature: "Repeated Editing",
+      sourceValue: "Each re-export to MP3 adds more loss",
+      targetValue: "Edits and re-saves add no further loss",
     },
   ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
-        title="MP3 to WAV Converter - Decompress MP3 to 16-bit PCM WAV"
-        description="Convert MP3 to WAV online for free with 100% private in-browser processing."
+        title="MP3 to WAV Converter - Decode MP3 to 16-bit PCM WAV"
+        description="Convert MP3 to WAV for free. Files are processed in your browser and never uploaded."
         url="/mp3-to-wav"
         breadcrumbs={[{ label: "MP3 to WAV", href: "/mp3-to-wav" }]}
         faqs={faqs}
         howTo={{
-          name: "How to Decompress MP3 into 16-bit WAV",
-          description: "Decompress MP3 audio into uncompressed PCM WAV in three easy steps.",
+          name: "How to Convert MP3 to 16-bit WAV",
+          description: "Decode MP3 audio into uncompressed PCM WAV in three steps.",
           steps: [
             {
-              name: "Upload MP3 Track",
-              text: "Drag and drop your MP3 files into the converter area.",
+              name: "Add MP3 Files",
+              text: "Select or drag your MP3 files into the converter.",
             },
             {
-              name: "Verify WAV Output",
-              text: "Select WAV format (encoded via pcm_s16le 44.1 kHz for maximum compatibility).",
+              name: "Check the Output",
+              text: "WAV is already selected. Output is 16-bit PCM at the original sample rate unless you change it in Advanced Settings.",
             },
             {
-              name: "Decompress & Download",
-              text: "Click Convert to generate your uncompressed studio-ready WAV file in seconds.",
+              name: "Convert & Download",
+              text: "Click Convert, then download your WAV file.",
             },
           ],
         }}
@@ -111,20 +111,20 @@ export default function Mp3ToWavPage() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 border border-amber-200 mb-3">
           <FileAudio className="h-3.5 w-3.5" />
-          <span>PCM Audio Decompression</span>
+          <span>MP3 to Uncompressed WAV</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Convert MP3 to WAV Online Free
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Decompress MP3 audio files into standard 16-bit uncompressed PCM WAV format for studio DAWs,
-          audio editing, and DJ equipment. 100% private in-browser processing.
+          Turn MP3 files into standard 16-bit PCM WAV for DAWs, audio editors and DJ equipment.
+          Everything is processed in your browser, so your files aren't uploaded.
         </p>
       </div>
 
       <DirectAnswer
-        question="Why convert MP3 to WAV and does it restore lost sound quality?"
-        answer="Converting MP3 to WAV decompresses lossy audio into uncompressed 16-bit PCM. While it cannot restore frequencies discarded during initial MP3 compression, it expands the audio into a format required by DAWs, hardware DJ CDJs, and game engines to prevent CPU decoding lag and avoid compounding generation loss during editing. BrowserConvert performs this conversion 100% locally in your browser."
+        question="Why convert MP3 to WAV, and does it restore lost quality?"
+        answer="It doesn't restore anything. Converting MP3 to WAV decodes the lossy audio into uncompressed 16-bit PCM, so detail removed when the MP3 was made stays gone. It's still useful: some DAWs, DJ players and samplers prefer WAV, and editing in WAV avoids adding more MP3 loss each time you export. BrowserConvert does the conversion in your browser."
       />
 
       <div className="relative">
@@ -132,7 +132,7 @@ export default function Mp3ToWavPage() {
           defaultOutputFormat="wav"
           acceptTypes="audio/mpeg,audio/mp3,.mp3"
           dropzoneHeadline="Drop your MP3 audio files here to convert to WAV"
-          dropzoneSubheadline="Produces 16-bit uncompressed PCM WAV master files • 100% Local"
+          dropzoneSubheadline="Outputs 16-bit uncompressed PCM WAV • Processed in your browser"
         />
       </div>
 
@@ -143,7 +143,7 @@ export default function Mp3ToWavPage() {
         sourceName="MP3 (Compressed Audio)"
         targetName="WAV (Uncompressed PCM)"
         rows={comparisonRows}
-        caption="Technical Comparison: Compressed MP3 vs. Decompressed WAV"
+        caption="Compressed MP3 vs. uncompressed WAV"
       />
 
       {/* Honest Technical Explanation */}
@@ -151,30 +151,30 @@ export default function Mp3ToWavPage() {
         <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 flex items-start gap-3">
           <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-bold text-amber-950">Important Note on Quality & File Size</h3>
+            <h3 className="font-bold text-amber-950">A note on quality and file size</h3>
             <p className="mt-1 leading-relaxed text-amber-800">
-              Converting a compressed MP3 file to WAV does <strong>not</strong> restore the original acoustic fidelity of an analog or studio master recording. However, converting to WAV is indispensable when importing clips into video editors, DAWs, game engines, and audio sequencers that demand uncompressed waveforms.
+              Converting an MP3 to WAV does <strong>not</strong> bring back the quality of the original recording. The WAV will sound the same as the MP3, just in a much bigger file. It's worth doing when a video editor, DAW, game engine or sampler you use works better with uncompressed audio.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">Zero Generation Loss</h3>
+            <h3 className="text-xs font-bold text-slate-900">No extra loss while editing</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Editing in WAV prevents compounding lossy compression artifacts during repeated cuts and re-exports.
+              Working in WAV means repeated cuts and re-saves don't stack up more compression artifacts.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
             <h3 className="text-xs font-bold text-slate-900">DAW & DJ Compatibility</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Ensures smooth waveform rendering and prevents playback errors on hardware samplers and DJ gear.
+              Avoids the seeking and playback problems some samplers and older DJ players have with MP3.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">Low CPU Decoding</h3>
+            <h3 className="text-xs font-bold text-slate-900">No decoding needed</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Uncompressed PCM audio requires minimal CPU overhead to stream, ideal for game sound effects.
+              PCM audio plays without being decoded, which is handy for short game sound effects.
             </p>
           </div>
         </div>

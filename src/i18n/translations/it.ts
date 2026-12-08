@@ -62,8 +62,8 @@ export const itTranslations: TranslationSchema = {
         desc: "Nessun limite artificiale di 50MB o abbonamenti a pagamento. Converti podcast integrali, concerti e audiolibri facilmente.",
       },
       highSpeed: {
-        title: "Accelerazione Hardware",
-        desc: "I Web Worker multi-thread sfruttano i core del tuo processore per una transcodifica audio ultraveloce e senza interruzioni.",
+        title: "Veloce, senza attese di caricamento",
+        desc: "La conversione parte appena fai clic, senza alcun caricamento. Viene eseguita in un Web Worker in background, così la pagina resta reattiva.",
       },
       batchSupport: {
         title: "Conversione Multipla & ZIP",
@@ -100,7 +100,7 @@ export const itTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Taglia e Ritaglia Audio",
-      subtitle: "Taglia file audio con precisione al millisecondo direttamente nel browser. Nessun caricamento su server.",
+      subtitle: "Taglia file audio con precisione di mezzo secondo direttamente nel browser. Nessun caricamento su server.",
       selectPrompt: "Seleziona un file audio da tagliare",
       startLabel: "Punto di inizio",
       endLabel: "Punto di fine",

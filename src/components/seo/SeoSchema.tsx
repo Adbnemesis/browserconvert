@@ -64,7 +64,7 @@ export function SeoSchema({
   breadcrumbs,
   applicationCategory = "MultimediaApplication",
   datePublished = "2026-01-01T00:00:00Z",
-  dateModified = "2026-12-07T00:00:00Z",
+  dateModified,
 }: SeoSchemaProps) {
   const normalizedPath = url && url !== "/" ? url.replace(/\/$/, "") : "";
   const currentUrl = `${siteConfig.url}${normalizedPath}`;
@@ -127,7 +127,7 @@ export function SeoSchema({
       height: 630,
     },
     datePublished,
-    dateModified,
+    ...(dateModified ? { dateModified } : {}),
     ...(breadcrumbs && breadcrumbs.length > 0 ? { breadcrumb: { "@id": `${currentUrl}/#breadcrumbs` } } : {}),
     ...(pageType === "application" ? { mainEntity: { "@id": `${currentUrl}/#application` } } : {}),
   });

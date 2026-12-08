@@ -15,21 +15,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "MOV to MP3 Converter",
   description:
-    "Convert QuickTime MOV to MP3 online for free. Extract audio from iPhone videos and Mac screen recordings in high quality. 100% private in-browser conversion.",
+    "Convert MOV to MP3 free. Extract the audio from iPhone videos and Mac screen recordings right in your browser. Nothing is uploaded, and there's no sign-up.",
   alternates: {
     canonical: `${siteConfig.url}/mov-to-mp3`,
     languages: getHreflangAlternates("/mov-to-mp3"),
   },
   openGraph: {
     title: "MOV to MP3 Converter",
-    description: "Extract high quality audio from iPhone MOV videos and Mac screen recordings in your browser.",
+    description: "Extract the audio from iPhone MOV videos and Mac screen recordings in your browser.",
     url: `${siteConfig.url}/mov-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "MOV to MP3 Converter",
-    description: "Extract audio from iPhone MOV videos and Mac screen recordings with 100% in-browser privacy.",
+    description: "Extract audio from iPhone MOV videos and Mac screen recordings. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -38,15 +38,15 @@ export default function MovToMp3Page() {
   const faqs = [
     {
       q: "Can I convert iPhone 4K HDR MOV videos?",
-      a: "Yes. Even if your iPhone records in 4K ProRes or HDR, BrowserConvert only processes the underlying audio stream, disregarding the massive video bitrate. This allows lightning-fast conversion on your device.",
+      a: "Yes, as long as the file is under 1 GB. BrowserConvert skips the video stream and only decodes the audio, so 4K HDR or ProRes footage converts much faster than a full video conversion would. Keep in mind that 4K and ProRes clips reach 1 GB quickly, so long recordings may need to be trimmed first.",
     },
     {
       q: "Why convert QuickTime MOV to MP3?",
-      a: "MOV video files recorded on iPhones or Macs can be several gigabytes in size. If you only need the voice, interview, song, or meeting audio, extracting an MP3 reduces the file by 98% to just a few megabytes.",
+      a: "MOV videos from iPhones and Macs are large, and many non-Apple players and car stereos can't open them. If you only need the voice, interview, song or meeting audio, an MP3 is a small fraction of the size (about 1.4 MB per minute at 192 kbps) and plays almost anywhere.",
     },
     {
       q: "Are my private videos uploaded anywhere?",
-      a: "Never. Your MOV video file stays completely inside your web browser. BrowserConvert processes the file locally on your device.",
+      a: "No. Your MOV file is processed inside your browser, on your own device, and is never sent to our servers.",
     },
   ];
 
@@ -58,23 +58,23 @@ export default function MovToMp3Page() {
     },
     {
       feature: "Typical File Size",
-      sourceValue: "100 MB – 2 GB+ (Contains heavy 4K/HD video)",
-      targetValue: "3 MB – 8 MB (~98% reduction)",
+      sourceValue: "Hundreds of MB or more (mostly video)",
+      targetValue: "About 1–2.4 MB per minute (128–320 kbps)",
     },
     {
       feature: "Embedded Audio Codec",
-      sourceValue: "Linear PCM or AAC (Stereo)",
-      targetValue: "libmp3lame MP3 (192k or 320k)",
+      sourceValue: "Usually AAC, sometimes Linear PCM",
+      targetValue: "MP3 via LAME (64–320 kbps)",
     },
     {
       feature: "Non-Apple Compatibility",
-      sourceValue: "Often unsupported on legacy car stereos/USBs",
-      targetValue: "Universal (100% of all devices and platforms)",
+      sourceValue: "Often unsupported on older car stereos and USB players",
+      targetValue: "Plays on nearly every device and platform",
     },
     {
       feature: "Processing Speed",
-      sourceValue: "Video decoding bypassed with -vn flag",
-      targetValue: "Near-instantaneous audio track export",
+      sourceValue: "Video is skipped (-vn flag)",
+      targetValue: "Only the audio is decoded and encoded",
     },
   ];
 
@@ -82,25 +82,25 @@ export default function MovToMp3Page() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         title="MOV to MP3 Converter - Apple QuickTime to MP3"
-        description="Extract audio from iPhone MOV videos and QuickTime screen recordings online for free with 100% client-side privacy."
+        description="Extract audio from iPhone MOV videos and QuickTime screen recordings for free. Files are processed in your browser and never uploaded."
         url="/mov-to-mp3"
         breadcrumbs={[{ label: "MOV to MP3", href: "/mov-to-mp3" }]}
         faqs={faqs}
         howTo={{
           name: "How to Extract MP3 from QuickTime MOV Videos",
-          description: "Extract clean MP3 audio from any iPhone or Mac MOV video in three simple steps.",
+          description: "Extract MP3 audio from an iPhone or Mac MOV video in three steps.",
           steps: [
             {
               name: "Upload MOV Video",
               text: "Select or drop your iPhone camera video or Mac screen capture into the converter.",
             },
             {
-              name: "Select MP3 & Quality",
-              text: "Choose MP3 format and configure your desired bitrate (192 kbps or 320 kbps).",
+              name: "Choose a bitrate",
+              text: "MP3 is already selected. Pick a bitrate, such as 192 kbps for everyday use or 320 kbps for music.",
             },
             {
               name: "Extract & Save",
-              text: "Click Convert. The video stream is discarded, and your audio is saved as a lightweight MP3.",
+              text: "Click Convert. The video is dropped and the audio is saved as an MP3 you can download.",
             },
           ],
         }}
@@ -117,14 +117,14 @@ export default function MovToMp3Page() {
           Convert QuickTime MOV to MP3 Online
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Extract pristine MP3 audio from Apple QuickTime MOV recordings and iPhone video captures.
-          No watermarks, no registration, and 100% local privacy.
+          Save the audio from QuickTime MOV files and iPhone videos as MP3. No watermark, no sign-up,
+          and your video never leaves your device.
         </p>
       </div>
 
       <DirectAnswer
         question="How do I extract audio from an iPhone QuickTime (.mov) video?"
-        answer="To extract audio from an iPhone MOV video, upload it to BrowserConvert. Our browser engine isolates the audio stream and converts it into an MP3 file directly on your device. Because heavy video frames are ignored, extraction takes just seconds, shrinking multi-gigabyte video files by 98% with zero server uploads."
+        answer="Open the MOV file in BrowserConvert. FFmpeg, running in your browser as WebAssembly, takes out the audio stream and converts it to MP3 on your device. Because the video frames are skipped, this is much quicker than a full video conversion, and nothing is uploaded. Files up to 1 GB are supported."
       />
 
       <div className="relative">
@@ -132,7 +132,7 @@ export default function MovToMp3Page() {
           defaultOutputFormat="mp3"
           acceptTypes="video/quicktime,.mov,video/*"
           dropzoneHeadline="Drop your QuickTime MOV video here to extract MP3"
-          dropzoneSubheadline="iPhone camera videos, screen recordings, and ProRes MOV • 100% Local"
+          dropzoneSubheadline="iPhone videos, screen recordings and ProRes MOV • Processed in your browser"
         />
       </div>
 
@@ -143,7 +143,7 @@ export default function MovToMp3Page() {
         sourceName="Apple MOV Video"
         targetName="MP3 Audio Stream"
         rows={comparisonRows}
-        caption="Technical Comparison: Apple MOV Video vs. Extracted MP3 Audio"
+        caption="Apple MOV video vs. extracted MP3 audio"
       />
 
       {/* Guide */}
@@ -152,29 +152,28 @@ export default function MovToMp3Page() {
           Extracting Audio from iPhone & Mac MOV Recordings
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          The Apple MOV container format was created by Apple for QuickTime multimedia framework. Today, it is
-          the default format for high-definition video recorded on iPhone cameras, iPad devices, and macOS QuickTime
-          screen captures. Extracting the audio stream into MP3 makes it easy to share interviews, voice notes,
-          musical rehearsals, and webinar audio.
+          MOV is the container format Apple created for QuickTime. It is still the default for videos recorded on
+          iPhones and iPads and for screen recordings made on a Mac. Saving the audio as MP3 makes it easy to share
+          interviews, voice notes, rehearsals and webinar audio.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">iPhone Voice Memos in Video</h3>
+            <h3 className="text-xs font-bold text-slate-900">Interviews filmed on iPhone</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Recorded an interview on camera? Turn it into a podcast-ready MP3 file in seconds.
+              Recorded an interview on camera? Turn it into an MP3 you can edit or publish as a podcast.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
             <h3 className="text-xs font-bold text-slate-900">Mac Screen Recordings</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Convert Zoom, Teams, or presentation screen captures into compact audio files.
+              Turn Zoom, Teams or presentation screen captures into compact audio files.
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
-            <h3 className="text-xs font-bold text-slate-900">98% File Size Reduction</h3>
+            <h3 className="text-xs font-bold text-slate-900">Much smaller files</h3>
             <p className="mt-1 text-[11px] text-slate-500">
-              Reduce a 500 MB video to a 5 MB audio track without losing vocal clarity.
+              A few minutes of speech fits in a few megabytes, and voices stay clear at 128 kbps or higher.
             </p>
           </div>
         </div>

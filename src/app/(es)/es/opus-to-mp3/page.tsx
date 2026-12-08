@@ -12,14 +12,14 @@ import { getHreflangAlternates } from "@/i18n";
 
 export const metadata: Metadata = {
   title: "Convertir OPUS a MP3 Online Gratis",
-  description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord en MP3 universal. 100% confidencial en tu navegador.",
+  description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord (hasta 1 GB) a MP3 localmente en tu navegador, sin subirlos.",
   alternates: {
     canonical: `${siteConfig.url}/es/opus-to-mp3`,
     languages: getHreflangAlternates("/opus-to-mp3"),
   },
   openGraph: {
     title: "Convertir OPUS a MP3 Online Gratis",
-    description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord en MP3 universal. 100% confidencial en tu navegador.",
+    description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord (hasta 1 GB) a MP3 localmente en tu navegador, sin subirlos.",
     url: `${siteConfig.url}/es/opus-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "es_ES",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertir OPUS a MP3 Online Gratis",
-    description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord en MP3 universal. 100% confidencial en tu navegador.",
+    description: "Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord (hasta 1 GB) a MP3 localmente en tu navegador, sin subirlos.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -36,15 +36,15 @@ export default function ES_opus_to_mp3_Page() {
   const faqs = [
     {
         "q": "¿Qué aplicaciones usan el formato .opus?",
-        "a": "WhatsApp, Telegram y Discord usan OPUS para comprimir llamadas y mensajes de voz."
+        "a": "WhatsApp (normalmente como Opus dentro de archivos .ogg o .opus), Telegram y Discord usan Opus para comprimir llamadas y mensajes de voz."
     },
     {
         "q": "¿Por qué convertir OPUS a MP3?",
-        "a": "Muchos editores de video y reproductores de auto rechazan archivos .opus. El formato MP3 es universal."
+        "a": "Muchos editores de audio y estéreos de auto no admiten archivos .opus, mientras que MP3 funciona en casi todos los dispositivos. Ten en cuenta que MP3 es un formato con pérdida, aunque a 192–320 kbps la mayoría no nota diferencia."
     },
     {
         "q": "¿Mis audios privados se guardan en servidores?",
-        "a": "No, tus notas de voz se convierten de manera 100% local en tu dispositivo."
+        "a": "No. Tus notas de voz (hasta 1 GB por archivo) se procesan localmente en tu navegador y nunca se suben a servidores."
     }
 ];
 
@@ -52,12 +52,12 @@ export default function ES_opus_to_mp3_Page() {
     {
         "feature": "Origen común",
         "sourceValue": "WhatsApp, Discord, VoIP",
-        "targetValue": "Estándar digital universal"
+        "targetValue": "Compatible con casi todos los reproductores"
     },
     {
         "feature": "Edición en programas de video",
         "sourceValue": "Frecuentemente incompatible",
-        "targetValue": "Compatible en todos los editores"
+        "targetValue": "Compatible con casi todos los editores"
     }
 ];
 
@@ -66,7 +66,7 @@ export default function ES_opus_to_mp3_Page() {
       <SeoSchema
         locale="es"
         title="Convertir OPUS a MP3 Online Gratis - Audios de WhatsApp y Voz a MP3"
-        description="Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord en MP3 universal. 100% confidencial en tu navegador."
+        description="Convierte OPUS a MP3 online gratis. Transforma notas de voz de WhatsApp y audios de Discord (hasta 1 GB) a MP3 localmente en tu navegador, sin subirlos."
         url="/es/opus-to-mp3"
         breadcrumbs={[
           { label: "Convertidor", href: "/es" },
@@ -91,13 +91,13 @@ export default function ES_opus_to_mp3_Page() {
           Convertir OPUS a MP3 Online Gratis
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Convierte notas de voz de WhatsApp y grabaciones de Discord (.opus) en archivos MP3 universales para editar, archivar y compartir fácilmente.
+          Convierte notas de voz de WhatsApp y grabaciones de Discord (.opus, hasta 1 GB) a MP3 para reproducir y editar en casi cualquier equipo. Procesamiento local en tu navegador, sin subir archivos.
         </p>
       </div>
 
       <DirectAnswer
         question="¿Cómo convertir un mensaje de voz de WhatsApp (.opus) a MP3?"
-        answer="Sube el archivo .opus a BrowserConvert y haz clic en Convertir. La herramienta procesa el audio localmente en tu navegador y genera un MP3 compatible con cualquier reproductor."
+        answer="Selecciona o arrastra el archivo .opus (hasta 1 GB) en BrowserConvert y haz clic en Convertir. La herramienta procesa el audio localmente en tu navegador sin subirlo y genera un MP3 compatible con casi cualquier reproductor."
       />
 
       <div className="relative">

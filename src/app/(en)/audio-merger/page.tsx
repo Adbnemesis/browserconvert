@@ -14,21 +14,21 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Audio Merger Online",
   description:
-    "Free online audio merger and joiner. Combine multiple MP3, WAV, and M4A audio files into one continuous track. 100% private in-browser audio concatenation.",
+    "Free online audio merger. Join two or more MP3, WAV or M4A files into one track, set the order, and save as MP3, WAV or M4A. Runs in your browser, no upload.",
   alternates: {
     canonical: `${siteConfig.url}/audio-merger`,
     languages: getHreflangAlternates("/audio-merger"),
   },
   openGraph: {
     title: "Audio Merger Online",
-    description: "Combine multiple MP3, WAV, and M4A audio files into one seamless track with 100% in-browser privacy.",
+    description: "Join several MP3, WAV and M4A files into one track, right in your browser.",
     url: `${siteConfig.url}/audio-merger`,
     images: [`${siteConfig.url}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "Audio Merger Online",
-    description: "Combine multiple audio tracks into one seamless file with 100% in-browser privacy.",
+    description: "Join several audio tracks into one file. Files stay on your device.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,15 +37,15 @@ export default function AudioMergerPage() {
   const faqs = [
     {
       q: "Can I combine audio files of different formats?",
-      a: "Yes. You can upload an MP3, a WAV file, and an M4A file in the same batch. BrowserConvert decodes them into uniform internal PCM audio streams before concatenating and exporting into your selected target format.",
+      a: "Yes. You can mix an MP3, a WAV and an M4A in the same list. FFmpeg decodes each one, joins them, and encodes the result in the format you pick: MP3 (192 kbps), WAV (16-bit) or M4A (AAC, 192 kbps).",
     },
     {
-      q: "Is there any gap or silence introduced between merged tracks?",
-      a: "No. The merger tool joins the raw audio samples sample-for-sample, creating a smooth, gapless transition between consecutive files.",
+      q: "Does the merger add a gap or silence between tracks?",
+      a: "No. Each track starts right where the previous one ends. Any silence that's already at the start or end of a file is kept, so trim it first with the Audio Cutter if you want a tighter join.",
     },
     {
-      q: "Can I change the sequence order of the songs before joining them?",
-      a: "Yes. Use the up and down arrow buttons next to each track in the merger list to arrange your tracks in the exact playback order you desire.",
+      q: "Can I change the order of the tracks before joining them?",
+      a: "Yes. Use the up and down arrows next to each track in the list to put them in the order you want.",
     },
   ];
 
@@ -53,25 +53,25 @@ export default function AudioMergerPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <SeoSchema
         title="Online Audio Merger & Joiner"
-        description="Combine and merge multiple audio tracks into a single unified file with 100% client-side privacy."
+        description="Join several audio tracks into a single file for free. Files are processed in your browser and never uploaded."
         url="/audio-merger"
         breadcrumbs={[{ label: "Audio Tools", href: "/audio-converter" }, { label: "Audio Merger", href: "/audio-merger" }]}
         faqs={faqs}
         howTo={{
           name: "How to Merge Multiple Audio Files Online",
-          description: "Combine multiple audio tracks into one seamless file in three easy steps.",
+          description: "Join several audio tracks into one file in three steps.",
           steps: [
             {
               name: "Add Audio Tracks",
-              text: "Upload two or more audio files (MP3, WAV, M4A, etc.) to join together.",
+              text: "Add two or more audio files (MP3, WAV, M4A and others) to join.",
             },
             {
               name: "Reorder & Choose Format",
-              text: "Arrange tracks in your desired playback order and select your preferred output format.",
+              text: "Put the tracks in the order you want and choose MP3, WAV or M4A as the output.",
             },
             {
               name: "Merge & Download",
-              text: "Click Merge Files to join the audio tracks in browser memory and download your unified track.",
+              text: "Click Merge to join the tracks in your browser, then download the combined file.",
             },
           ],
         }}
@@ -82,20 +82,20 @@ export default function AudioMergerPage() {
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 border border-brand-200 mb-3">
           <Layers className="h-3.5 w-3.5" />
-          <span>Multi-Track Concatenation</span>
+          <span>Join Audio Tracks</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 dark:text-zinc-100">
           Free Online Audio Merger
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Combine and join multiple audio tracks together into a single continuous file.
-          Re-order tracks easily and export as MP3, WAV, or M4A with zero server uploads.
+          Join several audio tracks into one file, one after another.
+          Reorder them, then save as MP3, WAV or M4A. Nothing is uploaded.
         </p>
       </div>
 
       <DirectAnswer
         question="How do I join multiple audio files into a single track online?"
-        answer="To merge multiple audio tracks into one continuous file, upload your files to BrowserConvert's Audio Merger below. Arrange the files in your preferred sequence using the reorder buttons, choose your target format (such as MP3 or WAV), and click Merge Files. Our engine joins the audio streams with 100% local privacy."
+        answer="Add your files to the Audio Merger below, put them in order with the up and down arrows, choose MP3, WAV or M4A, and click Merge. The tracks are joined end to end in your browser and the files are never uploaded."
       />
 
       <AudioMergerTool />
@@ -109,16 +109,16 @@ export default function AudioMergerPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-slate-600">
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">1. Upload Files</h3>
-            <p>Select two or more MP3, WAV, or M4A audio files from your device.</p>
+            <h3 className="font-bold text-slate-900">1. Add files</h3>
+            <p>Choose two or more MP3, WAV or M4A files from your device.</p>
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">2. Re-Order Tracks</h3>
-            <p>Use the up and down arrow controls to set your exact track order.</p>
+            <h3 className="font-bold text-slate-900">2. Set the order</h3>
+            <p>Use the up and down arrows to arrange the tracks.</p>
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-bold text-slate-900">3. Merge & Download</h3>
-            <p>Click &ldquo;Merge Files&rdquo; to process locally and download your single concatenated audio file.</p>
+            <h3 className="font-bold text-slate-900">3. Merge and download</h3>
+            <p>Click the Merge button, then download the combined file.</p>
           </div>
         </div>
 

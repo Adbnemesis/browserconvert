@@ -39,7 +39,7 @@ function LinkGrid({ items }: { items: ConversionLink[] }) {
             href={`/${c.slug}`}
             className="block rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121216] px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-zinc-200 hover:border-brand-400 hover:text-brand-600 transition-colors"
           >
-            {c.label} <span className="sr-only">converter</span>
+            {c.label}
           </Link>
         </li>
       ))}

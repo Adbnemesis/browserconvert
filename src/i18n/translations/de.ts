@@ -62,8 +62,8 @@ export const deTranslations: TranslationSchema = {
         desc: "Keine künstlichen 50-MB-Limits oder Bezahlschranken. Konvertieren Sie lange Podcasts, Konzerte und Hörbücher mühelos.",
       },
       highSpeed: {
-        title: "Hardware-beschleunigt",
-        desc: "Multi-Threaded Web Workers nutzen Ihre CPU-Kerne für blitzschnelles und flüssiges Audio-Transcoding.",
+        title: "Schnell, ohne Upload-Wartezeit",
+        desc: "Die Konvertierung startet sofort nach dem Klick, ganz ohne Upload. Sie läuft in einem Web Worker im Hintergrund, sodass die Seite reaktionsschnell bleibt.",
       },
       batchSupport: {
         title: "Stapelverarbeitung & ZIP-Download",
@@ -100,7 +100,7 @@ export const deTranslations: TranslationSchema = {
   tools: {
     cutter: {
       title: "Audio Schneiden & Trimmen",
-      subtitle: "Audiodateien auf die Millisekunde genau direkt im Browser schneiden. Keine Server-Uploads.",
+      subtitle: "Audiodateien auf die halbe Sekunde genau direkt im Browser schneiden. Keine Server-Uploads.",
       selectPrompt: "Audiodatei zum Schneiden auswählen",
       startLabel: "Startzeit",
       endLabel: "Endzeit",

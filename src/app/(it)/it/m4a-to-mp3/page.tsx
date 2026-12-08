@@ -13,14 +13,14 @@ import { getHreflangAlternates } from "@/i18n";
 export const metadata: Metadata = {
   title: "Convertire M4A in MP3 Gratis Online",
   description:
-    "Converti M4A in MP3 online gratis. Trasforma i memo vocali Apple e i file iTunes M4A in MP3 universale. 100% privato nel tuo browser, nessun upload.",
+    "Converti M4A in MP3 gratis nel browser. Trasforma memo vocali iPhone e file M4A iTunes in MP3 compatibile con quasi ogni dispositivo. Nessun caricamento.",
   alternates: {
     canonical: `${siteConfig.url}/it/m4a-to-mp3`,
     languages: getHreflangAlternates("/m4a-to-mp3"),
   },
   openGraph: {
     title: "Convertire M4A in MP3 Gratis Online",
-    description: "Converti i memo vocali Apple e i file M4A in MP3 universale direttamente nel tuo browser.",
+    description: "Converti memo vocali Apple e file M4A in MP3 direttamente nel browser, senza caricare file su alcun server.",
     url: `${siteConfig.url}/it/m4a-to-mp3`,
     images: [`${siteConfig.url}/og-image.png`],
     locale: "it_IT",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convertitore M4A in MP3",
-    description: "Converti i memo vocali Apple in MP3 con totale privacy lato client.",
+    description: "Converti memo vocali Apple e file M4A in MP3 nel browser. I file restano sul tuo dispositivo.",
     images: [`${siteConfig.url}/og-image.png`],
   },
 };
@@ -37,27 +37,27 @@ export default function ItalianM4aToMp3Page() {
   const faqs = [
     {
       q: "Perché l'iPhone salva i memo vocali in formato M4A?",
-      a: "Apple utilizza il contenitore M4A con compressione AAC per garantire un'elevata chiarezza della voce a bitrate contenuti. Tuttavia, molti impianti stereo per auto o software per PC richiedono lo standard MP3.",
+      a: "Apple utilizza il contenitore M4A, di solito con audio AAC (a volte ALAC), che offre una buona qualità a bitrate contenuti. Tuttavia, molte autoradio meno recenti, lettori USB e programmi di editing o trascrizione richiedono il formato MP3.",
     },
     {
       q: "Si perde qualità convertendo da M4A a MP3?",
-      a: "Impostando 192 o 320 kbps la differenza è impercettibile all'orecchio umano. Le tue registrazioni vocali mantengono la massima chiarezza.",
+      a: "Leggermente. Sia AAC che MP3 sono formati con perdita di dati (lossy), quindi la ricodifica comporta una lieve perdita aggiuntiva. Scegliendo 192 o 320 kbps la maggior parte delle persone non nota differenze all'ascolto, ma l'MP3 non può superare la qualità del file originale.",
     },
     {
       q: "Le mie registrazioni vocali private vengono caricate su un server?",
-      a: "No. L'elaborazione avviene al 100% nella memoria del tuo browser tramite WebAssembly. Le registrazioni vocali personali o lavorative non escono mai dal tuo dispositivo.",
+      a: "No. L'elaborazione avviene localmente nella memoria del tuo browser tramite WebAssembly. Le registrazioni vocali personali o lavorative non vengono mai inviate a server esterni.",
     },
     {
       q: "Posso convertire più memo vocali contemporaneamente?",
-      a: "Sì. Puoi caricare più registrazioni M4A contemporaneamente e scaricarle tutte insieme in un comodo file ZIP.",
+      a: "Sì. Puoi selezionare più registrazioni M4A (fino a 1 GB per file) e scaricarle singolarmente o tutte insieme in un archivio ZIP.",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Codec audio", sourceValue: "AAC (Advanced Audio Coding)", targetValue: "MPEG-1 Audio Layer III (MP3)" },
-    { feature: "Ecosistema di riferimento", sourceValue: "Ottimizzato per Apple iOS, macOS, iTunes", targetValue: "Universale (Windows, Android, Linux, auto)" },
-    { feature: "Compatibilità", sourceValue: "Dispositivi recenti e prodotti Apple", targetValue: "100% di tutti i dispositivi e lettori audio" },
-    { feature: "Efficienza vocale", sourceValue: "Ottima per file di piccole dimensioni", targetValue: "Altissima fedeltà a 192k–320 kbps" },
+    { feature: "Codec audio", sourceValue: "In genere AAC (a volte Apple Lossless)", targetValue: "MPEG-1 Audio Layer III (MP3, lossy)" },
+    { feature: "Ecosistema di riferimento", sourceValue: "Nativo su Apple iOS, macOS, iTunes", targetValue: "Ampia diffusione (Windows, Android, Linux, auto)" },
+    { feature: "Compatibilità", sourceValue: "Dispositivi recenti e prodotti Apple", targetValue: "Quasi tutti i dispositivi e lettori audio" },
+    { feature: "Efficienza vocale", sourceValue: "Buona efficienza anche a bitrate contenuti", targetValue: "Buona resa a 192–320 kbps (formato lossy)" },
   ];
 
   return (
@@ -65,7 +65,7 @@ export default function ItalianM4aToMp3Page() {
       <SeoSchema
         locale="it"
         title="Convertire M4A in MP3 Gratis Online"
-        description="Trasforma i memo vocali di iPhone e i file audio Apple M4A in formato MP3 universale direttamente nel tuo browser."
+        description="Trasforma i memo vocali di iPhone e i file audio Apple M4A in formato MP3 direttamente nel tuo browser, senza caricamenti."
         url="/it/m4a-to-mp3"
         breadcrumbs={[{ label: "Convertitore", href: "/it" }, { label: "M4A in MP3", href: "/it/m4a-to-mp3" }]}
         faqs={faqs}
@@ -73,8 +73,8 @@ export default function ItalianM4aToMp3Page() {
           name: "Come convertire M4A in MP3 online",
           description: "Converti i tuoi memo vocali in MP3 in tre semplici passaggi.",
           steps: [
-            { name: "Seleziona i file M4A", text: "Trascina le tue registrazioni M4A nel convertitore." },
-            { name: "Imposta il bitrate", text: "Scegli 192 o 320 kbps per la massima chiarezza vocale." },
+            { name: "Seleziona i file M4A", text: "Trascina le tue registrazioni M4A nel convertitore (fino a 1 GB per file)." },
+            { name: "Imposta il bitrate", text: "Scegli 192 kbps (predefinito) o 320 kbps nelle impostazioni." },
             { name: "Scarica l'MP3", text: "Fai clic su Converti Tutto e scarica i file convertiti." },
           ],
         }}
@@ -96,14 +96,14 @@ export default function ItalianM4aToMp3Page() {
           Convertire M4A in MP3 Gratis Online
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Trasforma i memo vocali Apple e file M4A in MP3. 100% privato, senza caricamenti su server e senza registrazione.
+          Trasforma i memo vocali Apple e i file M4A in MP3 (fino a 1 GB per file). Elaborazione locale nel browser, senza caricamenti su server e senza registrazione.
         </p>
       </div>
 
       <DirectAnswer
         title="Convertire i memo vocali Apple in MP3 senza cloud"
         lead="BrowserConvert converte i tuoi file vocali M4A direttamente nella memoria locale del tuo dispositivo."
-        body="Grazie all'elaborazione client-side con WebAssembly, le tue registrazioni vocali e riunioni di lavoro non vengono mai inviate a server terzi. Sicuro, veloce e riservato."
+        body="Con l'elaborazione locale tramite WebAssembly, le tue registrazioni vocali e riunioni restano sul tuo dispositivo e non vengono mai inviate a server esterni."
         icon="music"
       />
 
@@ -119,7 +119,7 @@ export default function ItalianM4aToMp3Page() {
       
       <ComparisonTable
         sourceFormat="M4A (Apple Audio)"
-        targetFormat="MP3 (Universale)"
+        targetFormat="MP3 (Audio)"
         rows={comparisonRows}
       />
 
